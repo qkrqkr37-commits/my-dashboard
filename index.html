@@ -1552,6 +1552,167 @@ body.sbar-on .toast{bottom:calc(var(--sbar-h, 96px) + 46px)}
   body.sbar-on .toast{bottom:calc(var(--sbar-h, 120px) + 100px)}
   .safety-bar{bottom:calc(80px + env(safe-area-inset-bottom))}
 }
+
+/* ==========================================================================
+   프로젝트 현황 페이지 (탭: 프로젝트)
+   · 기존 보드·가계부 카드는 그대로 두고 view-projects일 때만 새 페이지를 보여 준다
+   · 기존 localStorage 키·데이터 안전장치는 건드리지 않는다 (읽기 전용 화면)
+   ========================================================================== */
+#cardProjects{display:none;padding:0;min-height:0;--accent:#A78BFA}
+body.view-projects .board,
+body.view-projects #cardLedger{display:none}
+body.view-projects #cardProjects{display:flex;flex-direction:column}
+
+.pj-scroll{
+  flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+  padding:16px 20px 22px;display:flex;flex-direction:column;gap:13px;
+}
+
+/* ---- header ---- */
+.pj-hd{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;flex:none}
+.pj-hd-main{min-width:0}
+.pj-eyebrow{font-size:9.5px;font-weight:600;letter-spacing:.2em;color:#BCACFF}
+.pj-title{margin:4px 0 0;font-size:21px;font-weight:600;letter-spacing:-.025em;color:#F4F9FE;display:flex;align-items:center;gap:9px;flex-wrap:wrap;line-height:1.25}
+.pj-title span{font-size:11px;font-weight:500;letter-spacing:-.01em;color:#A3B7CA;background:rgba(148,163,184,.10);border:1px solid var(--line);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.pj-sub{margin:6px 0 0;font-size:12.5px;line-height:1.55;color:#A9BACD}
+.pj-counts{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px}
+.pj-cnt{
+  display:inline-flex;align-items:center;gap:5px;height:27px;padding:0 10px;border-radius:99px;
+  font-size:11px;letter-spacing:-.01em;border:1px solid rgba(148,163,184,.18);
+  background:rgba(255,255,255,.025);color:#B8C8D8;white-space:nowrap;
+}
+.pj-cnt b{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.pj-cnt.done{border-color:rgba(16,185,129,.34);background:rgba(16,185,129,.10);color:#A9F6D5}
+.pj-cnt.doing{border-color:rgba(34,211,238,.34);background:rgba(34,211,238,.10);color:#BFF3FF}
+.pj-cnt.wait{border-color:rgba(245,158,11,.34);background:rgba(245,158,11,.10);color:#FFE7B8}
+.pj-cnt.hold{border-color:rgba(167,139,250,.34);background:rgba(167,139,250,.10);color:#DDD6FE}
+
+/* ---- 한눈에 요약 ---- */
+.pj-sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;flex:none}
+.pj-s{
+  position:relative;display:flex;flex-direction:column;gap:5px;min-height:86px;min-width:0;
+  padding:11px 13px 11px 15px;border-radius:13px;overflow:hidden;
+  border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.038),rgba(255,255,255,.012));
+}
+.pj-s::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--sc,#A78BFA);box-shadow:0 0 10px -2px var(--sc,#A78BFA)}
+.pj-s.done{--sc:#10B981}.pj-s.doing{--sc:#22D3EE}.pj-s.wait{--sc:#F59E0B}.pj-s.hold{--sc:#A78BFA}
+.pj-s .nm{font-size:13px;font-weight:600;color:#EAF3FB;line-height:1.35;letter-spacing:-.01em}
+.pj-s .st{font-size:11.5px;line-height:1.45;color:#9FB4C8}
+.pj-s .meta{margin-top:auto;padding-top:4px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+
+.pj-b{
+  display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:99px;
+  font-size:10px;font-weight:600;letter-spacing:-.01em;border:1px solid;white-space:nowrap;
+}
+.pj-b i{width:5px;height:5px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor;flex:none}
+.pj-b.done{color:#A9F6D5;border-color:rgba(16,185,129,.40);background:rgba(16,185,129,.13)}
+.pj-b.doing{color:#BFF3FF;border-color:rgba(34,211,238,.40);background:rgba(34,211,238,.13)}
+.pj-b.wait{color:#FFE7B8;border-color:rgba(245,158,11,.40);background:rgba(245,158,11,.13)}
+.pj-b.hold{color:#DDD6FE;border-color:rgba(167,139,250,.40);background:rgba(167,139,250,.13)}
+
+/* ---- 본문 2열 ---- */
+.pj-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:13px;align-items:start}
+.pj-block{
+  min-width:0;padding:12px 14px 5px;border-radius:14px;
+  border:1px solid var(--line);background:rgba(255,255,255,.022);
+}
+.pj-block-hd{display:flex;align-items:center;gap:8px;padding-bottom:9px;border-bottom:1px solid var(--line-soft)}
+.pj-block-hd .ico{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;flex:none;color:#BFF3FF;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.24)}
+.pj-block-hd .ico.vi{color:#DDD6FE;background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.26)}
+.pj-block-hd .t{font-size:12.5px;font-weight:600;color:#EAF3FB;letter-spacing:-.01em}
+.pj-block-hd .c{margin-left:auto;font-size:11px;color:#93A7BC;white-space:nowrap}
+
+/* ---- 내가 확인할 것 ---- */
+.pj-todo{display:flex;gap:10px;padding:10px 0;border-top:1px dashed rgba(148,163,184,.13)}
+.pj-todo:first-of-type{border-top:0;padding-top:10px}
+.pj-todo:last-of-type{padding-bottom:10px}
+.pj-todo .n{
+  flex:none;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;
+  font-size:11px;font-weight:700;color:#06131C;background:linear-gradient(150deg,#8DEBFF,#22D3EE);
+  box-shadow:0 0 12px -4px #22D3EE;
+}
+.pj-todo .n.w{background:linear-gradient(150deg,#FFDC9A,#F59E0B);box-shadow:0 0 12px -4px #F59E0B;color:#1F1300}
+.pj-todo-body{min-width:0;flex:1}
+.pj-todo-body .h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:600;color:#EAF3FB;line-height:1.4}
+.pj-todo-body .s{font-size:11.5px;line-height:1.5;color:#93A7BC;margin-top:2px}
+.pj-checks{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.pj-chk{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;line-height:1.45;color:#CFDCEA}
+.pj-chk i{width:13px;height:13px;flex:none;margin-top:2px;border-radius:4px;border:1px solid rgba(148,163,184,.42);background:rgba(255,255,255,.03)}
+.pj-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.pj-tag{font-size:10.5px;padding:2px 7px;border-radius:99px;border:1px solid rgba(148,163,184,.20);color:#A9BACD;background:rgba(255,255,255,.025);white-space:nowrap;line-height:1.6}
+.pj-tag.cy{color:#BFF3FF;border-color:rgba(34,211,238,.30);background:rgba(34,211,238,.09)}
+.pj-tag.am{color:#FFE7B8;border-color:rgba(245,158,11,.28);background:rgba(245,158,11,.08)}
+
+/* ---- 완료 & 진행 세부 ---- */
+.pj-item{padding:10px 0;border-top:1px dashed rgba(148,163,184,.13)}
+.pj-item:first-of-type{border-top:0;padding-top:10px}
+.pj-item:last-of-type{padding-bottom:10px}
+.pj-item-hd{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:6px}
+.pj-item-hd .t{font-size:13px;font-weight:600;color:#EAF3FB;letter-spacing:-.01em}
+.pj-item-hd .dt{font-size:10.5px;color:#8CA2B8;font-variant-numeric:tabular-nums}
+.pj-item-hd .pj-b{margin-left:auto}
+.pj-bul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.pj-bul li{position:relative;padding-left:11px;font-size:12.5px;line-height:1.5;color:#B8C8D8}
+.pj-bul li::before{content:'';position:absolute;left:1px;top:7px;width:4px;height:4px;border-radius:50%;background:rgba(148,163,184,.55)}
+.pj-bul li b{color:#E4EFF8;font-weight:600}
+
+/* ---- 보류 ---- */
+.pj-holds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding-top:11px}
+.pj-h{min-width:0;padding:11px 12px 12px;border-radius:11px;border:1px solid rgba(148,163,184,.14);background:rgba(255,255,255,.016)}
+.pj-h .nm{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#E7F0F9;line-height:1.4;letter-spacing:-.01em}
+.pj-h .nm .pj-b{flex:none;transform:scale(.94);transform-origin:left center}
+.pj-h .why{margin-top:4px;font-size:11.5px;line-height:1.5;color:#9FB4C8}
+.pj-h .again{display:inline-flex;align-items:flex-start;gap:5px;margin-top:7px;padding:3px 8px;border-radius:7px;font-size:11px;line-height:1.4;color:#DDD6FE;border:1px solid rgba(167,139,250,.24);background:rgba(167,139,250,.08)}
+.pj-h .again b{font-weight:600;color:#C9BAFF}
+
+/* ---- 하단 참고 ---- */
+.pj-foot{display:flex;align-items:flex-start;gap:9px;padding:11px 13px;border-radius:12px;border:1px dashed rgba(148,163,184,.20);background:rgba(255,255,255,.015);font-size:11.5px;line-height:1.55;color:#93A7BC}
+.pj-foot b{display:block;font-size:11px;letter-spacing:.1em;color:#A9BACD;margin-bottom:2px;font-weight:600}
+
+@media (min-width:1100px){
+  body.view-projects .app{grid-template-rows:minmax(0,1fr);padding-bottom:16px}
+  body.view-projects .pj-scroll{padding-bottom:20px}
+}
+@media (max-width:1099px){
+  .pj-scroll{padding:13px 12px 6px;gap:12px;overflow:visible}
+  .pj-hd{gap:9px}
+  .pj-title{font-size:19px;gap:7px}
+  .pj-title span{font-size:11.5px;padding:3px 9px}
+  .pj-sub{font-size:13px}
+  .pj-counts{margin-left:0;width:100%}
+  .pj-cnt{height:28px;font-size:12px;padding:0 10px}
+  .pj-cnt b{font-size:14px}
+  .pj-sum{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .pj-s{min-height:0;padding:11px 12px 11px 14px}
+  .pj-s:last-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nm meta" "st meta";column-gap:10px;row-gap:2px;align-items:center;min-height:0}
+  .pj-s .nm{font-size:14px}
+  .pj-s .st{font-size:12.5px}
+  .pj-s:last-child .nm{grid-area:nm}
+  .pj-s:last-child .st{grid-area:st}
+  .pj-s:last-child .meta{grid-area:meta;margin:0;padding:0}
+  .pj-b{font-size:11.5px;height:22px;padding:0 8px}
+  .pj-grid{grid-template-columns:1fr;gap:11px}
+  .pj-block{padding:12px 12px 4px}
+  .pj-block-hd{padding-bottom:10px}
+  .pj-block-hd .t{font-size:13.5px}
+  .pj-eyebrow{font-size:11px;letter-spacing:.18em}
+  .pj-block-hd .c{font-size:11.5px}
+  .pj-todo-body .h{font-size:14px}
+  .pj-todo-body .s{font-size:12.5px;margin-top:3px}
+  .pj-chk{font-size:13.5px;gap:8px}
+  .pj-chk i{width:15px;height:15px}
+  .pj-tag{font-size:11.5px}
+  .pj-item-hd .t{font-size:14px}
+  .pj-item-hd .dt{font-size:11.5px}
+  .pj-bul li{font-size:13.5px}
+  .pj-holds{grid-template-columns:1fr}
+  .pj-h .nm{font-size:14px}
+  .pj-h .why{font-size:12.5px;margin-top:5px}
+  .pj-h .again{font-size:12px}
+  .pj-foot{font-size:12.5px}
+  .mnav button{white-space:nowrap;letter-spacing:-.01em;padding:0 1px;gap:3px}
+  .mnav svg{width:18px;height:18px}
+}
 </style>
 </head>
 <body class="view-all">
@@ -1581,6 +1742,7 @@ body.sbar-on .toast{bottom:calc(var(--sbar-h, 96px) + 46px)}
     <button data-view="routine">할일·루틴</button>
     <button data-view="portfolio">포트폴리오</button>
     <button data-view="ledger">가계부</button>
+    <button data-view="projects">프로젝트</button>
   </nav>
   <div class="cmd-right">
     <button class="demo-chip" id="demoChip"><i></i><span id="demoChipTxt">예시 데이터 포함 · 클릭해 수정</span></button>
@@ -1807,6 +1969,225 @@ body.sbar-on .toast{bottom:calc(var(--sbar-h, 96px) + 46px)}
     </div>
     <div class="lg-recent" id="lgRecent"></div>
   </section>
+
+  <section class="card projects-page" id="cardProjects" aria-label="프로젝트 현황">
+    <div class="pj-scroll">
+
+      <header class="pj-hd">
+        <div class="pj-hd-main">
+          <div class="pj-eyebrow">PROJECTS</div>
+          <h2 class="pj-title">프로젝트 현황 <span>2026.11.30 기준</span></h2>
+          <p class="pj-sub">주요 프로젝트 5개와 보류 8개를 한 장에 모았습니다. 확인할 것 → 완료·진행 세부 → 보류 순서입니다.</p>
+        </div>
+        <div class="pj-counts">
+          <span class="pj-cnt done"><b>1</b>완료</span>
+          <span class="pj-cnt doing"><b>1</b>진행중</span>
+          <span class="pj-cnt wait"><b>2</b>대기</span>
+          <span class="pj-cnt hold"><b>8</b>보류</span>
+        </div>
+      </header>
+
+      <div class="pj-sum">
+        <article class="pj-s doing">
+          <div class="nm">오늘의영어</div>
+          <div class="st">69번 출시 · 폰 확인 남음</div>
+          <div class="meta"><span class="pj-b doing"><i></i>진행중</span></div>
+        </article>
+        <article class="pj-s wait">
+          <div class="nm">골목사장 모험판</div>
+          <div class="st">시연판 v3 · 의견 대기</div>
+          <div class="meta"><span class="pj-b wait"><i></i>대기</span></div>
+        </article>
+        <article class="pj-s done">
+          <div class="nm">작은 AI 사무실</div>
+          <div class="st">v2.1 통과 · 바로 사용 가능</div>
+          <div class="meta"><span class="pj-b done"><i></i>완료</span></div>
+        </article>
+        <article class="pj-s wait">
+          <div class="nm">쇼츠 채널</div>
+          <div class="st">5개 항목 결정 대기</div>
+          <div class="meta"><span class="pj-b wait"><i></i>대기</span></div>
+        </article>
+        <article class="pj-s hold">
+          <div class="nm">외국인용 한국어 앱</div>
+          <div class="st">오늘 보류 결정</div>
+          <div class="meta"><span class="pj-b hold"><i></i>보류</span></div>
+        </article>
+      </div>
+
+      <div class="pj-grid">
+
+        <!-- 1. 내가 확인할 것 -->
+        <section class="pj-block" aria-label="내가 확인할 것">
+          <div class="pj-block-hd">
+            <span class="ico" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg></span>
+            <span class="t">내가 확인할 것</span>
+            <span class="c">3건 · 대기중</span>
+          </div>
+
+          <div class="pj-todo">
+            <span class="n" aria-hidden="true">1</span>
+            <div class="pj-todo-body">
+              <div class="h">오늘의영어 69번 · 폰에서 직접 확인</div>
+              <div class="s">토스 앱에서 69번 버전이 보이는지부터 확인</div>
+              <div class="pj-checks">
+                <div class="pj-chk"><i aria-hidden="true"></i><span>홈 4메뉴·여행 상황극이 보이는지</span></div>
+                <div class="pj-chk"><i aria-hidden="true"></i><span>단어를 누르면 소리가 나는지</span></div>
+                <div class="pj-chk"><i aria-hidden="true"></i><span>마이크가 동작하는지</span></div>
+                <div class="pj-chk"><i aria-hidden="true"></i><span>배경음악이 나오는지</span></div>
+              </div>
+              <div class="pj-tags"><span class="pj-tag cy">19:46 출시</span><span class="pj-tag">출시 콘솔 “현재 출시됨” 확인</span></div>
+            </div>
+          </div>
+
+          <div class="pj-todo">
+            <span class="n" aria-hidden="true">2</span>
+            <div class="pj-todo-body">
+              <div class="h">골목사장 모험판 v3 · 써 보고 의견 주기</div>
+              <div class="s">시연판 v3을 직접 해 보고 피드백 전달</div>
+              <div class="pj-checks">
+                <div class="pj-chk"><i aria-hidden="true"></i><span>시연판 v3 플레이해 보기</span></div>
+                <div class="pj-chk"><i aria-hidden="true"></i><span>어색한 구간·재미없는 부분 적어서 전달</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pj-todo">
+            <span class="n w" aria-hidden="true">3</span>
+            <div class="pj-todo-body">
+              <div class="h">쇼츠 채널 · 5개 항목 결정</div>
+              <div class="s">5개가 정해져야 첫 대본을 쓰기 시작합니다</div>
+              <div class="pj-checks">
+                <div class="pj-chk"><i aria-hidden="true"></i><span>채널명</span></div>
+                <div class="pj-chk"><i aria-hidden="true"></i><span>프로필 문구</span></div>
+                <div class="pj-chk"><i aria-hidden="true"></i><span>얼굴 공개 여부</span></div>
+                <div class="pj-chk"><i aria-hidden="true"></i><span>브리핑에 대본 동봉할지</span></div>
+                <div class="pj-chk"><i aria-hidden="true"></i><span>시작일</span></div>
+              </div>
+              <div class="pj-tags"><span class="pj-tag am">“시작”만 정해지면 첫 대본 4편 준비 가능</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 완료 & 진행 세부 -->
+        <section class="pj-block" aria-label="완료 및 진행 세부 내용">
+          <div class="pj-block-hd">
+            <span class="ico vi" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5 9 11l4 4 7.5-8"/><path d="M16 7h4.5v4.5"/></svg></span>
+            <span class="t">완료 &amp; 진행 세부</span>
+            <span class="c">최근 완료 4건</span>
+          </div>
+
+          <div class="pj-item">
+            <div class="pj-item-hd">
+              <span class="t">오늘의영어 69번</span>
+              <span class="dt">2026-11-30</span>
+              <span class="pj-b done"><i></i>완료</span>
+            </div>
+            <ul class="pj-bul">
+              <li>홈 <b>4메뉴</b>로 개편 — 기본 수업 · 상황극 · 쉐도잉 · 복습</li>
+              <li>여행 <b>9곳</b> 상황극과 장면 영상, 새 별 친구 추가</li>
+              <li>쉐도잉 <b>여행 72문장 + 자주 쓰는 말 10문장</b> (NGSL-S 참고, 출처 표기)</li>
+              <li>쉐도잉·복습에서 <b>단어 설명 · 단어만 천천히 듣기 · 한글 발음</b> (음성은 기존 유지)</li>
+              <li>직전 65번 버전(11-28) 출시와 스레드 게시 완료</li>
+            </ul>
+          </div>
+
+          <div class="pj-item">
+            <div class="pj-item-hd">
+              <span class="t">작은 AI 사무실 v2.1</span>
+              <span class="dt">노트북 보드</span>
+              <span class="pj-b done"><i></i>완료</span>
+            </div>
+            <ul class="pj-bul">
+              <li>재시험 <b>통과</b> — 지금 그대로 사용 가능한 상태</li>
+              <li>바탕화면 아이콘까지 등록해 바로 열 수 있음</li>
+            </ul>
+          </div>
+
+          <div class="pj-item">
+            <div class="pj-item-hd">
+              <span class="t">NGSL-S 721단어 정리</span>
+              <span class="dt">기초 단어</span>
+              <span class="pj-b done"><i></i>완료</span>
+            </div>
+            <ul class="pj-bul">
+              <li>개수·중복·빈칸 확인 완료 — 721개 정리본 확보</li>
+              <li>단어별 원본 대조는 <b>일부만</b> 확인, 나머지 통독 검토는 다음 차례</li>
+            </ul>
+          </div>
+
+          <div class="pj-item">
+            <div class="pj-item-hd">
+              <span class="t">운영 정리</span>
+              <span class="dt">문서</span>
+              <span class="pj-b done"><i></i>완료</span>
+            </div>
+            <ul class="pj-bul">
+              <li>쇼츠 운영안 초안 작성 → 검토 회신 완료</li>
+              <li>앞으로 문서는 <b>“쉬운 요약” 방식</b>으로 고정</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- 3. 보류 -->
+      <section class="pj-block" aria-label="보류 목록">
+        <div class="pj-block-hd">
+          <span class="ico vi" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6v12M15 6v12"/></svg></span>
+          <span class="t">보류 목록</span>
+          <span class="c">8건 · 다시 시작 조건 포함</span>
+        </div>
+        <div class="pj-holds">
+          <article class="pj-h">
+            <div class="nm">외국인용 한국어 앱 <span class="pj-b hold"><i></i>보류</span></div>
+            <div class="why">영어 사용자가 첫 대상, 여행이 뼈대 + 드라마 느낌. 편의점 맛보기 10문장까지 만들었지만 실제 쓸 문장이 부족하다는 평가.</div>
+            <div class="again"><b>다시 시작</b>대상·구성을 새로 정할 때</div>
+          </article>
+          <article class="pj-h">
+            <div class="nm">영어앱 이야기 쉐도잉 <span class="pj-b hold"><i></i>보류</span></div>
+            <div class="why">동화·영화 느낌의 이야기 쉐도잉. 지금은 여행 쉐도잉만 반영된 상태.</div>
+            <div class="again"><b>다시 시작</b>이야기 소재를 정할 때</div>
+          </article>
+          <article class="pj-h">
+            <div class="nm">영어앱 난이도·등급 <span class="pj-b hold"><i></i>보류</span></div>
+            <div class="why">하·중·상 등급과 승급 구조. 지금은 난이도 구분 없이 한 흐름으로 운영.</div>
+            <div class="again"><b>다시 시작</b>다음 업데이트 논의 때</div>
+          </article>
+          <article class="pj-h">
+            <div class="nm">영어앱 단어 설명 확대 <span class="pj-b hold"><i></i>보류</span></div>
+            <div class="why">쉐도잉·복습에는 들어갔지만 기본 수업·상황극에는 넣지 않기로 정리.</div>
+            <div class="again"><b>다시 시작</b>확대 범위를 정할 때</div>
+          </article>
+          <article class="pj-h">
+            <div class="nm">골목사장 기존 판 <span class="pj-b hold"><i></i>보류</span></div>
+            <div class="why">그림 연결 등 손볼 곳을 정리해 둔 상태. 새 판(v3) 피드백이 먼저.</div>
+            <div class="again"><b>다시 시작</b>피드백이 모인 뒤</div>
+          </article>
+          <article class="pj-h">
+            <div class="nm">소개팅 카드 앱 <span class="pj-b hold"><i></i>보류</span></div>
+            <div class="why">기획·화면 시안·수익 구조까지 검토만 해 둔 상태.</div>
+            <div class="again"><b>다시 시작</b>재개를 정할 때</div>
+          </article>
+          <article class="pj-h">
+            <div class="nm">용사30 느낌 새 게임 <span class="pj-b hold"><i></i>보류</span></div>
+            <div class="why">원작 복제 없이 새로 만드는 방향. 지금 두 앱을 마무리하는 중.</div>
+            <div class="again"><b>다시 시작</b>두 앱 마무리 뒤</div>
+          </article>
+          <article class="pj-h">
+            <div class="nm">작은 AI 사무실 파일 목록 도구 <span class="pj-b hold"><i></i>보류</span></div>
+            <div class="why">파일 목록을 자동으로 만드는 도구. 본체(v2.1)는 이미 사용 가능.</div>
+            <div class="again"><b>다시 시작</b>필요한 시점이 정해질 때</div>
+          </article>
+        </div>
+      </section>
+
+      <div class="pj-foot">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:2px;opacity:.7"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <div><b>다음 차례</b>새 단어 설명 1,000여 개 통독 검토(일부만 확인) · 앱 소스 백업 · 쇼츠 채널명 중복 확인</div>
+      </div>
+
+    </div>
+  </section>
 </main>
 
 <nav class="mnav" id="mnav" aria-label="모바일 보기 전환">
@@ -1825,6 +2206,10 @@ body.sbar-on .toast{bottom:calc(var(--sbar-h, 96px) + 46px)}
   <button data-view="ledger">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 19V5M4 19h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16v-2"/></svg>
     가계부
+  </button>
+  <button data-view="projects">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3.8 7.5v9L12 21l8.2-4.5v-9L12 3Z"/><path d="M3.8 7.5 12 12l8.2-4.5M12 12v9"/></svg>
+    프로젝트
   </button>
 </nav>
 
