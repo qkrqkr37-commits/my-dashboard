@@ -329,6 +329,41 @@ body:not(.view-all) #cardBriefing{display:none}
 .hero-chip b{color:#EAF7FF;font-weight:600}
 .hero-chip svg{flex:none;opacity:.5}
 
+/* ---- 우리 기념일 · 생일 미니 달력 디데이 ---- */
+.hero-bottom{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.hero-bottom .hero-chips{flex:1 1 auto;min-width:0}
+.hero-dd{display:flex;gap:6px;flex:none;margin-left:auto}
+.dd{
+  --dd-bel:rgba(251,113,133,.22);--dd-bd:rgba(251,113,133,.30);--dd-ink:#FFD5DE;
+  position:relative;display:flex;flex-direction:column;min-width:115px;
+  border:1px solid var(--dd-bd);border-radius:10px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.012) 62%),rgba(15,22,35,.6);
+  box-shadow:0 10px 20px -18px #000, inset 0 1px 0 rgba(255,255,255,.07);
+  transition:.16s
+}
+.dd.bday{--dd-bel:rgba(167,139,250,.22);--dd-bd:rgba(167,139,250,.30);--dd-ink:#E0D6FF}
+.dd.ms{border-color:rgba(251,113,133,.52);box-shadow:0 0 18px -9px rgba(251,113,133,.95), inset 0 1px 0 rgba(255,255,255,.09)}
+.dd.dday{border-color:rgba(251,191,36,.50);box-shadow:0 0 20px -9px rgba(251,191,36,.95), inset 0 1px 0 rgba(255,255,255,.09)}
+.dd-cap{
+  display:flex;align-items:center;gap:3px;height:13px;padding:0 7px;
+  background:linear-gradient(90deg,var(--dd-bel),rgba(255,255,255,0) 96%);
+  font-size:7.5px;font-weight:600;letter-spacing:.01em;color:var(--dd-ink);
+  white-space:nowrap;overflow:hidden
+}
+.dd-cap svg{width:7px;height:7px;flex:none;opacity:.92}
+.dd-ms{
+  margin-left:auto;padding:0 4px;border-radius:99px;font-size:7px;font-weight:700;letter-spacing:0;
+  color:#FFF6D6;background:rgba(255,255,255,.16);flex:none
+}
+.dd-body{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:2px 7px 4px;min-width:0}
+.dd-num{
+  font-size:15.5px;font-weight:700;line-height:1.12;letter-spacing:-.035em;color:#F4FBFF;
+  font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 0 16px rgba(251,113,133,.42)
+}
+.dd.bday .dd-num{text-shadow:0 0 16px rgba(167,139,250,.42)}
+.dd.dday .dd-num{color:#FFF0B8;text-shadow:0 0 16px rgba(251,191,36,.6)}
+.dd-date{font-size:7.5px;color:#9FB4C8;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.02em}
+
 /* ============ post-it memo ============ */
 .memo-wrap{
   --mk:#FBBF24; --mk-bd:rgba(251,191,36,.40); --mk-bg1:rgba(251,191,36,.17); --mk-bg2:rgba(251,191,36,.05);
@@ -1142,6 +1177,9 @@ body.sbar-on .toast{bottom:calc(var(--sbar-h, 96px) + 46px)}
   .hw{padding:4px 1px 6px}
   .hw .dn{font-size:11.5px}
   .hero-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+  .hero-bottom{display:block}
+  .hero-dd{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0 0}
+  .dd{min-width:0}
   .memo-wrap{margin-top:10px}
   .memo{height:172px;padding:9px 11px 10px;gap:5px;border-radius:6px}
   .memo-title{font-size:9px}
@@ -1347,6 +1385,12 @@ body.sbar-on .toast{bottom:calc(var(--sbar-h, 96px) + 46px)}
   .hero-wx-retry{font-size:11.5px;height:28px;padding:0 10px}
   .hero-region{font-size:11.5px;padding:3px 9px;min-height:28px;display:inline-flex;align-items:center}
   .hero-chip{height:auto;min-height:32px;font-size:12px;padding:5px 11px}
+  .dd-cap{height:17px;font-size:9.5px;padding:0 9px;gap:4px}
+  .dd-cap svg{width:9px;height:9px}
+  .dd-ms{font-size:8.5px;padding:0 5px}
+  .dd-body{padding:3px 9px 5px;gap:8px}
+  .dd-num{font-size:19px}
+  .dd-date{font-size:10px;color:#A6BACD}
   .hero-chip b{color:#EAF7FF}
 
   /* ---- 포스트잇 메모 ---- */
@@ -1854,7 +1898,10 @@ body.view-projects #cardProjects{display:flex;flex-direction:column}
             </div>
           </div>
         </div>
-        <div class="hero-chips" id="heroChips"></div>
+        <div class="hero-bottom">
+          <div class="hero-chips" id="heroChips"></div>
+          <div class="hero-dd" id="heroDd" role="group" aria-label="우리 기념일 디데이"></div>
+        </div>
       </div>
 
       <div class="memo-wrap" id="memoWrap" data-color="amber" data-mode="check">
@@ -3265,6 +3312,51 @@ function renderHeroChips(){
     `<button type="button" class="hero-chip" data-go="portfolio"><i style="background:#10B981;box-shadow:0 0 7px #10B981"></i>포트폴리오 <b style="color:${ret>=0?'#A7F3D0':'#FFC9D2'}">${ret>=0?'+':''}${ret.toFixed(1)}%</b>${chev}</button>`+
     `<button type="button" class="hero-chip" data-go="ledger"><i style="background:#F43F5E;box-shadow:0 0 7px #F43F5E"></i>가계부 <b>예산 ${used}%</b>${chev}</button>`;
 }
+/* ---------- 우리 기념일 · 생일 미니 달력 (KST 달력일 기준) ---------- */
+const ANNIV=[2026,4,19];        /* 사귄 날 */
+const BDAY=[5,25];              /* 여자친구 생일 (매년) */
+function kstYmd(){
+  try{
+    const o={};
+    new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'})
+      .formatToParts(new Date()).forEach(p=>{ if(p.type!=='literal') o[p.type]=p.value; });
+    const y=+o.year,m=+o.month,d=+o.day;
+    if(y&&m&&d) return [y,m,d];
+  }catch(e){}
+  const t=new Date(Date.now()+9*3600000);   /* KST 폴백: UTC+9 */
+  return [t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate()];
+}
+/* 서머타임·로컬 타임존 없이 순수 달력 일수만 쓰려면 UTC 자정 기준으로 센다 */
+const dayNum=(y,m,d)=>Math.round(Date.UTC(y,m-1,d)/86400000);
+let annivStamp='';
+function renderAnniv(){
+  const box=document.getElementById('heroDd'); if(!box) return;
+  const [ty,tm,td]=kstYmd(); annivStamp=`${ty}-${tm}-${td}`;
+  const t0=dayNum(ty,tm,td);
+  const n=t0-dayNum(ANNIV[0],ANNIV[1],ANNIV[2])+1;      /* 사귄 당일 = 1일(한국식) */
+  let by=ty;                                            /* 다가오는 5월 25일 */
+  if(tm>BDAY[0]||(tm===BDAY[0]&&td>BDAY[1])) by=ty+1;
+  const left=dayNum(by,BDAY[0],BDAY[1])-t0;
+  const nTxt=n>0?`D+${n}`:`D${n-1}`;
+  const bTxt=left===0?'D-DAY':(left>0?`D-${left}`:`D+${-left}`);
+  const nl=Math.ceil(n/100)*100, gap=nl-n;               /* 100일 단위가 코앞(0~2일) */
+  const msOn=n>=100&&gap>=0&&gap<=2;
+  const heart='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.4 4.6 13a4.65 4.65 0 0 1 6.6-6.5l.8.8.8-.8A4.65 4.65 0 0 1 19.4 13L12 20.4Z"/></svg>';
+  const cake='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l1.9 5.9 5.9 1.9-5.9 1.9L12 18.2l-1.9-5.9L4.2 10.4l5.9-1.9L12 2.6Z"/></svg>';
+  box.innerHTML=
+    `<div class="dd love${msOn?' ms':''}" role="group" aria-label="우리 만난 날 ${ANNIV[0]}.${pad(ANNIV[1])}.${pad(ANNIV[2])} · ${nTxt}">`+
+      `<span class="dd-cap">${heart}우리 만난 날${msOn?`<span class="dd-ms">${nl}일</span>`:''}</span>`+
+      `<span class="dd-body"><b class="dd-num">${nTxt}</b><span class="dd-date">${String(ANNIV[0]).slice(2)}.${pad(ANNIV[1])}.${pad(ANNIV[2])}</span></span>`+
+    `</div>`+
+    `<div class="dd bday${left===0?' dday':''}" role="group" aria-label="여자친구 생일 ${pad(BDAY[0])}월 ${pad(BDAY[1])}일 · ${bTxt}">`+
+      `<span class="dd-cap">${cake}여자친구 생일</span>`+
+      `<span class="dd-body"><b class="dd-num">${bTxt}</b><span class="dd-date">${pad(BDAY[0])}.${pad(BDAY[1])}</span></span>`+
+    `</div>`;
+  box.dataset.dday=JSON.stringify({n:n,left:left});
+}
+/* 열어 둔 채로 자정(KST)을 넘기면 숫자를 다시 계산한다 */
+setInterval(()=>{ const [y,m,d]=kstYmd(); if(`${y}-${m}-${d}`!==annivStamp) renderAnniv(); },20000);
+
 document.getElementById('heroRegions').addEventListener('click',e=>{
   const b=e.target.closest('[data-region]'); if(!b) return;
   wxRegion=b.dataset.region;
@@ -4589,6 +4681,7 @@ function renderAll(){
   renderBrief();
   renderHeroWeek();
   renderHeroChips();
+  renderAnniv();
   renderMemo();
   renderCalendar();
   renderPortfolio();
