@@ -1633,7 +1633,7 @@ body.view-projects #cardProjects{display:flex;flex-direction:column}
 .pj-c-sub{margin-top:2px;font-size:11.5px;line-height:1.4;color:#93A7BC;letter-spacing:-.01em}
 .pj-c-top .pj-b{align-self:flex-start;margin-top:2px}
 
-.pj-desc{margin:11px 0 0;font-size:13px;line-height:1.6;color:#A9BACD;letter-spacing:-.01em}
+.pj-desc{margin:11px 0 0;font-size:13px;line-height:1.6;color:#A9BACD;letter-spacing:-.01em;word-break:keep-all}
 
 /* ---- 카드 안 진행도 ---- */
 .pj-prog{display:flex;align-items:center;gap:9px;margin-top:14px}
@@ -1676,7 +1676,7 @@ body.view-projects #cardProjects{display:flex;flex-direction:column}
 
 .pj-note{
   display:flex;align-items:flex-start;gap:7px;margin-top:10px;padding:8px 11px;border-radius:10px;
-  font-size:11.5px;line-height:1.5;color:#FFE7B8;letter-spacing:-.01em;
+  font-size:11.5px;line-height:1.5;color:#FFE7B8;letter-spacing:-.01em;word-break:keep-all;
   border:1px solid rgba(245,158,11,.24);background:rgba(245,158,11,.09);
 }
 
@@ -2003,12 +2003,12 @@ body.view-projects #cardProjects{display:flex;flex-direction:column}
       <header class="pj-hd">
         <div class="pj-hd-main">
           <div class="pj-eyebrow">PROJECTS</div>
-          <h2 class="pj-title">프로젝트 현황 <span>2026.11.30 기준</span></h2>
+          <h2 class="pj-title">프로젝트 현황 <span>2026.12.01 기준</span></h2>
           <p class="pj-sub">프로젝트마다 <b>큰 카드 하나</b> · 항목을 누르면 체크되고 이 기기에 저장됩니다.</p>
         </div>
         <div class="pj-counts">
           <span class="pj-cnt done"><b>1</b>완료</span>
-          <span class="pj-cnt doing"><b>1</b>진행중</span>
+          <span class="pj-cnt doing"><b>2</b>진행중</span>
           <span class="pj-cnt wait"><b>2</b>대기</span>
         </div>
       </header>
@@ -2133,7 +2133,7 @@ body.view-projects #cardProjects{display:flex;flex-direction:column}
               <span class="tx"><b>시작일</b> 정하기</span>
             </button>
           </div>
-          <div class="pj-note">‘시작일’만 정해지면 첫 대본 <b>4편</b>을 바로 준비합니다.</div>
+          <div class="pj-note"><span>‘시작일’만 정해지면 첫 대본 <b>4편</b>을 바로 준비합니다.</span></div>
 
           <div class="pj-done">
             <div class="pj-done-hd">이미 끝난 것</div>
@@ -2174,6 +2174,40 @@ body.view-projects #cardProjects{display:flex;flex-direction:column}
               <li><b>바탕화면 아이콘</b> 연결 완료</li>
             </ul>
           </div>
+        </article>
+
+        <!-- 5박스 · 한국어 어플 개발 -->
+        <article class="pj-card doing" data-pjcard aria-labelledby="pjNmKr">
+          <div class="pj-c-top">
+            <span class="pj-c-ico" aria-hidden="true">🇰🇷</span>
+            <div class="pj-c-id">
+              <div class="pj-c-nm" id="pjNmKr">한국어 어플 개발</div>
+              <div class="pj-c-sub">기획 초기 · 세부 현황 정리 대기</div>
+            </div>
+            <span class="pj-b doing"><i></i>진행중</span>
+          </div>
+          <p class="pj-desc">한국어 학습용 어플 개발 프로젝트 — 아직 초기라 큰 틀만 올려 두고, 세부 현황이 정리되면 이 카드에 그대로 반영합니다.</p>
+
+          <div class="pj-prog">
+            <span class="lb">내가 확인할 것</span>
+            <span class="bar"><i data-progress-bar></i></span>
+            <b data-progress-txt>0/3</b>
+          </div>
+          <div class="pj-list">
+            <button type="button" class="pj-check" role="checkbox" aria-checked="false" data-pjcheck="kr:status-doc">
+              <span class="bx" aria-hidden="true"></span>
+              <span class="tx"><b>개발 현황 문서</b> 받아서 이 카드에 반영</span>
+            </button>
+            <button type="button" class="pj-check" role="checkbox" aria-checked="false" data-pjcheck="kr:scope">
+              <span class="bx" aria-hidden="true"></span>
+              <span class="tx"><b>핵심 기능·화면 구성</b> 확정</span>
+            </button>
+            <button type="button" class="pj-check" role="checkbox" aria-checked="false" data-pjcheck="kr:test-build">
+              <span class="bx" aria-hidden="true"></span>
+              <span class="tx"><b>1차 테스트 빌드</b> 확인</span>
+            </button>
+          </div>
+          <div class="pj-note"><span>현황 문서만 오면 <b>완료 항목·할 일</b>을 바로 채워 넣습니다.</span></div>
         </article>
 
       </div>
