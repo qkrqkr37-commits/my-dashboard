@@ -1738,6 +1738,141 @@ body.view-projects #cardProjects{display:flex;flex-direction:column}
   .mnav button{white-space:nowrap;letter-spacing:-.01em;padding:0 1px;gap:3px}
   .mnav svg{width:18px;height:18px}
 }
+
+/* ==========================================================================
+   영어 단어장 페이지 (탭: 영어) — v1
+   · 단어 데이터는 english-vocab.json (세션별). index.html 수정 없이 단어 추가.
+   · 외움 체크·암기 모드만 전용 localStorage 키에 저장한다. (메인 KEY·백업 로직 무관)
+   ========================================================================== */
+#cardEnglish{display:none;padding:0;min-height:0;--accent:#22D3EE}
+body.view-english .board,
+body.view-english #cardLedger,
+body.view-english #cardProjects{display:none}
+body.view-english #cardEnglish{display:flex;flex-direction:column}
+body.view-english .app{grid-template-rows:minmax(0,1fr);padding-bottom:16px}
+
+.vc-scroll{
+  flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+  padding:16px 22px 24px;display:flex;flex-direction:column;gap:14px;
+}
+
+/* ---- header ---- */
+.vc-hd{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;flex:none}
+.vc-hd-main{min-width:0}
+.vc-eyebrow{font-size:9.5px;font-weight:600;letter-spacing:.2em;color:#8BE6F5}
+.vc-title{margin:4px 0 0;font-size:21px;font-weight:600;letter-spacing:-.025em;color:#F4F9FE;display:flex;align-items:center;gap:9px;flex-wrap:wrap;line-height:1.25}
+.vc-title span{font-size:11px;font-weight:500;letter-spacing:-.01em;color:#A3B7CA;background:rgba(148,163,184,.10);border:1px solid var(--line);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.vc-sub{margin:6px 0 0;font-size:12.5px;line-height:1.55;color:#A9BACD;letter-spacing:-.01em}
+.vc-sub b{color:#CFDCEA;font-weight:600}
+
+.vc-side{margin-left:auto;display:flex;flex-direction:column;gap:7px;align-items:flex-end}
+.vc-prog{display:flex;align-items:baseline;gap:5px;font-size:11.5px;letter-spacing:-.01em;color:#9FB4C8}
+.vc-prog b{font-size:16px;font-weight:700;color:#EAF7FD;font-variant-numeric:tabular-nums}
+.vc-prog em{margin-left:5px;font-style:normal;font-size:11px;color:#8CD9F0;font-variant-numeric:tabular-nums}
+.vc-bar{width:240px;max-width:100%;height:6px;border-radius:99px;background:rgba(148,163,184,.16);overflow:hidden}
+.vc-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#22D3EE,#10B981);transition:width .35s cubic-bezier(.4,0,.2,1)}
+
+.vc-filters{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.vc-filters button{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 12px;border-radius:99px;
+  font-size:11.5px;letter-spacing:-.01em;border:1px solid rgba(148,163,184,.18);
+  background:rgba(255,255,255,.03);color:#B8C8D8;white-space:nowrap;transition:background .18s,color .18s,border-color .18s}
+.vc-filters button:hover{color:#DCE9F5;background:rgba(255,255,255,.055)}
+.vc-filters button .n{font-size:10.5px;font-variant-numeric:tabular-nums;color:#8FA6BC}
+.vc-filters button.on{border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.12);color:#C9F5FF}
+.vc-filters button.on .n{color:#9FE8F7}
+#vcHideBtn.on{border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.13);color:#DDD6FE}
+
+/* ---- 세션 머리 · 단어 카드 ---- */
+.vc-groups{display:flex;flex-direction:column;gap:14px}
+.vc-group{display:flex;flex-direction:column;gap:9px}
+.vc-sess{display:flex;align-items:center;gap:9px;font-size:10.5px;font-weight:600;letter-spacing:.1em;color:#93A7BC}
+.vc-sess b{font-weight:600;letter-spacing:-.01em;font-size:11.5px;color:#B6C8DA}
+.vc-sess .n{font-weight:500;letter-spacing:-.01em;font-size:11px;color:#7E93A9;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vc-sess i{flex:1;height:1px;background:var(--line-soft)}
+
+.vc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;align-items:start}
+.vc-card{
+  position:relative;width:100%;min-width:0;display:flex;flex-direction:column;gap:6px;
+  padding:14px 42px 13px 15px;border-radius:15px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.048),rgba(255,255,255,.012));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.03);cursor:pointer;outline:none;
+  transition:border-color .18s,background .18s;
+}
+.vc-card:hover{border-color:rgba(34,211,238,.30);background:rgba(34,211,238,.05)}
+.vc-card:focus-visible{border-color:rgba(34,211,238,.6);box-shadow:0 0 0 2px rgba(34,211,238,.18)}
+.vc-w{font-size:20px;font-weight:650;letter-spacing:-.022em;line-height:1.25;color:#F4FAFF;word-break:break-word}
+.vc-pr{align-self:flex-start;font-size:11px;letter-spacing:-.01em;color:#A2B6C9;
+  background:rgba(148,163,184,.10);border:1px solid rgba(148,163,184,.16);border-radius:6px;padding:2px 7px}
+.vc-m{margin-top:1px;font-size:13.5px;font-weight:500;line-height:1.45;color:#D2E5F4;letter-spacing:-.01em}
+.vc-ex{font-size:12.5px;line-height:1.5;color:#8DA3B9;letter-spacing:-.01em}
+.vc-chk{position:absolute;top:13px;right:13px;width:22px;height:22px;border-radius:7px;
+  border:1.5px solid rgba(148,163,184,.35);display:grid;place-items:center;transition:background .18s,border-color .18s}
+.vc-chk::after{content:'';width:6px;height:11px;margin-top:-2px;border:solid #04121A;border-width:0 2.2px 2.2px 0;transform:rotate(42deg);opacity:0}
+.vc-card.on{border-color:rgba(16,185,129,.42);background:linear-gradient(180deg,rgba(16,185,129,.10),rgba(16,185,129,.035))}
+.vc-card.on .vc-chk{background:#10B981;border-color:#10B981;box-shadow:0 0 12px -2px rgba(16,185,129,.7)}
+.vc-card.on .vc-chk::after{opacity:1}
+.vc-card.on .vc-w{color:#CFF7E6}
+
+/* ---- 암기 모드: 뜻·예문 가리기 (카드 안 「뜻 보기」로 하나씩 확인) ---- */
+.vc-peek{display:none}
+#cardEnglish.vc-hide .vc-m,#cardEnglish.vc-hide .vc-ex{filter:blur(6px);opacity:.6;user-select:none;pointer-events:none}
+#cardEnglish.vc-hide .vc-card.peek .vc-m,#cardEnglish.vc-hide .vc-card.peek .vc-ex{filter:none;opacity:1}
+#cardEnglish.vc-hide .vc-peek{display:inline-flex;align-items:center;align-self:flex-start;margin-top:3px;height:26px;padding:0 10px;
+  border-radius:99px;font-size:11px;letter-spacing:-.01em;border:1px solid rgba(167,139,250,.34);
+  background:rgba(167,139,250,.10);color:#DDD6FE}
+
+/* ---- 불러오기 실패 · 빈 상태 ---- */
+.vc-note{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:14px 15px;border-radius:14px;
+  border:1px solid rgba(245,158,11,.28);background:rgba(245,158,11,.06);font-size:13px;line-height:1.5;color:#E8D5B4}
+.vc-note[hidden],.vc-empty[hidden]{display:none}
+.vc-note b{color:#FFE7B8}
+.vc-note button{margin-left:auto;height:30px;padding:0 12px;border-radius:99px;font-size:11.5px;
+  border:1px solid rgba(245,158,11,.4);background:rgba(245,158,11,.12);color:#FFE7B8;white-space:nowrap}
+.vc-empty{padding:22px 16px;text-align:center;border-radius:14px;border:1px dashed rgba(16,185,129,.30);
+  background:rgba(16,185,129,.06);font-size:13.5px;line-height:1.5;color:#A9F6D5}
+
+/* ---- 넓은 화면이지만 높이가 낮을 때 ---- */
+@media (min-width:1100px) and (max-height:880px){
+  .vc-scroll{padding:12px 18px 16px;gap:11px}
+  .vc-list{gap:9px}
+  .vc-w{font-size:18px}
+  .vc-ex{font-size:12px}
+}
+
+/* ---- 폰 ---- */
+@media (max-width:1099px){
+  .vc-scroll{flex:none;overflow:visible;padding:13px 12px calc(18px + env(safe-area-inset-bottom));gap:12px}
+  .vc-hd{gap:11px}
+  .vc-eyebrow{font-size:10.5px;letter-spacing:.18em}
+  .vc-title{font-size:19px;gap:7px}
+  .vc-title span{font-size:11.5px;padding:3px 9px}
+  .vc-sub{font-size:12.5px}
+  .vc-side{margin-left:0;width:100%;align-items:stretch;gap:8px}
+  .vc-prog b{font-size:17px}
+  .vc-bar{width:100%;height:7px}
+  .vc-filters{justify-content:flex-start;gap:7px}
+  .vc-filters button{height:34px;padding:0 13px;font-size:12.5px}
+  .vc-filters button .n{font-size:11.5px}
+  .vc-sess{font-size:11px}
+  .vc-sess b{font-size:12.5px}
+  .vc-sess .n{font-size:12px}
+  .vc-groups{gap:13px}
+  .vc-list{grid-template-columns:1fr;gap:10px}
+  .vc-card{padding:15px 46px 14px 15px;border-radius:14px;gap:6px}
+  .vc-w{font-size:22px}
+  .vc-pr{font-size:12px;padding:2px 8px}
+  .vc-m{font-size:15.5px;line-height:1.5}
+  .vc-ex{font-size:14px;line-height:1.55}
+  .vc-chk{top:15px;right:15px;width:24px;height:24px;border-radius:8px}
+  .vc-chk::after{width:6.5px;height:12px}
+  #cardEnglish.vc-hide .vc-peek{height:32px;padding:0 13px;font-size:12.5px}
+  .vc-note{font-size:13px;padding:13px 14px}
+}
+/* 탭이 6개가 되어도 아주 좁은 폰에서 줄바꿈·잘림 없이 맞도록 */
+@media (max-width:400px){
+  .mnav button{font-size:10px;letter-spacing:-.02em;gap:2px}
+  .mnav svg{width:16px;height:16px}
+}
 </style>
 </head>
 <body class="view-all">
@@ -1768,6 +1903,7 @@ body.view-projects #cardProjects{display:flex;flex-direction:column}
     <button data-view="portfolio">포트폴리오</button>
     <button data-view="ledger">가계부</button>
     <button data-view="projects">프로젝트</button>
+    <button data-view="english">영어</button>
   </nav>
   <div class="cmd-right">
     <button class="demo-chip" id="demoChip"><i></i><span id="demoChipTxt">예시 데이터 포함 · 클릭해 수정</span></button>
@@ -2219,6 +2355,44 @@ body.view-projects #cardProjects{display:flex;flex-direction:column}
 
     </div>
   </section>
+
+  <section class="card vocab-page" id="cardEnglish" aria-label="영어 단어장">
+    <div class="vc-scroll">
+
+      <header class="vc-hd">
+        <div class="vc-hd-main">
+          <div class="vc-eyebrow">ENGLISH VOCAB</div>
+          <h2 class="vc-title">영어 단어장 <span id="vcSessChip">불러오는 중…</span></h2>
+          <p class="vc-sub">카드를 누르면 <b>외움</b> 표시 · 이 기기에 저장됩니다.</p>
+        </div>
+        <div class="vc-side">
+          <div class="vc-prog">
+            <span>외움</span>
+            <b id="vcDone">0</b>
+            <span>/</span>
+            <b id="vcTotal">0</b>
+            <em id="vcPct">0%</em>
+          </div>
+          <div class="vc-bar" aria-hidden="true"><i id="vcBar"></i></div>
+          <div class="vc-filters" role="group" aria-label="단어 필터">
+            <button type="button" data-vcfilter="all" class="on" aria-pressed="true">전체 <span class="n" id="vcCntAll">0</span></button>
+            <button type="button" data-vcfilter="todo" aria-pressed="false">안 외운 것만 <span class="n" id="vcCntTodo">0</span></button>
+            <button type="button" id="vcHideBtn" aria-pressed="false">뜻 가리기</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="vc-groups" id="vcList"></div>
+
+      <div class="vc-note" id="vcNote" hidden>
+        <b>단어장을 불러오지 못했어요.</b>
+        <span>인터넷 연결을 확인하고 다시 시도해 주세요.</span>
+        <button type="button" id="vcRetry">다시 불러오기</button>
+      </div>
+      <div class="vc-empty" id="vcEmpty" hidden>다 외웠어요. 오늘은 여기까지! 🎉</div>
+
+    </div>
+  </section>
 </main>
 
 <nav class="mnav" id="mnav" aria-label="모바일 보기 전환">
@@ -2241,6 +2415,10 @@ body.view-projects #cardProjects{display:flex;flex-direction:column}
   <button data-view="projects">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3.8 7.5v9L12 21l8.2-4.5v-9L12 3Z"/><path d="M3.8 7.5 12 12l8.2-4.5M12 12v9"/></svg>
     프로젝트
+  </button>
+  <button data-view="english">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.2C10.6 4.7 8.5 4 6 4H4v14h2c2.5 0 4.6.7 6 2.2 1.4-1.5 3.5-2.2 6-2.2h2V4h-2c-2.5 0-4.6.7-6 2.2Z"/><path d="M12 6.2V20"/></svg>
+    영어
   </button>
 </nav>
 
@@ -4384,6 +4562,7 @@ function setView(v){
   document.querySelectorAll('#mnav button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
   if(v==='portfolio'){ pfActive=-1; renderPortfolio(); }
   if(v==='ledger'){ renderLedger(); }
+  if(v==='english'){ document.dispatchEvent(new CustomEvent('vc:open')); }
   window.scrollTo({top:0});
 }
 document.getElementById('views').addEventListener('click',e=>{
@@ -4620,6 +4799,217 @@ setInterval(()=>{ tick(); },60000);
   });
   // 버튼이므로 Space/Enter는 기본 동작으로 click이 발생한다. 중복 토글을 막기 위해 따로 처리하지 않는다.
   paint();
+})();
+</script>
+<script>
+/* =========================================================
+   영어 탭 · 단어장 (english-vocab.json)
+   · 단어는 JSON 세션에만 추가하면 된다 (index.html 수정 불필요).
+   · 외움 체크·암기 모드는 전용 키에만 저장 — 메인 KEY·백업·복원 로직은 건드리지 않는다.
+   ========================================================= */
+(function(){
+  var LS_DONE='jihwan_english_vocab_v1';
+  var LS_HIDE='jihwan_english_vocab_hide_v1';
+  var root=document.getElementById('cardEnglish');
+  if(!root) return;
+
+  var listEl=document.getElementById('vcList');
+  var noteEl=document.getElementById('vcNote');
+  var emptyEl=document.getElementById('vcEmpty');
+  var doneEl=document.getElementById('vcDone');
+  var totalEl=document.getElementById('vcTotal');
+  var pctEl=document.getElementById('vcPct');
+  var barEl=document.getElementById('vcBar');
+  var chipEl=document.getElementById('vcSessChip');
+  var cntAllEl=document.getElementById('vcCntAll');
+  var cntTodoEl=document.getElementById('vcCntTodo');
+  var hideBtn=document.getElementById('vcHideBtn');
+
+  var data=null, loading=false, filter='all';
+  var st={}, peek={};
+
+  try{
+    var raw=localStorage.getItem(LS_DONE);
+    var p=raw?JSON.parse(raw):null;
+    if(p&&typeof p==='object'&&!Array.isArray(p)) st=p;
+  }catch(e){ st={}; }
+
+  function esc(s){
+    return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function saveDone(){
+    try{ localStorage.setItem(LS_DONE,JSON.stringify(st)); return true; }
+    catch(e){
+      if(typeof toast==='function') toast('외움 표시를 저장하지 못했습니다 — 브라우저 저장 공간을 확인해 주세요',3200);
+      return false;
+    }
+  }
+  function allItems(){
+    var out=[];
+    if(!data||!data.sessions) return out;
+    data.sessions.forEach(function(s){
+      (s.items||[]).forEach(function(it){ out.push({s:s,it:it,key:s.id+'/'+it.id}); });
+    });
+    return out;
+  }
+
+  function updateSummary(){
+    var items=allItems();
+    var total=items.length, done=0;
+    items.forEach(function(x){ if(st[x.key]) done++; });
+    var pct=total?Math.round(done/total*100):0;
+    totalEl.textContent=total;
+    doneEl.textContent=done;
+    pctEl.textContent=pct+'%';
+    barEl.style.width=pct+'%';
+    cntAllEl.textContent=total;
+    cntTodoEl.textContent=Math.max(0,total-done);
+    [].slice.call(root.querySelectorAll('[data-sessn]')).forEach(function(el){
+      var sid=el.getAttribute('data-sessn');
+      var s=(data.sessions||[]).filter(function(x){ return x.id===sid; })[0];
+      if(!s) return;
+      var list=s.items||[];
+      var d=list.filter(function(it){ return !!st[sid+'/'+it.id]; }).length;
+      el.textContent=d+'/'+list.length+' 외움';
+    });
+    if(chipEl && data.sessions && data.sessions.length){
+      var last=data.sessions[data.sessions.length-1].id.split('-').join('.');
+      var label=last+' 수업';
+      if(data.sessions.length>1) label+=' 외 '+(data.sessions.length-1)+'회';
+      chipEl.textContent=label+' · '+total+'단어';
+    }
+  }
+
+  function cardHtml(it,key){
+    var on=!!st[key], pk=!!peek[key];
+    return '<div class="vc-card'+(on?' on':'')+(pk?' peek':'')+'" role="checkbox" tabindex="0" aria-checked="'+(on?'true':'false')+'"'
+      +' data-vckey="'+esc(key)+'" aria-label="'+esc(it.word)+' — '+esc(it.meaning)+'">'
+      +'<span class="vc-chk" aria-hidden="true"></span>'
+      +'<span class="vc-w">'+esc(it.word)+'</span>'
+      +'<span class="vc-pr">'+esc(it.pron)+'</span>'
+      +'<span class="vc-m">'+esc(it.meaning)+'</span>'
+      +'<span class="vc-ex">'+esc(it.example)+'</span>'
+      +'<button type="button" class="vc-peek" tabindex="-1">'+(pk?'가리기':'뜻 보기')+'</button>'
+      +'</div>';
+  }
+
+  function render(){
+    if(!data){ listEl.innerHTML=''; return; }
+    var html='';
+    data.sessions.slice().reverse().forEach(function(s){
+      var sItems=(s.items||[]).filter(function(it){
+        return filter==='all' || !st[s.id+'/'+it.id];
+      });
+      if(!sItems.length) return;
+      var list=s.items||[];
+      var d=list.filter(function(it){ return !!st[s.id+'/'+it.id]; }).length;
+      html+='<div class="vc-group">'
+        +'<div class="vc-sess"><b>'+esc(s.title)+'</b>'
+        +'<span class="n" data-sessn="'+esc(s.id)+'">'+d+'/'+list.length+' 외움</span><i></i></div>'
+        +'<div class="vc-list">';
+      sItems.forEach(function(it){ html+=cardHtml(it,s.id+'/'+it.id); });
+      html+='</div></div>';
+    });
+    listEl.innerHTML=html;
+    updateSummary();
+    var allDone=allItems().length>0 && allItems().every(function(x){ return !!st[x.key]; });
+    emptyEl.hidden=!(filter==='todo' && allDone);
+  }
+
+  function load(){
+    if(loading) return;
+    loading=true;
+    noteEl.hidden=true;
+    fetch('./english-vocab.json?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+      .then(function(j){
+        if(!j||!Array.isArray(j.sessions)) throw new Error('bad data');
+        data=j;
+        loading=false;
+        render();
+      })
+      .catch(function(){
+        loading=false;
+        data=null;
+        listEl.innerHTML='';
+        emptyEl.hidden=true;
+        noteEl.hidden=false;
+      });
+  }
+
+  function toggleCard(card){
+    var k=card.getAttribute('data-vckey');
+    if(!k || !data) return;
+    if(st[k]) delete st[k]; else st[k]=true;
+    saveDone();
+    if(filter==='all'){
+      var on=!!st[k];
+      card.classList.toggle('on',on);
+      card.setAttribute('aria-checked',on?'true':'false');
+      updateSummary();
+    } else {
+      render();
+    }
+  }
+  function togglePeek(card){
+    var k=card.getAttribute('data-vckey');
+    if(!k) return;
+    var on=!card.classList.contains('peek');
+    card.classList.toggle('peek',on);
+    if(on) peek[k]=true; else delete peek[k];
+    var b=card.querySelector('.vc-peek');
+    if(b) b.textContent=on?'가리기':'뜻 보기';
+  }
+  function setHide(on){
+    root.classList.toggle('vc-hide',on);
+    hideBtn.classList.toggle('on',on);
+    hideBtn.setAttribute('aria-pressed',on?'true':'false');
+    peek={};
+    [].slice.call(root.querySelectorAll('.vc-card.peek')).forEach(function(c){
+      c.classList.remove('peek');
+      var b=c.querySelector('.vc-peek');
+      if(b) b.textContent='뜻 보기';
+    });
+    try{ localStorage.setItem(LS_HIDE,on?'1':'0'); }catch(e){}
+  }
+  function setFilter(f){
+    filter=(f==='todo')?'todo':'all';
+    [].slice.call(root.querySelectorAll('[data-vcfilter]')).forEach(function(b){
+      var on=b.getAttribute('data-vcfilter')===filter;
+      b.classList.toggle('on',on);
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    render();
+  }
+
+  root.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t.closest) return;
+    if(t.closest('#vcHideBtn')){ setHide(!root.classList.contains('vc-hide')); return; }
+    if(t.closest('#vcRetry')){ load(); return; }
+    var pk=t.closest('.vc-peek');
+    if(pk){ e.preventDefault(); var c=pk.closest('.vc-card'); if(c) togglePeek(c); return; }
+    var fb=t.closest('[data-vcfilter]');
+    if(fb){ setFilter(fb.getAttribute('data-vcfilter')); return; }
+    var card=t.closest('.vc-card');
+    if(card){ toggleCard(card); }
+  });
+  root.addEventListener('keydown',function(e){
+    if(e.key!==' ' && e.key!=='Enter') return;
+    var card=(e.target.closest?e.target.closest('.vc-card'):null);
+    if(!card || e.target!==card) return;
+    e.preventDefault();
+    toggleCard(card);
+  });
+
+  try{ if(localStorage.getItem(LS_HIDE)==='1'){ root.classList.add('vc-hide'); hideBtn.classList.add('on'); hideBtn.setAttribute('aria-pressed','true'); } }catch(e){}
+
+  document.addEventListener('vc:open',function(){
+    if(!data && !loading) load();
+    else if(data) updateSummary();
+  });
 })();
 </script>
 <script>

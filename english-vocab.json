@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-02T10:55:00+09:00",
+  "sessions": [
+    {
+      "id": "2026-12-02",
+      "title": "2026.12.02 영어 회화 수업",
+      "items": [
+        { "id": "improve", "word": "improve", "pron": "임프루-브", "meaning": "나아지다, 늘다", "example": "My English has improved." },
+        { "id": "reduce", "word": "reduce", "pron": "리듀-스", "meaning": "줄이다", "example": "I want to reduce the classes." },
+        { "id": "cousin", "word": "cousin", "pron": "커즌", "meaning": "사촌", "example": "My cousin is younger than me." },
+        { "id": "upset", "word": "upset", "pron": "업셋", "meaning": "속상한, 삐진", "example": "My girlfriend was upset." },
+        { "id": "cheer-up", "word": "cheer up", "pron": "치어 업", "meaning": "기분을 풀어주다", "example": "I went to cheer her up." },
+        { "id": "by-the-way", "word": "by the way", "pron": "바이 더 웨이", "meaning": "그런데, 참", "example": "By the way, I have a question." },
+        { "id": "secret", "word": "secret", "pron": "시-크릿", "meaning": "비밀", "example": "It's a secret from my dad." },
+        { "id": "next-year", "word": "next year", "pron": "넥스트 이어", "meaning": "내년", "example": "Next year, I'll study harder." },
+        { "id": "dollar-cost-averaging", "word": "dollar-cost averaging", "pron": "달러 코스트 애버리징", "meaning": "적립식 투자", "example": "I do monthly investing." },
+        { "id": "plan", "word": "plan", "pron": "플랜", "meaning": "계획", "example": "I have a plan for next year." },
+        { "id": "individual-stock", "word": "individual stock", "pron": "인디비주얼 스탁", "meaning": "개별주", "example": "Individual stocks are riskier than funds." },
+        { "id": "this-week", "word": "this week", "pron": "디스 위-크", "meaning": "이번 주", "example": "I'm busy this week." },
+        { "id": "tomorrow", "word": "tomorrow", "pron": "터모-로우", "meaning": "내일", "example": "See you tomorrow." },
+        { "id": "call-by-name", "word": "call ~ by name", "pron": "콜 바이 네임", "meaning": "이름으로 부르다", "example": "I call him by his name." },
+        { "id": "interest", "word": "interest", "pron": "인트러스트", "meaning": "관심, 이자", "example": "I have an interest in investing." },
+        { "id": "nephew", "word": "nephew", "pron": "네퓨", "meaning": "조카(남)", "example": "I have a nephew." },
+        { "id": "daughter", "word": "daughter", "pron": "도-터", "meaning": "딸", "example": "He has a daughter." },
+        { "id": "marriage-get-married", "word": "marriage / get married", "pron": "매리지 / 겟 매리드", "meaning": "결혼 / 결혼하다", "example": "They got married last year." },
+        { "id": "nagging", "word": "nagging", "pron": "내깅", "meaning": "잔소리", "example": "It sounds like nagging to me." },
+        { "id": "marriage-partner", "word": "marriage partner", "pron": "매리지 파트너", "meaning": "결혼 상대", "example": "They don't like my girlfriend as a marriage partner." }
+      ]
+    }
+  ]
+}
