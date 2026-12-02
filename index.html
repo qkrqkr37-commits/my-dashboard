@@ -2139,13 +2139,14 @@ body.view-english .app{grid-template-rows:minmax(0,1fr);padding-bottom:16px}
       <header class="pj-hd">
         <div class="pj-hd-main">
           <div class="pj-eyebrow">PROJECTS</div>
-          <h2 class="pj-title">프로젝트 현황 <span>2026.12.01 기준</span></h2>
+          <h2 class="pj-title">프로젝트 현황 <span>2026.12.02 기준</span></h2>
           <p class="pj-sub">프로젝트마다 <b>큰 카드 하나</b> · 항목을 누르면 체크되고 이 기기에 저장됩니다.</p>
         </div>
         <div class="pj-counts">
           <span class="pj-cnt done"><b>1</b>완료</span>
-          <span class="pj-cnt doing"><b>2</b>진행중</span>
-          <span class="pj-cnt wait"><b>2</b>대기</span>
+          <span class="pj-cnt doing"><b>3</b>진행중</span>
+          <span class="pj-cnt wait"><b>1</b>대기</span>
+          <span class="pj-cnt hold"><b>1</b>보류</span>
         </div>
       </header>
 
@@ -2194,7 +2195,50 @@ body.view-english .app{grid-template-rows:minmax(0,1fr);padding-bottom:16px}
           </div>
         </article>
 
-        <!-- 2박스 · 골목사장 모험판 -->
+        <!-- 2박스 · 폰 위젯 -->
+        <article class="pj-card doing" data-pjcard aria-labelledby="pjNmWidget">
+          <div class="pj-c-top">
+            <span class="pj-c-ico" aria-hidden="true">📱</span>
+            <div class="pj-c-id">
+              <div class="pj-c-nm" id="pjNmWidget">폰 위젯</div>
+              <div class="pj-c-sub">3차 전달 · 폰 확인만 남음</div>
+            </div>
+            <span class="pj-b doing"><i></i>진행중</span>
+          </div>
+          <p class="pj-desc">폰 바탕화면에 두는 전용 위젯 “내 위젯” — 달력부터 영어 단어까지 한 화면에서 위아래로 넘겨 봅니다.</p>
+
+          <div class="pj-prog">
+            <span class="lb">내가 확인할 것</span>
+            <span class="bar"><i data-progress-bar></i></span>
+            <b data-progress-txt>0/3</b>
+          </div>
+          <div class="pj-list">
+            <button type="button" class="pj-check" role="checkbox" aria-checked="false" data-pjcheck="widget:install-v3">
+              <span class="bx" aria-hidden="true"></span>
+              <span class="tx">기존 앱 위에 <b>3차 APK</b> 덮어 설치하기</span>
+            </button>
+            <button type="button" class="pj-check" role="checkbox" aria-checked="false" data-pjcheck="widget:scroll-clip">
+              <span class="bx" aria-hidden="true"></span>
+              <span class="tx">위젯 안 <b>위아래 스크롤</b>과 작은 크기에서 <b>잘림</b> 확인</span>
+            </button>
+            <button type="button" class="pj-check" role="checkbox" aria-checked="false" data-pjcheck="widget:vocab-tab">
+              <span class="bx" aria-hidden="true"></span>
+              <span class="tx"><b>영어 단어</b>에서 뜻 가리기·눌러 보기를 확인</span>
+            </button>
+          </div>
+
+          <div class="pj-done">
+            <div class="pj-done-hd">이미 끝난 것</div>
+            <ul>
+              <li><b>1·2차</b> — 바탕화면 설치 · 달력 탭 · 폰 캘린더 읽기</li>
+              <li><b>3차</b> — 브리핑 자리를 <b>영어 단어장</b>으로 교체</li>
+              <li>디데이 표시는 오른쪽 위 <b>한 줄로 작게</b></li>
+              <li>탭 대신 <b>한 화면 세로 스크롤</b> (달력 → 일정 → 루틴 → 프로젝트 → 단어)</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 3박스 · 골목사장 모험판 -->
         <article class="pj-card wait" data-pjcard aria-labelledby="pjNmAlley">
           <div class="pj-c-top">
             <span class="pj-c-ico" aria-hidden="true">🏪</span>
@@ -2230,22 +2274,22 @@ body.view-english .app{grid-template-rows:minmax(0,1fr);padding-bottom:16px}
           </div>
         </article>
 
-        <!-- 3박스 · 쇼츠 채널 -->
-        <article class="pj-card wait" data-pjcard aria-labelledby="pjNmShorts">
+        <!-- 4박스 · 쇼츠 · 릴스 -->
+        <article class="pj-card doing" data-pjcard aria-labelledby="pjNmShorts">
           <div class="pj-c-top">
             <span class="pj-c-ico" aria-hidden="true">🎬</span>
             <div class="pj-c-id">
-              <div class="pj-c-nm" id="pjNmShorts">쇼츠 채널</div>
-              <div class="pj-c-sub">5개 항목 결정만 남음</div>
+              <div class="pj-c-nm" id="pjNmShorts">쇼츠 · 릴스</div>
+              <div class="pj-c-sub">편집 세팅 1단계 확인 · 채널 설정 남음</div>
             </div>
-            <span class="pj-b wait"><i></i>대기</span>
+            <span class="pj-b doing"><i></i>진행중</span>
           </div>
-          <p class="pj-desc">생활자의 눈으로 보는 ‘매일 경제 1분’ — 유튜브 쇼츠 채널.</p>
+          <p class="pj-desc">생활자의 눈으로 보는 ‘매일 경제 1분’ 쇼츠·릴스 — 영상 자동편집 세팅과 채널 설정을 같이 준비 중입니다.</p>
 
           <div class="pj-prog">
             <span class="lb">내가 정할 것</span>
             <span class="bar"><i data-progress-bar></i></span>
-            <b data-progress-txt>0/5</b>
+            <b data-progress-txt>0/6</b>
           </div>
           <div class="pj-list">
             <button type="button" class="pj-check" role="checkbox" aria-checked="false" data-pjcheck="short:name">
@@ -2268,18 +2312,24 @@ body.view-english .app{grid-template-rows:minmax(0,1fr);padding-bottom:16px}
               <span class="bx" aria-hidden="true"></span>
               <span class="tx"><b>시작일</b> 정하기</span>
             </button>
+            <button type="button" class="pj-check" role="checkbox" aria-checked="false" data-pjcheck="short:subtitle">
+              <span class="bx" aria-hidden="true"></span>
+              <span class="tx">자막 박스 모양(각진·둥근) 중 <b>최종 쪽</b> 정하고 45초 원본 노트북으로 옮기기</span>
+            </button>
           </div>
-          <div class="pj-note"><span>‘시작일’만 정해지면 첫 대본 <b>4편</b>을 바로 준비합니다.</span></div>
+          <div class="pj-note"><span>자막 모양과 글꼴만 정해지면 45초 영상 <b>전체 테스트</b>로 넘어갑니다.</span></div>
 
           <div class="pj-done">
             <div class="pj-done-hd">이미 끝난 것</div>
             <ul>
               <li><b>운영안 초안</b> 작성 · 검토 회신 완료</li>
+              <li><b>편집 지침서 1단계</b> 점검 — 제목 색·자막이 어긋난 원인 찾음</li>
+              <li>FFmpeg 설치 · 5초 <b>타이틀 카드</b> 렌더 성공</li>
             </ul>
           </div>
         </article>
 
-        <!-- 4박스 · 작은 AI 사무실 -->
+        <!-- 5박스 · 작은 AI 사무실 -->
         <article class="pj-card done" data-pjcard aria-labelledby="pjNmOffice">
           <div class="pj-c-top">
             <span class="pj-c-ico" aria-hidden="true">🖥️</span>
@@ -2312,17 +2362,17 @@ body.view-english .app{grid-template-rows:minmax(0,1fr);padding-bottom:16px}
           </div>
         </article>
 
-        <!-- 5박스 · 한국어 어플 개발 -->
-        <article class="pj-card doing" data-pjcard aria-labelledby="pjNmKr">
+        <!-- 6박스 · 한국어 어플 개발 -->
+        <article class="pj-card hold" data-pjcard aria-labelledby="pjNmKr">
           <div class="pj-c-top">
             <span class="pj-c-ico" aria-hidden="true">🇰🇷</span>
             <div class="pj-c-id">
               <div class="pj-c-nm" id="pjNmKr">한국어 어플 개발</div>
-              <div class="pj-c-sub">기획 초기 · 세부 현황 정리 대기</div>
+              <div class="pj-c-sub">보류 · 다시 시작은 지시가 있을 때</div>
             </div>
-            <span class="pj-b doing"><i></i>진행중</span>
+            <span class="pj-b hold"><i></i>보류</span>
           </div>
-          <p class="pj-desc">한국어 학습용 어플 개발 프로젝트 — 아직 초기라 큰 틀만 올려 두고, 세부 현황이 정리되면 이 카드에 그대로 반영합니다.</p>
+          <p class="pj-desc">한국어 학습용 어플 개발 프로젝트 — 첫 시험판은 여행 회화 중심이었고, 실제로 쓸 문장이 더 필요하다는 판단에 지금은 멈춰 있습니다.</p>
 
           <div class="pj-prog">
             <span class="lb">내가 확인할 것</span>
@@ -2343,14 +2393,14 @@ body.view-english .app{grid-template-rows:minmax(0,1fr);padding-bottom:16px}
               <span class="tx"><b>1차 테스트 빌드</b> 확인</span>
             </button>
           </div>
-          <div class="pj-note"><span>현황 문서만 오면 <b>완료 항목·할 일</b>을 바로 채워 넣습니다.</span></div>
+          <div class="pj-note"><span>보류 중인 카드입니다. 다시 시작하기로 하면 <b>완료 항목·할 일</b>을 채워 넣습니다.</span></div>
         </article>
 
       </div>
 
       <div class="pj-foot">
         <span class="lb">다음 차례</span>
-        <span>단어 설명 1,000여 개 통독 검토 · 앱 소스 백업 · 쇼츠 채널명 중복 확인</span>
+        <span>위젯 3차 폰 확인 · 자막 모양 정하기 · 앱 소스 백업</span>
       </div>
 
     </div>
