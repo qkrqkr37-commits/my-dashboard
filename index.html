@@ -5010,6 +5010,10 @@ setInterval(()=>{ tick(); },60000);
     if(!data && !loading) load();
     else if(data) updateSummary();
   });
+
+  /* 저장된 보기가 이미 '영어'이면(새로고침·앱 재실행) vc:open 이벤트는 이 스크립트보다
+     먼저 발생하므로, 여기서 한 번 직접 불러온다. */
+  if(document.body.classList.contains('view-english') && !data && !loading) load();
 })();
 </script>
 <script>
