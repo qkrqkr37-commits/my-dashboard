@@ -1831,6 +1831,17 @@ body.view-english .app{grid-template-rows:minmax(0,1fr);padding-bottom:16px}
 .vc-filters button.on .n{color:#9FE8F7}
 #vcHideBtn.on{border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.13);color:#DDD6FE}
 
+/* 수업 날짜 칩 (12/03 · 12/02 · 전체) */
+.vc-dates{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.vc-dates button{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:99px;
+  font-size:11px;letter-spacing:-.01em;border:1px solid rgba(148,163,184,.16);background:rgba(255,255,255,.02);
+  color:#A9BACD;white-space:nowrap;font-variant-numeric:tabular-nums;transition:background .18s,color .18s,border-color .18s}
+.vc-dates button:hover{color:#DCE9F5;background:rgba(255,255,255,.05)}
+.vc-dates button .n{font-size:10px;color:#8FA6BC}
+.vc-dates button .tg{font-size:9px;font-weight:700;letter-spacing:.02em;color:#04121A;background:#8BE6F5;border-radius:99px;padding:1px 5px}
+.vc-dates button.on{border-color:rgba(34,211,238,.42);background:rgba(34,211,238,.10);color:#C9F5FF}
+.vc-dates button.on .n{color:#9FE8F7}
+
 /* ---- 세션 머리 · 단어 카드 ---- */
 .vc-groups{display:flex;flex-direction:column;gap:14px}
 .vc-group{display:flex;flex-direction:column;gap:9px}
@@ -1838,6 +1849,18 @@ body.view-english .app{grid-template-rows:minmax(0,1fr);padding-bottom:16px}
 .vc-sess b{font-weight:600;letter-spacing:-.01em;font-size:11.5px;color:#B6C8DA}
 .vc-sess .n{font-weight:500;letter-spacing:-.01em;font-size:11px;color:#7E93A9;white-space:nowrap;font-variant-numeric:tabular-nums}
 .vc-sess i{flex:1;height:1px;background:var(--line-soft)}
+
+/* 카테고리 소제목 (일·돈·직업 / 법·책임 …) */
+.vc-gsub{display:flex;align-items:center;gap:8px;margin-top:2px;font-size:11.5px;font-weight:600;letter-spacing:-.005em;color:#8BE6F5}
+.vc-gsub::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(34,211,238,.24),rgba(34,211,238,0))}
+
+/* 헷갈리기 쉬운 것 노트 */
+.vc-tipbox{margin-top:3px;padding:12px 14px;border-radius:13px;border:1px dashed rgba(167,139,250,.30);
+  background:rgba(167,139,250,.07);display:flex;flex-direction:column;gap:7px}
+.vc-tipbox>b{font-size:10.5px;font-weight:600;letter-spacing:.08em;color:#DDD6FE}
+.vc-tipbox ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.vc-tipbox li{font-size:12.5px;line-height:1.5;color:#C9BFE6;letter-spacing:-.01em}
+.vc-tipbox li b{color:#E7E1FA;font-weight:600}
 
 .vc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;align-items:start}
 .vc-card{
@@ -1902,6 +1925,13 @@ body.view-english .app{grid-template-rows:minmax(0,1fr);padding-bottom:16px}
   .vc-filters{justify-content:flex-start;gap:7px}
   .vc-filters button{height:34px;padding:0 13px;font-size:12.5px}
   .vc-filters button .n{font-size:11.5px}
+  .vc-dates{justify-content:flex-start;gap:6px}
+  .vc-dates button{height:30px;padding:0 11px;font-size:12px}
+  .vc-dates button .n{font-size:11px}
+  .vc-gsub{font-size:12.5px}
+  .vc-tipbox{padding:13px 14px;gap:8px}
+  .vc-tipbox>b{font-size:11px}
+  .vc-tipbox li{font-size:13.5px;line-height:1.55}
   .vc-sess{font-size:11px}
   .vc-sess b{font-size:12.5px}
   .vc-sess .n{font-size:12px}
@@ -2477,6 +2507,7 @@ body.view-english .app{grid-template-rows:minmax(0,1fr);padding-bottom:16px}
             <em id="vcPct">0%</em>
           </div>
           <div class="vc-bar" aria-hidden="true"><i id="vcBar"></i></div>
+          <div class="vc-dates" id="vcDates" role="group" aria-label="수업 날짜 선택"></div>
           <div class="vc-filters" role="group" aria-label="단어 필터">
             <button type="button" data-vcfilter="all" class="on" aria-pressed="true">전체 <span class="n" id="vcCntAll">0</span></button>
             <button type="button" data-vcfilter="todo" aria-pressed="false">안 외운 것만 <span class="n" id="vcCntTodo">0</span></button>
@@ -5109,8 +5140,10 @@ setInterval(()=>{ tick(); },60000);
   var cntAllEl=document.getElementById('vcCntAll');
   var cntTodoEl=document.getElementById('vcCntTodo');
   var hideBtn=document.getElementById('vcHideBtn');
+  var datesEl=document.getElementById('vcDates');
 
   var data=null, loading=false, filter='all';
+  var sessFilter='latest';   /* 'all' | 'latest' | 'YYYY-MM-DD' */
   var st={}, peek={};
 
   try{
@@ -5140,8 +5173,61 @@ setInterval(()=>{ tick(); },60000);
     return out;
   }
 
+  /* --- 세션(수업 날짜) 정렬·필터 --- */
+  function sortedSessions(){
+    var ss=(data&&data.sessions)?data.sessions.slice():[];
+    ss.sort(function(a,b){ return a.id<b.id?-1:(a.id>b.id?1:0); });
+    return ss;
+  }
+  function latestId(){
+    var ss=sortedSessions();
+    return ss.length?ss[ss.length-1].id:'';
+  }
+  function activeSessId(){
+    var ss=sortedSessions();
+    if(!ss.length) return 'all';
+    if(sessFilter==='all') return 'all';
+    if(sessFilter==='latest') return ss[ss.length-1].id;
+    return ss.some(function(s){ return s.id===sessFilter; })?sessFilter:ss[ss.length-1].id;
+  }
+  function visibleSessions(){
+    var ss=sortedSessions(), a=activeSessId();
+    if(a==='all') return ss;
+    return ss.filter(function(s){ return s.id===a; });
+  }
+  function visibleItems(){
+    var out=[];
+    visibleSessions().forEach(function(s){
+      (s.items||[]).forEach(function(it){ out.push({s:s,it:it,key:s.id+'/'+it.id}); });
+    });
+    return out;
+  }
+  function todayStr(){
+    var d=new Date();
+    var m=('0'+(d.getMonth()+1)).slice(-2), dd=('0'+d.getDate()).slice(-2);
+    return d.getFullYear()+'-'+m+'-'+dd;
+  }
+  function mmdd(id){
+    var p=String(id||'').split('-');
+    return p.length===3?(p[1]+'/'+p[2]):String(id||'');
+  }
+
+  function renderDates(){
+    if(!datesEl) return;
+    var ss=sortedSessions();
+    if(!ss.length){ datesEl.innerHTML=''; return; }
+    var a=activeSessId(), t=todayStr();
+    var html='<button type="button" data-vcsess="all"'+(a==='all'?' class="on"':'')+'>전체 날짜 <span class="n">'+allItems().length+'</span></button>';
+    ss.slice().reverse().forEach(function(s){
+      var n=(s.items||[]).length;
+      html+='<button type="button" data-vcsess="'+esc(s.id)+'"'+(a===s.id?' class="on"':'')+'>'
+        +mmdd(s.id)+(s.id===t?' <span class="tg">오늘</span>':'')+' <span class="n">'+n+'</span></button>';
+    });
+    datesEl.innerHTML=html;
+  }
+
   function updateSummary(){
-    var items=allItems();
+    var items=visibleItems();
     var total=items.length, done=0;
     items.forEach(function(x){ if(st[x.key]) done++; });
     var pct=total?Math.round(done/total*100):0;
@@ -5160,11 +5246,25 @@ setInterval(()=>{ tick(); },60000);
       el.textContent=d+'/'+list.length+' 외움';
     });
     if(chipEl && data.sessions && data.sessions.length){
-      var last=data.sessions[data.sessions.length-1].id.split('-').join('.');
+      var ss=sortedSessions();
+      var last=ss[ss.length-1].id.split('-').join('.');
       var label=last+' 수업';
-      if(data.sessions.length>1) label+=' 외 '+(data.sessions.length-1)+'회';
+      if(ss.length>1) label+=' 외 '+(ss.length-1)+'회';
+      var a=activeSessId();
+      if(a!=='all') label=mmdd(a)+' 수업';
       chipEl.textContent=label+' · '+total+'단어';
     }
+  }
+
+  function tipboxHtml(s){
+    if(!s.tips||!s.tips.length) return '';
+    return '<div class="vc-tipbox"><b>헷갈리기 쉬운 것</b><ul>'
+      +s.tips.map(function(t){
+        var head=(t&&typeof t==='object')?(t.t||''):String(t||'');
+        var desc=(t&&typeof t==='object')?(t.d||''):'';
+        return '<li><b>'+esc(head)+'</b>'+(desc?' — '+esc(desc):'')+'</li>';
+      }).join('')
+      +'</ul></div>';
   }
 
   function cardHtml(it,key){
@@ -5183,23 +5283,36 @@ setInterval(()=>{ tick(); },60000);
   function render(){
     if(!data){ listEl.innerHTML=''; return; }
     var html='';
-    data.sessions.slice().reverse().forEach(function(s){
-      var sItems=(s.items||[]).filter(function(it){
+    visibleSessions().slice().reverse().forEach(function(s){
+      var list=s.items||[];
+      var sItems=list.filter(function(it){
         return filter==='all' || !st[s.id+'/'+it.id];
       });
-      if(!sItems.length) return;
-      var list=s.items||[];
       var d=list.filter(function(it){ return !!st[s.id+'/'+it.id]; }).length;
+      var body='', cur=null, run=[];
+      function flush(){
+        if(!run.length) return;
+        body+=(cur?'<div class="vc-gsub">'+esc(cur)+'</div>':'')+'<div class="vc-list">'+run.join('')+'</div>';
+        run=[];
+      }
+      sItems.forEach(function(it){
+        var g=it.group||'';
+        if(g!==cur){ flush(); cur=g; }
+        run.push(cardHtml(it,s.id+'/'+it.id));
+      });
+      flush();
+      body+=tipboxHtml(s);
+      if(!body) return;
       html+='<div class="vc-group">'
         +'<div class="vc-sess"><b>'+esc(s.title)+'</b>'
         +'<span class="n" data-sessn="'+esc(s.id)+'">'+d+'/'+list.length+' 외움</span><i></i></div>'
-        +'<div class="vc-list">';
-      sItems.forEach(function(it){ html+=cardHtml(it,s.id+'/'+it.id); });
-      html+='</div></div>';
+        +body+'</div>';
     });
     listEl.innerHTML=html;
     updateSummary();
-    var allDone=allItems().length>0 && allItems().every(function(x){ return !!st[x.key]; });
+    renderDates();
+    var vi=visibleItems();
+    var allDone=vi.length>0 && vi.every(function(x){ return !!st[x.key]; });
     emptyEl.hidden=!(filter==='todo' && allDone);
   }
 
@@ -5273,6 +5386,8 @@ setInterval(()=>{ tick(); },60000);
     var t=e.target;
     if(!t.closest) return;
     if(t.closest('#vcHideBtn')){ setHide(!root.classList.contains('vc-hide')); return; }
+    var sb=t.closest('[data-vcsess]');
+    if(sb){ sessFilter=sb.getAttribute('data-vcsess')||'latest'; peek={}; render(); return; }
     if(t.closest('#vcRetry')){ load(); return; }
     var pk=t.closest('.vc-peek');
     if(pk){ e.preventDefault(); var c=pk.closest('.vc-card'); if(c) togglePeek(c); return; }

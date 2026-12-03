@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-02T10:55:00+09:00",
+  "updated_at": "2026-12-03T13:30:00+09:00",
   "sessions": [
     {
       "id": "2026-12-02",
@@ -26,6 +26,63 @@
         { "id": "marriage-get-married", "word": "marriage / get married", "pron": "매리지 / 겟 매리드", "meaning": "결혼 / 결혼하다", "example": "They got married last year." },
         { "id": "nagging", "word": "nagging", "pron": "내깅", "meaning": "잔소리", "example": "It sounds like nagging to me." },
         { "id": "marriage-partner", "word": "marriage partner", "pron": "매리지 파트너", "meaning": "결혼 상대", "example": "They don't like my girlfriend as a marriage partner." }
+      ]
+    },
+    {
+      "id": "2026-12-03",
+      "title": "2026.12.03 영어 회화 수업",
+      "tips": [
+        { "t": "anxious / uneasy / insecure", "d": "anxious = 마음이 불안 · uneasy = 께름칙함 · insecure = 직업·상황이 불안정" },
+        { "t": "pay / get paid", "d": "pay는 주는 쪽, get paid는 받는 쪽" },
+        { "t": "tired / tiring", "d": "tired = 내가 피곤 · tiring = 일이 피곤하게 함" },
+        { "t": "비교급 만들기", "d": "긴 형용사는 more / the most, 짧은 형용사는 -er / the -est" }
+      ],
+      "items": [
+        { "id": "hire", "word": "hire", "pron": "하이어", "meaning": "채용하다", "example": "They hire bus drivers.", "group": "일 · 돈 · 직업" },
+        { "id": "foreigner", "word": "foreigner", "pron": "포-리너", "meaning": "외국인", "example": "Can they hire foreigners?", "group": "일 · 돈 · 직업" },
+        { "id": "nationality", "word": "nationality", "pron": "내셔낼러티", "meaning": "국적", "example": "People of other nationalities.", "group": "일 · 돈 · 직업" },
+        { "id": "pay-get-paid", "word": "pay / get paid", "pron": "페이 / 겟 페이드", "meaning": "지급하다 / 받다", "example": "The more you work, the more you get paid.", "group": "일 · 돈 · 직업" },
+        { "id": "night-differential", "word": "night differential", "pron": "나이트 디퍼렌셜", "meaning": "야간 수당", "example": "Night workers get a night differential.", "group": "일 · 돈 · 직업" },
+        { "id": "fee", "word": "fee", "pron": "피-", "meaning": "요금, 수수료", "example": "There is an extra fee.", "group": "일 · 돈 · 직업" },
+        { "id": "on-average", "word": "on average", "pron": "온 애버리지", "meaning": "평균적으로", "example": "On average, it's about 300 to 400.", "group": "일 · 돈 · 직업" },
+        { "id": "stable-job", "word": "stable job", "pron": "스테이블 잡", "meaning": "안정적인 직업", "example": "I want a stable job.", "group": "일 · 돈 · 직업" },
+        { "id": "company", "word": "company", "pron": "컴퍼니", "meaning": "회사", "example": "Many companies don't pay.", "group": "일 · 돈 · 직업" },
+        { "id": "factory", "word": "factory", "pron": "팩토리", "meaning": "공장 (추정)", "example": "He works in a factory.", "group": "일 · 돈 · 직업" },
+
+        { "id": "law", "word": "law", "pron": "로-", "meaning": "법", "example": "It's against the law.", "group": "법 · 책임" },
+        { "id": "loophole", "word": "loophole", "pron": "루프호울", "meaning": "법의 허점", "example": "Companies use loopholes.", "group": "법 · 책임" },
+        { "id": "responsible", "word": "responsible", "pron": "리스판서블", "meaning": "책임이 있는", "example": "Seoul is responsible for bus companies.", "group": "법 · 책임" },
+        { "id": "cheat", "word": "cheat", "pron": "치-트", "meaning": "속이다", "example": "They can't cheat.", "group": "법 · 책임" },
+
+        { "id": "self-driving", "word": "self-driving", "pron": "셀프 드라이빙", "meaning": "자율주행의", "example": "Self-driving buses are coming.", "group": "기술 · 감정 · 생각" },
+        { "id": "grow-growth", "word": "grow / growth", "pron": "그로우 / 그로우스", "meaning": "성장하다 / 성장", "example": "It is growing fast.", "group": "기술 · 감정 · 생각" },
+        { "id": "develop", "word": "develop", "pron": "디벨렆", "meaning": "발전하다", "example": "Technology develops quickly.", "group": "기술 · 감정 · 생각" },
+        { "id": "advance", "word": "advance", "pron": "어드밴스", "meaning": "발전하다, 진보하다", "example": "It is advancing rapidly.", "group": "기술 · 감정 · 생각" },
+        { "id": "rapidly", "word": "rapidly", "pron": "래피들리", "meaning": "빠르게", "example": "It is changing rapidly.", "group": "기술 · 감정 · 생각" },
+        { "id": "anxious", "word": "anxious", "pron": "앵크셔스", "meaning": "불안한", "example": "I feel anxious.", "group": "기술 · 감정 · 생각" },
+        { "id": "uneasy", "word": "uneasy", "pron": "언이-지", "meaning": "마음이 편치 않은", "example": "I feel uneasy about it.", "group": "기술 · 감정 · 생각" },
+        { "id": "insecure", "word": "insecure", "pron": "인시큐어", "meaning": "불안정한", "example": "My job feels insecure.", "group": "기술 · 감정 · 생각" },
+        { "id": "plan", "word": "plan", "pron": "플랜", "meaning": "계획", "example": "What is your plan?", "group": "기술 · 감정 · 생각" },
+        { "id": "try-to", "word": "try (to)", "pron": "트라이 (투)", "meaning": "시도하다 / ~하려고 노력하다", "example": "I'll try to study every day.", "group": "기술 · 감정 · 생각" },
+
+        { "id": "pay-attention-to", "word": "pay attention to ~", "pron": "페이 어텐션 투", "meaning": "~에 신경 쓰다", "example": "Please pay attention to the road.", "group": "자주 쓰는 표현" },
+        { "id": "care-about", "word": "care about ~", "pron": "케어 어바웃", "meaning": "~을 신경 쓰다", "example": "I care about my family.", "group": "자주 쓰는 표현" },
+        { "id": "look-into", "word": "look into ~", "pron": "룩 인투", "meaning": "~을 알아보다", "example": "I'll look into it.", "group": "자주 쓰는 표현" },
+        { "id": "dont-think-much-about-it", "word": "don't think much about it", "pron": "돈 씽크 머치 어바웃 잇", "meaning": "별생각 없다", "example": "I don't think much about it.", "group": "자주 쓰는 표현" },
+        { "id": "the-only-one-who", "word": "the only one who ~", "pron": "디 온리 원 후", "meaning": "~하는 유일한 사람", "example": "You're the only one who knows.", "group": "자주 쓰는 표현" },
+        { "id": "about", "word": "about", "pron": "어바웃", "meaning": "~ 정도", "example": "It takes about 10 minutes.", "group": "자주 쓰는 표현" },
+        { "id": "between-a-and-b", "word": "between A and B", "pron": "비트윈", "meaning": "A와 B 사이", "example": "Between Monday and Wednesday.", "group": "자주 쓰는 표현" },
+        { "id": "confirm", "word": "confirm", "pron": "컨펌", "meaning": "확인하다", "example": "Let me confirm the date.", "group": "자주 쓰는 표현" },
+        { "id": "next-monday", "word": "next Monday", "pron": "넥스트 먼데이", "meaning": "다음 주 월요일", "example": "I'll call you next Monday.", "group": "자주 쓰는 표현" },
+
+        { "id": "compare", "word": "compare", "pron": "컴페어", "meaning": "비교하다", "example": "Let's compare these two.", "group": "비교급 수업 (Lesson 12)" },
+        { "id": "pretty", "word": "pretty", "pron": "프리티", "meaning": "예쁜 (prettier / the prettiest)", "example": "She is prettier than her sister.", "group": "비교급 수업 (Lesson 12)" },
+        { "id": "beautiful", "word": "beautiful", "pron": "뷰-티풀", "meaning": "아름다운 (more beautiful / the most beautiful)", "example": "This is the most beautiful coat.", "group": "비교급 수업 (Lesson 12)" },
+        { "id": "good-looking", "word": "good-looking", "pron": "굿 룩킹", "meaning": "잘생긴, 보기 좋은", "example": "He is good-looking.", "group": "비교급 수업 (Lesson 12)" },
+        { "id": "expensive", "word": "expensive", "pron": "익스펜시브", "meaning": "비싼 (more expensive / the most expensive)", "example": "My coat is more expensive than my shoes.", "group": "비교급 수업 (Lesson 12)" },
+        { "id": "cheap", "word": "cheap", "pron": "칩-", "meaning": "싼 (cheaper / the cheapest)", "example": "This one is the cheapest.", "group": "비교급 수업 (Lesson 12)" },
+        { "id": "more", "word": "more", "pron": "모어", "meaning": "더 (긴 단어 앞에 붙임)", "example": "This bag is more expensive.", "group": "비교급 수업 (Lesson 12)" },
+        { "id": "coat-shoes", "word": "coat / shoes", "pron": "코우트 / 슈-즈", "meaning": "코트 / 신발", "example": "My coat is more expensive than my shoes.", "group": "비교급 수업 (Lesson 12)" }
       ]
     }
   ]
