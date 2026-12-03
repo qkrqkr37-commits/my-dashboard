@@ -454,6 +454,38 @@ body:not(.view-all) #cardBriefing{display:none}
 .brf-date:hover{color:#E6FAFF;border-color:rgba(56,189,248,.42);background:rgba(56,189,248,.10)}
 .brf-date.on{color:#0B1020;background:linear-gradient(100deg,#A78BFA,#7DE8FF);border-color:transparent;box-shadow:0 0 10px rgba(125,232,255,.22)}
 .brf-date.on em{color:rgba(11,16,32,.68)}
+/* 1단: 주차 칩 */
+.brf-weeks{display:flex;flex:none;gap:5px;margin:0 -3px 5px;padding:0 3px 1px;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.brf-weeks::-webkit-scrollbar{display:none}
+.brf-wk{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:4px 9px 5px;border-radius:9px;line-height:1.15;
+  color:#A9BFD1;background:rgba(255,255,255,.03);border:1px solid rgba(148,163,184,.16);transition:.14s;text-align:left}
+.brf-wk b{font-size:10px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.brf-wk span{font-size:8.5px;font-weight:500;color:#8FA6BA;white-space:nowrap}
+.brf-wk:hover{color:#E6FAFF;border-color:rgba(56,189,248,.42);background:rgba(56,189,248,.10)}
+.brf-wk.on{color:#0B1020;background:linear-gradient(100deg,#A78BFA,#7DE8FF);border-color:transparent;box-shadow:0 0 10px rgba(125,232,255,.2)}
+.brf-wk.on span{color:rgba(11,16,32,.66)}
+.brf-wk .live{font-style:normal;font-weight:700}
+/* 2단: 주간 총정리 | 월~금 */
+.brf-days{display:flex;flex:none;gap:4px;margin:0 0 7px}
+.brf-day{position:relative;flex:1;min-width:0;padding:4px 2px;border-radius:8px;font-size:10px;font-weight:600;letter-spacing:-.01em;
+  color:#A9BFD1;background:rgba(255,255,255,.03);border:1px solid rgba(148,163,184,.16);white-space:nowrap;transition:.14s}
+.brf-day.wk{flex:1.95;color:#E6DBFF;background:rgba(167,139,250,.10);border-color:rgba(167,139,250,.28)}
+.brf-day:hover:not(:disabled){color:#E6FAFF;border-color:rgba(56,189,248,.42);background:rgba(56,189,248,.10)}
+.brf-day:disabled{opacity:.32;cursor:default}
+.brf-day.on{color:#0B1020;background:linear-gradient(100deg,#A78BFA,#7DE8FF);border-color:transparent;box-shadow:0 0 10px rgba(125,232,255,.2)}
+.brf-day.wk.on{color:#20160A;background:linear-gradient(100deg,#F5C56B,#FDE68A);box-shadow:0 0 10px rgba(245,158,11,.22)}
+.brf-day.today::after{content:'';position:absolute;top:3px;right:4px;width:3px;height:3px;border-radius:50%;background:#22D3EE}
+.brf-day.on.today::after{background:#0B1020;opacity:.6}
+/* 주간 총정리 모드 */
+#cardBriefing.brf-weekly{--accent:#F59E0B}
+#cardBriefing.brf-weekly .brf-hl::before{background:#F59E0B}
+#cardBriefing.brf-weekly .brf-core{background:linear-gradient(100deg, rgba(245,158,11,.15), rgba(34,211,238,.05));border-color:rgba(245,158,11,.26)}
+#cardBriefing.brf-weekly .brf-core .k{color:#F7C877}
+.brf-wknote{display:none;margin:0 1px 7px;font-size:9px;line-height:1.5;color:#9FB4C8;letter-spacing:.01em}
+.brf-wknote.on{display:block}
+.brf-wknote b{color:#F7C877;font-weight:600}
+.brf-wknote em{font-style:normal;color:#B3C5D6}
 .brf-hl{position:relative;margin:0 1px 6px;padding-left:8px;font-size:12px;font-weight:600;line-height:1.42;letter-spacing:-.01em;color:#F2ECFF}
 .brf-hl::before{content:'';position:absolute;left:0;top:2px;bottom:2px;width:2px;border-radius:2px;background:#A78BFA}
 .brf-hl:empty{display:none}
@@ -2053,11 +2085,13 @@ body.view-english .app{grid-template-rows:minmax(0,1fr);padding-bottom:16px}
           <span class="brf-ep" id="brfEpisode">2026-11-20 (금)</span>
           <button class="btn ghost sm" id="brfAll" title="모닝 브리핑 전체 보기">전체 보기 ▸</button>
         </div>
-        <div class="brf-dates" id="brfDates" role="tablist" aria-label="브리핑 날짜 선택"></div>
+        <div class="brf-weeks" id="brfWeeks" role="tablist" aria-label="브리핑 주차 선택"></div>
+        <div class="brf-days" id="brfDays" role="tablist" aria-label="주차 안에서 요일 선택"></div>
         <div class="brf-scroll">
+          <div class="brf-wknote" id="brfWkNote"></div>
           <div class="brf-hl" id="brfHeadline"></div>
           <div class="brf-core" id="brfCore"><span class="k">한 문장 핵심</span>브리핑을 불러오는 중입니다.</div>
-          <div class="brf-terms-hd"><span class="l">오늘 먼저 볼 용어</span><span class="h" id="brfTermHint">용어를 누르면 뜻이 보입니다</span></div>
+          <div class="brf-terms-hd" id="brfTermsHd"><span class="l">오늘 먼저 볼 용어</span><span class="h" id="brfTermHint">용어를 누르면 뜻이 보입니다</span></div>
           <div class="brf-terms" id="brfTerms"></div>
           <div class="brf-term-d" id="brfTermDetail"></div>
           <div class="brf-grid" id="brfGrid"></div>
@@ -3181,7 +3215,8 @@ document.getElementById('todayTasks').addEventListener('click',e=>{
 const BRIEF_FALLBACK={"version":1,"date":"2026-11-20","weekday":"금","label":"한경 임현우 모닝루틴","show":"한경 코리아마켓 《한국경제신문 30분 만에 읽기 | 20261120》","headline":"AI 통행료는 아직 — 코스피 -5.21%","core":"AI에 들어간 돈(약정 9,009억 달러)은 확인됐는데 그 돈을 회수할 통행료(매출·FCF)는 아직 확인되지 않았고, 사상 최대 IPO 앤트로픽이 그 불안을 키운 채 투자자 현금을 빨아가면서 코스피가 하루에 5.21% 무너졌다.","terms":[{"t":"CAPEX(설비투자)","d":"도로 까는 돈. 미래를 위해 창고·공장·서버를 미리 사는 돈이다. 빵집이 오븐 2대(1억원)를 사면 그해 이익은 1억 줄고 매출은 늘어난다."},{"t":"FCF(잉여현금흐름)","d":"통행료에서 유지보수비까지 빼고 실제로 손에 남는 돈. 매출 100원 − 운영비 90원 − 설비투자 30원 = FCF −20원. 적자다."},{"t":"HBM(고대역폭메모리)","d":"AI 칩 옆에 붙는 초고속 창고. 일반 D램보다 비싸고 이익률이 높다. HBM4는 Gb당 2.05달러에서 3~5.5달러로 오르는 중이다."},{"t":"낸드 · ASP(평균판매단가)","d":"낸드는 SSD·USB에 들어가는 저장 메모리, ASP는 하나 팔 때 평균 얼마 받았나다. ASP가 5% 빠지면 같은 물량을 팔아도 매출은 5% 줄어든다."},{"t":"사이드카","d":"컴퓨터 주문(프로그램 매매)에 걸리는 5분 브레이크. 코스피200 선물이 5% 이상 1분간 빠지면 발동한다. 오늘 코스피 11:54, 코스닥 13:28에 걸렸다."},{"t":"보호예수(락업) 해제","d":"상장 때 '몇 달 안 팔겠다'고 묶어둔 주식이 풀리는 것. 전체 100주 중 36주가 풀리면 그 36주가 시장에 쏟아질 수 있다."},{"t":"기준금리","d":"돈의 가격. 한국은 연 3.00%이고 11/26에 올릴지 결정한다. 대출 1억원에 0.25%p 오르면 이자가 연 25만원 늘어난다."}],"sections":[{"k":"flow","label":"핵심 흐름","items":[{"h":"1. 앤트로픽, 사상 최대 IPO로 나스닥 데뷔","p":"공모가 83달러 → 시초 111.50달러(+34.3%) → 종가 97.17달러(+17.07%). 조달액 1,073억 달러(약 142조원)로 역대 최대다. 3분기 매출 170억 달러(+1,127%), 영업손실 5.67억 달러, FCF는 2030년에야 플러스로 돌아선다. 2045년까지 컴퓨팅·인프라 투자 약정 9,009억 달러(1,250조원) 대비 조달액은 8.4분의 1."},{"h":"2. 돈은 아스팔트가 아니라 통행료 회사로 갔다","p":"개인투자자 거래를 추적한 AI 관련주 17개 중 13개에서 순매도가 나왔다. 간밤 나스닥 -2.25%, S&P500 -2.02%, 다우 -2.19%, 필라델피아 반도체 -2.42%. 엔비디아 -3.30%, AMD -7.72%, 알파벳 -3.46%, 아마존 -3.87%. 유동성이 한 종목으로 빨려 들어가면 다른 종목은 '팔아서 사는' 구조가 된다."},{"h":"3. 중국 우회로 차단 → 낸드 가격 선행 하락","p":"미 상무부가 11/16 인도네시아·말레이시아·싱가포르·태국·브라질행 첨단 AI칩에 수출허가를 의무화했고 11/19 발효됐다. 트렌드포스는 2027년 1분기 낸드 계약가를 -0~5%로 이틀 만에 한 분기 앞당겨 하향했다. 낸드 현물가는 이미 20% 넘게 빠졌다. 다만 D램은 1분기 +5~10%, HBM4는 Gb당 3~5.5달러로 아직 상승 전망이다."},{"h":"4. AMD 공매도 리포트 — 규제가 '한 회사 문제'에서 '업종 문제'로","p":"수출 블랙리스트에 오른 중국 서버업체가 등재 후에도 AMD 신규 칩 구동 소프트웨어를 최소 6차례 적용했다는 리포트가 나오며 공매도 포지션이 공개됐다. 근거는 매출 노출도다. AMD의 중국·홍콩 매출 비중 22.4%, 싱가포르 12.4% vs 엔비디아 중국 9.1%. 규제 리스크에 처음으로 종목별 '매출 노출도'라는 가격표가 붙었다."},{"h":"5. 한국 수출 1조 달러 돌파 — 세계 4위","p":"11/19 오후 누적 1조 달러로 미국·독일·중국에 이어 세계 4번째다. 연간 1조1,700억 달러가 전망된다. 1~10월 반도체 수출은 3,968억 달러로 기존 최대치의 3배. 다만 이것은 지난 1년의 성과이고, 시장은 내년의 가격을 먼저 반영한다."},{"h":"6. 한한령 사실상 해제 — 반도체에서 비반도체로 순환매","p":"한·중 FTA 서비스·투자 후속협상이 8년8개월 만에 실질 타결되며 영화·게임 최혜국대우와 공동제작 확대가 담겼다. 코스닥에서 스튜디오드래곤 +29.96%(상한가), 하나투어 +16.75%, 하이브 +13.69%가 움직였다. 공연은 아직 미해결로, 증권가는 본격 매출을 이르면 내년 4분기로 본다."},{"h":"7. 삼성전자 사장단 인사 — 반도체로 세대교체","p":"예년보다 1주 빠른 인사에서 사장 승진 3명이 모두 반도체였다. 메모리사업부장 겸 DRAM개발실장, System LSI 사업부장, CTO 겸 반도체연구소장이다. 같은 날 LG는 주요 CEO를 전원 유임하고 임원 승진을 132명(전년 98명)으로 늘렸고, LG디스플레이는 파주 10.5세대 OLED 3조원 투자를 7년 만에 철회했다. 인사는 6개월 뒤의 우선순위를 말한다."},{"h":"8. IPO 시장 빙하기 — 유캐스트 청약 미달","p":"일반청약 경쟁률 0.5 대 1, 증거금 9억원. 일반기업 기준 3년10개월 만의 미달이다. 11월 신규상장 9곳 중 8곳이 공모가를 밑돌고 평균 -42%다. 미국은 사상 최대 IPO, 한국은 청약 미달 — 글로벌 유동성이 한국을 건너뛰고 미국 AI로 직행했다는 신호다."}]},{"k":"money","label":"돈의 이동","items":[{"h":"글로벌 유동성 → 앤트로픽 IPO","p":"1,073억 달러가 한 종목으로 들어갔고, 그 돈은 기존 AI주를 팔아서 나왔다."},{"h":"외국인·기관 매도 → 개인 매수","p":"유가증권시장에서 외국인 -1조1,320억, 기관 -9,510억(합 -2조833억)을 개인 +1조5,950억이 받았다. 외국인은 코스피200 선물도 -7,966억을 팔았다."},{"h":"외국인 6거래일 연속 순매도","p":"누적 4조9,734억(11/20 오전 기준). 코스닥은 12거래일 연속, 1조6,838억 순매도다."},{"h":"빠진 돈 → 현금·달러","p":"MMF 설정액이 한 달 새 18조원 늘었다. 원/달러는 1,336.2원(+6.2원), 장중 1,340.3원까지 갔다."},{"h":"주식 → 비반도체 순환매","p":"여행·엔터·화장품·제약으로 돈이 옮겨갔다. 반대로 코스닥 소부장은 이오테크닉스 -13.88%, 리노공업 -13.39%, 원익IPS -12.78%로 밀렸다."},{"h":"안전자산까지 팔렸다","p":"금 3,560달러(-3.4%, 11/9 대비 -13.5%), VIX 28.44(일주일 만에 +52%), BTC 61,866달러(-2.8%)·공포탐욕지수 10. 채권만 소폭 올랐다. 주식·금·코인이 같이 빠지고 채권이 겨우 보합이면, 이는 위험자산 회피가 아니라 '현금이 필요하다'는 신호다."}]},{"k":"market","label":"시장 연결","items":[{"h":"미국주식","p":"S&P500 7,175.83(-2.02%), 나스닥 23,879.20(-2.25%), 다우 -2.19%, 필라델피아 반도체 9,419.72(-2.42%). S&P는 5거래일 연속 하락. 엔비디아 145.98(-3.30%)는 52주 최저 바로 위에서 10/6 고점 대비 -39.0%. 핵심 모순은 엔비디아 3분기 매출 1,158억 달러(+103%), 14분기 연속 사상 최대인데 주가는 -39%라는 점이다. 이유는 실적이 아니라 할인율이다. 미 10년물 5.05%면 2030년에야 FCF가 플러스가 되는 사업은 값을 못 받는다."},{"h":"미국채","p":"미 10년물 5.052%(-1.4bp). 3~7년물 국채 ETF +0.15%, 20년물 이상 장기 국채 ETF +0.16%. 주식이 -2% 빠지는데 금리가 1bp 남짓 내려온 것 = 채권이 안전자산 역할을 했지만 약하게 했다. 12월 FOMC에서 0.50%p 인상(빅스텝) 전망도 제기된다."},{"h":"BTC","p":"61,866달러(-2.8%), 원화 8,357만원(11/18 8,826만원 대비 -5.3%). 공포탐욕지수 10(극단적 공포), 김치 프리미엄 +1.99%. 유동성이 줄어드는 국면에서 BTC는 헤지가 아니라 레버리지처럼 움직인다."},{"h":"달러/원화","p":"1,336.2원(+6.2원), 장중 1,340.3원. 달러인덱스 103.7(19개월 최고권). 100일 평균 1,389원보다 3.8% 낮아 원화는 경상수지 흑자(1~8월 2,792억 달러)로 버티는 중이다. 1,340원이 뚫리면 외국인 환차손이 커져 매도가 가속될 수 있다."},{"h":"한국증시","p":"코스피 4,869.96(-5.21%, -267.93p), 코스닥 645.68(-5.71%). 사상 최고 종가(6/18 9,063.84) 대비 -46.3%. 삼성전자 183,100원(-7.01%)은 고점 대비 -49.5%, SK하이닉스 1,113,000원(-5.92%)은 -58.5%. 3중 타격은 ①미국 AI 수급 이탈 ②중국 규제→낸드 가격 ③원화 약세→외국인 환차손이고, 여기에 11/26 한은 금리 인상 가능성이 겹친다."},{"h":"부동산","p":"당일 직접 재료는 확인되지 않았다. 경로는 금리와 주식이다. 한은이 11/26에 3.25%로 올리면 대출금리가 오르고(0.25%p 인상 시 가계 이자부담 +3조3,000억원), 코스피 -46%는 가계 금융자산을 줄여 '주식 팔아 집 산다' 수요를 약하게 만든다. 다만 전세·월세는 매매에서 밀려난 수요가 와서 상대적으로 버틴다."}]},{"k":"counter","label":"반대 시나리오","items":[{"h":"6개월 뒤 반도체가 -30%라면 — 실패 경로","p":"①낸드에 이어 D램 ASP 전망도 하향으로 뒤집힌다 ②HBM4가 Gb당 3달러 하단에서 확정된다 ③AI 서비스 FCF가 계속 밀리고 데이터센터 계약 취소가 반복된다 ④중국이 자립을 앞당겨 공급 과잉·가격 경쟁이 온다 ⑤외국인 순매도가 3개월로 이어지고 원화 1,400원을 뚫는다 ⑥엔비디아의 경영 공백이 대형 고객의 멀티벤더 전환으로 번진다."},{"h":"투자 논리 붕괴 선행 신호","p":"HBM4 계약 단가 Gb당 3달러 미만 확정 · 트렌드포스의 D램 ASP 전망 하향 · 삼성전자·SK하이닉스 CAPEX 가이던스 축소 · 앤트로픽 보호예수 해제 후 -30% · 외국인 순매도 20거래일 이상 + VKOSPI 35pt 이상 · 미 10년물 5.5% 돌파."},{"h":"단순 조정 확인 신호","p":"낸드 ASP가 빠져도 HBM·서버 D램이 상쇄해 분기 영업이익이 전분기 대비 증가 · 외국인 순매수 전환 + 코스피 5,000선 회복 · 앤트로픽 4분기 매출 200억 달러 이상 · 새 CEO 취임 + 가이던스 상회 · MMF 대기자금이 주식형으로 이동."},{"h":"한 줄 판정","p":"지금은 조정 쪽에 무게가 있지만 사이클 전환을 확정할 증거(D램 ASP 하향)는 아직 없다. 그 한 줄이 나오는 날이 진짜 갈림길이다."}]},{"k":"numbers","label":"앞으로 확인할 숫자","items":[{"h":"11/23 · 앤트로픽 2배 ETF 14종 거래 개시","p":"단일종목 레버리지는 변동성을 증폭시킨다. 국내 매수는 기본예탁금 3,000만원이 필요하다."},{"h":"11/26 · 한은 기준금리 (현재 3.00%)","p":"3.25% 인상 여부와 수정 성장률·물가 전망이 같이 나온다. 10월 CPI 2.8%, 3분기 GDP +1.0%(QoQ)·+3.4%(YoY)."},{"h":"12/1 · 젠슨 황 미 하원 청문회","p":"엔비디아 경영 공백에 대한 첫 공식 답변 자리다."},{"h":"12월 · FOMC와 앤트로픽 지수 편입","p":"FOMC는 0.50%p 빅스텝 전망이 제기된 상태. 앤트로픽은 나스닥100·MSCI 편입으로 패시브 ETF의 강제 매수 물량이 생긴다."},{"h":"2027년 1분기 · 낸드 계약가와 D램 ASP","p":"낸드 -0~5%, 범용 D램 +5~10% 전망. D램 전망이 마이너스로 뒤집히면 반대 시나리오가 확정된다."},{"h":"2027년 1분기 · HBM4 Gb당 가격","p":"전망 3~5.5달러(올해 2.05달러). 메모리 3사 이익의 대부분을 결정한다."},{"h":"매일 · VKOSPI와 외국인 순매수 연속일","p":"VKOSPI 35pt가 외국인 복귀 기준선으로 제시된다. 외국인 순매도 연속일이 꺾여야 지수가 바닥을 만든다."},{"h":"매일 · 원/달러 1,340원, 미 10년물 5.05%, 금 3,560달러","p":"환율이 뚫리면 외국인 매도가 빨라지고, 금이 더 빠지면 유동성 회수 신호가 강해진다."}]},{"k":"remember","label":"딱 이것만 기억","items":[{"h":"1. AI 수요는 진짜다. 하지만 지금 주가는 수요가 아니라 조달 비용의 함수다.","p":"엔비디아는 매출 +103%에 주가 -39%다. 미 10년물 5.05%에서 2030년에야 FCF가 플러스가 되는 사업은 값을 못 받는다. 좋은 회사와 좋은 가격은 별개다."},{"h":"2. 오늘 하락의 원인은 실적이 아니라 수급이다.","p":"메모리 3사 내년 영업이익 컨센서스는 890조에서 1,078조로 상향됐는데 주가는 -46%다. 지금 사고파는 기준은 이익이 아니라 '누가 돈을 빼는가'다."},{"h":"3. 다음 하락 트리거는 낸드가 아니라 D램이다.","p":"낸드는 이미 꺾였다(2027년 1분기 -0~5%). 아직 안 꺾인 것은 D램(+5~10%)과 HBM4(2.05→3~5.5달러). 이 둘 중 하나가 하향되면 조정이 아니라 사이클 전환이다."},{"h":"4. 한국은 이제 두 개의 시장이다.","p":"반도체(외국인 매도·낸드 가격·중국 규제) vs 비반도체(한한령·여행·엔터·화장품). 코스피 -5.21%인 날에도 여행·엔터·제약은 올랐다. 지수만 보면 안 보인다."},{"h":"5. 지금 할 일은 '사는 것'이 아니라 '무엇을 확인하고 살지 정하는 것'이다.","p":"체제(CEO·규제·금리)가 가격을 결정하는 구간이다. 그 셋 중 둘이 풀리는 날이 가격이 아니라 근거가 생기는 날이다."}]}],"updated_at":"2026-11-20T16:30:00+09:00"};
 /* BRIEF_FALLBACK_END */
 const BRF_COLORS=['#22D3EE','#10B981','#F59E0B','#F43F5E','#A78BFA','#38BDF8'];
-let BRIEF=null, brfOpenTerm=-1, BRIEFS=[], brfSel='';
+const WEEKS={};   /* 주차별 weekly_summary — morning-briefing-archive.json의 weeks[] */
+let BRIEF=null, brfOpenTerm=-1, BRIEFS=[], brfSel='', brfWeekSel='', brfWeekly=false;
 /* 지나간 브리핑 모아보기: 아카이브(BRIEFS) + 최신 파일(BRIEF) + 내장 기본값을 한 목록으로 */
 function brfSorted(){
   const map=new Map();
@@ -3227,40 +3262,143 @@ async function loadBriefArchive(){
     const res=await fetch('./morning-briefing-archive.json?t='+Date.now(),{cache:'no-store'});
     if(!res.ok) throw new Error('http '+res.status);
     const j=await res.json();
+    if(j&&Array.isArray(j.weeks)) j.weeks.forEach(w=>{ if(w&&w.start) WEEKS[w.start]=w; });
     const arr=Array.isArray(j)?j:(j&&Array.isArray(j.briefings)?j.briefings:null);
     if(!arr||!arr.length) return;
     BRIEFS=arr.filter(b=>b&&b.date&&(b.core||Array.isArray(b.sections)));
     if(BRIEFS.length) renderBrief();
   }catch(e){ /* 아카이브가 없으면 최신 하루만 표시 */ }
 }
-function renderBrfDates(){
-  const box=document.getElementById('brfDates'); if(!box) return;
-  const list=brfSorted();
+
+/* ---------- 주차 묶음 ----------
+   주는 월요일 시작. 주차 이름은 그 주 '목요일'이 속한 달과 몇 번째 주인지로 정한다.
+   예) 11/30(월)~12/04(금) → 목요일 12/03 → '12월 1주차'
+       11/23(월)~11/27(금) → 목요일 11/26 → '11월 4주차' */
+function brfWeekStart(key){
+  const d=parseKey(key), wd=d.getDay(), back=(wd===0?6:wd-1);
+  return keyOf(new Date(d.getFullYear(),d.getMonth(),d.getDate()-back));
+}
+function brfWeekName(startKey){
+  const s=parseKey(startKey), thu=new Date(s.getFullYear(),s.getMonth(),s.getDate()+3);
+  return `${thu.getMonth()+1}월 ${Math.ceil(thu.getDate()/7)}주차`;
+}
+function brfWeekList(){
+  const sorted=brfSorted();
+  const keys=[...new Set(sorted.map(b=>brfWeekStart(b.date)))].sort().reverse();
+  return keys.map(s=>{
+    const days=sorted.filter(b=>brfWeekStart(b.date)===s).map(b=>b.date).sort();
+    const meta=WEEKS[s]||{};
+    const a=parseKey(days[0]), z=parseKey(days[days.length-1]);
+    const ongoing=(s===brfWeekStart(TODAY));
+    let range;
+    if(days.length<=1) range=`${a.getMonth()+1}/${a.getDate()}`;
+    else if(ongoing) range=`${a.getMonth()+1}/${a.getDate()}~`;
+    else if(a.getMonth()!==z.getMonth()) range=`${a.getMonth()+1}/${a.getDate()}~${pad(z.getMonth()+1)}/${pad(z.getDate())}`;
+    else range=`${a.getMonth()+1}/${a.getDate()}~${pad(z.getDate())}`;
+    return {
+      start:s, days, ongoing,
+      label:meta.label||brfWeekName(s),
+      range:meta.range||range,
+      status:meta.status||(ongoing?'진행 중':'완료'),
+      as_of:meta.as_of||days[days.length-1],
+      summary:meta.weekly_summary||null
+    };
+  });
+}
+function brfWeek(){
+  const list=brfWeekList();
+  if(!list.length) return null;
+  let w=list.find(x=>x.start===brfWeekSel);
+  if(!w){ w=list[0]; brfWeekSel=w.start; }
+  if(!w.days.includes(brfSel)) brfSel=w.days[w.days.length-1];   /* 기본: 최신 주차의 최신 일자 */
+  return w;
+}
+function brfDayData(key){
+  if(BRIEF&&BRIEF.date===key) return BRIEF;
+  return BRIEFS.find(b=>b.date===key)||null;
+}
+/* 주간 총정리 데이터가 아직 없으면 일별 제목·핵심만 모아 보여준다(없는 숫자를 지어내지 않는다) */
+function brfAutoWeekly(w){
+  const items=w.days.slice().reverse().map(k=>{
+    const b=brfDayData(k); if(!b) return null;
+    const dt=parseKey(k), wd=b.weekday||weekdayKR[dt.getDay()];
+    return {h:`${pad(dt.getMonth()+1)}/${pad(dt.getDate())} (${wd}) — ${b.headline||''}`,p:b.core||''};
+  }).filter(Boolean);
+  return {
+    headline:`${w.label} — 일별 브리핑 ${w.days.length}일치`,
+    core:`이 주의 주간 총정리는 아직 만들어지지 않았습니다. 목·금 17시 주간 통합본이 나오면 이 자리에 그 주의 전체 흐름과 핵심이 들어갑니다. 그때까지는 일별 브리핑의 제목과 한 문장 핵심만 모아 보여드립니다.`,
+    terms:[],
+    sections:[{k:'flow',label:'이 주의 일별 흐름',items}]
+  };
+}
+function brfCurrent(){
+  const w=brfWeek();
+  if(!w) return {data:BRIEF_FALLBACK,weekly:false,week:null};
+  if(brfWeekly||!w.days.length) return {data:(w.summary?Object.assign({},w.summary):brfAutoWeekly(w)),weekly:true,week:w};
+  const key=w.days.includes(brfSel)?brfSel:w.days[w.days.length-1];
+  return {data:(brfDayData(key)||BRIEF_FALLBACK),weekly:false,week:w,day:key};
+}
+function briefData(){ return brfCurrent().data; }
+
+function renderBrfWeeks(){
+  const box=document.getElementById('brfWeeks'); if(!box) return;
+  const list=brfWeekList(); const cur=brfWeek();
   if(list.length<2){ box.innerHTML=''; box.style.display='none'; return; }
   box.style.display='';
-  const cur=(briefData().date)||'';
-  box.innerHTML=list.map(b=>{
-    const dt=parseKey(b.date||TODAY);
-    const wd=b.weekday||weekdayKR[dt.getDay()];
-    const on=b.date===cur;
-    const today=b.date===TODAY;
-    return `<button class="brf-date${on?' on':''}" type="button" role="tab" aria-selected="${on}" data-date="${escapeHTML(b.date||'')}" title="${escapeHTML(brfDateLabel(b))}${today?' · 오늘':''}">${pad(dt.getMonth()+1)}/${pad(dt.getDate())} <em>(${wd})</em></button>`;
+  box.innerHTML=list.map(w=>{
+    const on=!!(cur&&w.start===cur.start);
+    const live=(w.ongoing&&w.status==='진행 중');
+    return `<button class="brf-wk${on?' on':''}" type="button" role="tab" aria-selected="${on}" data-week="${w.start}" title="${escapeHTML(w.label+' '+w.range)}${w.ongoing?' · 진행 중':''}">`
+      +`<b>${escapeHTML(w.label)}</b><span>${escapeHTML(w.range)}${live?' <em class="live">진행</em>':''}</span></button>`;
   }).join('');
-  const sel=box.querySelector('.brf-date.on');
+  const sel=box.querySelector('.brf-wk.on');
   if(sel&&sel.scrollIntoView){ try{ sel.scrollIntoView({block:'nearest',inline:'nearest'}); }catch(e){} }
 }
+function renderBrfDays(){
+  const box=document.getElementById('brfDays'); if(!box) return;
+  const w=brfWeek(); if(!w){ box.innerHTML=''; return; }
+  const has=new Set(w.days), s=parseKey(w.start);
+  const parts=[`<button class="brf-day wk${brfWeekly?' on':''}" type="button" role="tab" aria-selected="${brfWeekly}" data-day="weekly" title="이 주의 전체 흐름 · 키워드 · 지표 총정리">주간 총정리</button>`];
+  for(let i=0;i<5;i++){
+    const d=new Date(s.getFullYear(),s.getMonth(),s.getDate()+i), k=keyOf(d);
+    const on=!brfWeekly&&brfSel===k, ok=has.has(k), today=(k===TODAY);
+    parts.push(`<button class="brf-day${on?' on':''}${today?' today':''}" type="button" role="tab" aria-selected="${on}" data-day="${k}"`
+      +(ok?'':` disabled aria-disabled="true" title="이 날은 브리핑이 없습니다"`)
+      +(today&&ok?' title="오늘 브리핑"':'')
+      +`>${weekdayKR[d.getDay()]}</button>`);
+  }
+  box.innerHTML=parts.join('');
+}
 function renderBrief(){
-  const j=briefData();
+  const cur=brfCurrent(), j=cur.data||{}, w=cur.week;
+  const card=document.getElementById('cardBriefing');
+  if(card) card.classList.toggle('brf-weekly', !!cur.weekly);
   const lab=document.getElementById('brfLabel');
   if(lab) lab.textContent='🌅 '+(j.label||'임현우 모닝루틴');
   const ep=document.getElementById('brfEpisode');
-  if(ep) ep.textContent=brfDateLabel(j);
+  if(ep) ep.textContent = cur.weekly&&w ? `${w.label} · ${w.days.length}일치` : brfDateLabel(j);
+  renderBrfWeeks(); renderBrfDays();
+  const note=document.getElementById('brfWkNote');
+  if(note){
+    if(cur.weekly&&w){
+      const a=parseKey(w.days[0]), z=parseKey(w.days[w.days.length-1]);
+      const span=w.days.length>1?`${a.getMonth()+1}/${a.getDate()}~${pad(z.getMonth()+1)}/${pad(z.getDate())}`:`${a.getMonth()+1}/${a.getDate()}`;
+      const asof=parseKey(w.as_of||z);
+      note.innerHTML=`<b>주간 총정리</b> · ${escapeHTML(span)} · ${w.days.length}일치`
+        +(w.status&&w.status!=='완료'?` <em>· ${pad(asof.getMonth()+1)}/${pad(asof.getDate())} 기준 ${escapeHTML(w.status)}</em>`:'');
+      note.classList.add('on');
+    }else{ note.classList.remove('on'); note.innerHTML=''; }
+  }
   const hl=document.getElementById('brfHeadline');
   if(hl){ hl.textContent=j.headline||''; }
-  renderBrfDates();
   const core=document.getElementById('brfCore');
-  if(core&&j.core) core.innerHTML='<span class="k">한 문장 핵심</span>'+escapeHTML(j.core);
+  if(core) core.innerHTML=j.core?('<span class="k">한 문장 핵심</span>'+escapeHTML(j.core)):'';
   const terms=Array.isArray(j.terms)?j.terms:[];
+  const thd=document.getElementById('brfTermsHd');
+  if(thd){
+    thd.querySelector('.l').textContent = cur.weekly?'이번 주 먼저 볼 용어':'오늘 먼저 볼 용어';
+    thd.style.display = terms.length?'':'none';
+  }
   const tb=document.getElementById('brfTerms');
   if(tb){
     tb.innerHTML=terms.map((t,i)=>{const o=brfItem(t);return `<button class="brf-term" type="button" data-term="${i}" aria-expanded="false">${escapeHTML(o.h)}</button>`;}).join('');
@@ -3295,7 +3433,7 @@ function toggleBrfBlock(i, force){
   });
 }
 function openBriefModal(){
-  const j=briefData();
+  const cur=brfCurrent(), j=cur.data||{}, w=cur.week;
   const terms=(j.terms||[]).map(t=>{const o=brfItem(t);return `<div class="brf-m-term"><b>${escapeHTML(o.h)}</b>${escapeHTML(o.p)}</div>`;}).join('');
   const secs=(j.sections||[]).map((s,i)=>{
     const c=BRF_COLORS[i%BRF_COLORS.length];
@@ -3303,22 +3441,34 @@ function openBriefModal(){
     return `<div class="brf-m-sect" style="--sc:${c}"><h4><i></i>${escapeHTML(s.label||'')}<span>${(s.items||[]).length}개</span></h4>${items}</div>`;
   }).join('');
   const src=j.show||'한경 《한국경제신문 30분 만에 읽기》';
+  const title = cur.weekly&&w ? `📊 ${w.label} 주간 총정리` : `🌅 ${j.label||'임현우 모닝루틴'}`;
+  let sub;
+  if(cur.weekly&&w){
+    const a=parseKey(w.days[0]), z=parseKey(w.days[w.days.length-1]);
+    sub=`${w.label} · ${w.days.length}일치 (${a.getMonth()+1}/${a.getDate()}~${pad(z.getMonth()+1)}/${pad(z.getDate())})`;
+    if(w.status&&w.status!=='완료'){ const asof=parseKey(w.as_of||z); sub+=` · ${pad(asof.getMonth()+1)}/${pad(asof.getDate())} 기준 ${w.status}`; }
+  }else{
+    sub=brfFullLabel(j);
+  }
+  const note = cur.weekly
+    ? `· 일별 모닝브리핑 ${w?w.days.length:0}일치를 주간으로 묶은 정리입니다. 일별 숫자는 발표 시점 기준이며, 이후 확정치와 다를 수 있습니다.<br>· 개인 보유 종목·계좌 정보는 담지 않았습니다. 특정 종목의 매수·매도 권유가 아닙니다.`
+    : `· ${src} 공개 내용을 요약한 것입니다. 개인 보유 종목·계좌 정보는 담지 않았습니다.<br>· 특정 종목의 매수·매도 권유가 아니며, 투자 판단의 근거로 쓰이지 않습니다.`;
   openModal(`
     <div class="m-hd">
       <div>
-        <div class="t" id="mTitle">🌅 ${escapeHTML(j.label||'임현우 모닝루틴')}</div>
-        <div class="s">${escapeHTML(brfFullLabel(j))}</div>
+        <div class="t" id="mTitle">${escapeHTML(title)}</div>
+        <div class="s">${escapeHTML(sub)}</div>
       </div>
       <button class="m-close" data-close="1" aria-label="닫기"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     </div>
     <div class="m-body">
       ${j.headline?`<div class="brf-m-hl">${escapeHTML(j.headline)}</div>`:''}
       <div class="brf-m-core"><span class="k">한 문장 핵심</span>${escapeHTML(j.core||'')}</div>
-      <div class="brf-m-sect" style="--sc:#38BDF8"><h4><i></i>오늘 먼저 볼 용어<span style="margin-left:auto;font-size:9px;color:#5F758B">${(j.terms||[]).length}개</span></h4>
+      ${terms?`<div class="brf-m-sect" style="--sc:#38BDF8"><h4><i></i>${cur.weekly?'이번 주 먼저 볼 용어':'오늘 먼저 볼 용어'}<span style="margin-left:auto;font-size:9px;color:#5F758B">${(j.terms||[]).length}개</span></h4>
         <div class="brf-m-terms">${terms}</div>
-      </div>
+      </div>`:''}
       ${secs}
-      <div class="brf-m-note">· ${escapeHTML(src)} 공개 내용을 요약한 것입니다. 개인 보유 종목·계좌 정보는 담지 않았습니다.<br>· 특정 종목의 매수·매도 권유가 아니며, 투자 판단의 근거로 쓰이지 않습니다.</div>
+      <div class="brf-m-note">${note}</div>
     </div>
     <div class="m-foot">
       <button class="btn" data-close="1">닫기</button>
@@ -3346,14 +3496,25 @@ document.getElementById('brfGrid').addEventListener('click',e=>{
   if(willOpen) setTimeout(()=>{ try{ block.scrollIntoView({block:'nearest',behavior:'smooth'}); }catch(e){} },60);
 });
 document.getElementById('brfAll').addEventListener('click',openBriefModal);
-document.getElementById('brfDates').addEventListener('click',e=>{
-  const b=e.target.closest('[data-date]'); if(!b) return;
-  const d=b.dataset.date; if(!d) return;
-  if(d===briefData().date) return;
-  brfSel=d;
-  renderBrief();
+function brfScrollTop(){
   const sc=document.querySelector('#cardBriefing .brf-scroll');
   if(sc) sc.scrollTop=0;
+}
+document.getElementById('brfWeeks').addEventListener('click',e=>{
+  const b=e.target.closest('[data-week]'); if(!b) return;
+  const k=b.dataset.week; if(!k||k===brfWeekSel) return;
+  const wasWeekly=brfWeekly;
+  brfWeekSel=k;
+  const w=brfWeek();
+  if(!wasWeekly&&w){ brfWeekly=false; brfSel=w.days.includes(TODAY)?TODAY:w.days[w.days.length-1]; }
+  renderBrief(); brfScrollTop();
+});
+document.getElementById('brfDays').addEventListener('click',e=>{
+  const b=e.target.closest('[data-day]'); if(!b||b.disabled) return;
+  const k=b.dataset.day; if(!k) return;
+  if(k==='weekly'){ if(brfWeekly) return; brfWeekly=true; }
+  else { if(!brfWeekly&&brfSel===k) return; brfWeekly=false; brfSel=k; }
+  renderBrief(); brfScrollTop();
 });
 
 /* =========================================================
