@@ -480,7 +480,12 @@ html.embed .composer{padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px)
 
   var DEMO = new URLSearchParams(location.search).get('demo') === '1';
   var EMBED = new URLSearchParams(location.search).get('embed') === '1';
-  if (EMBED) document.documentElement.classList.add('embed');
+  if (EMBED) {
+    document.documentElement.classList.add('embed');
+    // 좁은 화면(대시보드 탭)에서는 입력창이 좁아 긴 안내문이 잘리므로 짧은 문구로 바꾼다.
+    var inpEarly = document.getElementById('input');
+    if (inpEarly) inpEarly.setAttribute('placeholder', '메시지를 입력하세요');
+  }
 
   /* ---------- state ---------- */
   var state = {
