@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%23060911'/><path d='M4.2 6.6c0-1.1.9-2 2-2h11.6c1.1 0 2 .9 2 2v7.2c0 1.1-.9 2-2 2H9.6l-3.6 3v-3h-.4c-.8 0-1.4-.6-1.4-1.4Z' fill='none' stroke='%2322D3EE' stroke-width='1.5' stroke-linejoin='round'/><circle cx='9' cy='10.2' r='1.1' fill='%2310B981'/><circle cx='12.4' cy='10.2' r='1.1' fill='%23A78BFA'/><circle cx='15.8' cy='10.2' r='1.1' fill='%2322D3EE'/></svg>">
+<meta name="theme-color" content="#060911">
+<title>비서실 톡방</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#060911;
+  --card:rgba(16,24,39,.82);
+  --card-2:rgba(11,17,29,.92);
+  --line:rgba(148,163,184,.14);
+  --line-soft:rgba(148,163,184,.08);
+  --t1:#F8FAFC; --t2:#B8C8D8; --t3:#8CA0B6;
+  --cyan:#22D3EE; --emerald:#10B981; --amber:#F59E0B; --rose:#F43F5E; --violet:#A78BFA;
+  --r:16px;
+  --font:'Pretendard','Pretendard Variable','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--t1); font-family:var(--font);
+  font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  letter-spacing:-0.01em; min-height:100dvh; overflow:hidden;
+}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer;font-size:inherit;letter-spacing:inherit}
+input,textarea{font-family:inherit;font-size:inherit;color:inherit}
+::selection{background:rgba(34,211,238,.28)}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-thumb{background:rgba(148,163,184,.22);border-radius:8px}
+::-webkit-scrollbar-track{background:transparent}
+:focus-visible{outline:2px solid rgba(34,211,238,.65);outline-offset:2px}
+
+/* ambient */
+.ambient,.mesh{position:fixed;inset:0;pointer-events:none;z-index:0}
+.ambient{
+  background:
+    radial-gradient(760px 460px at 4% -6%, rgba(34,211,238,.15), transparent 68%),
+    radial-gradient(620px 420px at 98% 2%, rgba(16,185,129,.11), transparent 70%),
+    radial-gradient(900px 540px at 46% 118%, rgba(99,102,241,.14), transparent 72%);
+}
+.mesh{
+  background-image:
+    linear-gradient(rgba(148,163,184,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148,163,184,.05) 1px, transparent 1px);
+  background-size:66px 66px;
+  -webkit-mask-image:radial-gradient(120% 90% at 50% 18%, #000 12%, transparent 78%);
+  mask-image:radial-gradient(120% 90% at 50% 18%, #000 12%, transparent 78%);
+  opacity:.8;
+}
+
+/* ============ app shell ============ */
+.app{
+  position:relative;z-index:1;
+  height:100dvh;display:flex;flex-direction:column;
+  max-width:960px;margin:0 auto;
+}
+
+/* header */
+.hd{
+  flex:none;
+  background:linear-gradient(180deg, rgba(9,14,24,.94), rgba(7,11,19,.78));
+  border-bottom:1px solid rgba(148,163,184,.10);
+  backdrop-filter:blur(16px) saturate(140%);
+  padding-top:env(safe-area-inset-top,0px);
+}
+.hd-row{display:flex;align-items:center;gap:10px;padding:10px 14px 8px}
+.mark{
+  width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;font-size:16px;
+  background:linear-gradient(150deg, rgba(34,211,238,.20), rgba(16,185,129,.10) 55%, rgba(15,22,36,.4));
+  border:1px solid rgba(34,211,238,.28);
+  box-shadow:0 0 22px -6px rgba(34,211,238,.5), inset 0 1px 0 rgba(255,255,255,.10);
+}
+.hd-title{min-width:0;flex:1}
+.hd-title b{display:block;font-size:14px;font-weight:650;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd-title span{display:block;font-size:10.5px;color:var(--t3);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd-actions{display:flex;align-items:center;gap:6px;flex:none}
+.iconbtn{
+  height:32px;min-width:32px;padding:0 9px;border-radius:10px;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  font-size:11.5px;color:var(--t2);
+  background:rgba(255,255,255,.035);border:1px solid var(--line-soft);
+  transition:background .15s,border-color .15s,color .15s;
+}
+.iconbtn:hover{background:rgba(255,255,255,.07);color:var(--t1)}
+.iconbtn:active{transform:translateY(1px)}
+.iconbtn .lbl{display:inline}
+.live.on{color:#6EE7B7;border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.12)}
+.live.off{color:var(--t3)}
+.live .dot{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.live.on .dot{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.spin{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* chips row */
+.chips{display:flex;gap:6px;padding:0 14px 10px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;height:28px;padding:0 12px;border-radius:999px;font-size:11.5px;font-weight:550;
+  color:var(--t3);background:rgba(255,255,255,.03);border:1px solid var(--line-soft);
+  white-space:nowrap;transition:all .15s;
+}
+.chip:hover{color:var(--t2);border-color:var(--line)}
+.chip.on{color:#E6FEFF;background:rgba(34,211,238,.14);border-color:rgba(34,211,238,.42);box-shadow:0 0 18px -8px rgba(34,211,238,.9)}
+.chip.poo.on{color:#D1FAE5;background:rgba(16,185,129,.16);border-color:rgba(16,185,129,.45);box-shadow:0 0 18px -8px rgba(16,185,129,.9)}
+.chip.claude.on{color:#EDE9FE;background:rgba(139,92,246,.18);border-color:rgba(167,139,250,.48);box-shadow:0 0 18px -8px rgba(167,139,250,.9)}
+
+/* banner (demo / error) */
+.banner{
+  flex:none;display:flex;gap:8px;align-items:flex-start;
+  margin:0 12px 8px;padding:9px 11px;border-radius:12px;font-size:11.5px;line-height:1.45;
+  color:#FDE68A;background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.28);
+}
+.banner[hidden]{display:none}
+.banner button{color:#FDE68A;text-decoration:underline;font-weight:600;white-space:nowrap}
+
+/* ============ messages ============ */
+.msgs{
+  flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  padding:14px 12px 18px;display:flex;flex-direction:column;gap:12px;
+  scroll-behavior:smooth;
+}
+.daydiv{display:flex;align-items:center;gap:10px;margin:2px 0 4px;color:var(--t3);font-size:10.5px}
+.daydiv::before,.daydiv::after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(148,163,184,.18),transparent)}
+.msg{display:flex;gap:8px;align-items:flex-start;max-width:100%}
+.msg.user{flex-direction:row-reverse}
+.avatar{
+  width:30px;height:30px;border-radius:10px;flex:none;display:grid;place-items:center;
+  font-size:11px;font-weight:700;letter-spacing:0;
+}
+.msg.poo .avatar{background:rgba(16,185,129,.16);color:#6EE7B7;border:1px solid rgba(16,185,129,.35)}
+.msg.claude .avatar{background:rgba(139,92,246,.18);color:#C4B5FD;border:1px solid rgba(167,139,250,.40)}
+.msg.user .avatar{background:rgba(34,211,238,.14);color:#7DD3FC;border:1px solid rgba(34,211,238,.34)}
+.msg .col{min-width:0;max-width:min(80%,620px);display:flex;flex-direction:column;gap:4px}
+.msg.user .col{align-items:flex-end}
+.meta{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--t3);flex-wrap:wrap}
+.msg.user .meta{flex-direction:row-reverse}
+.meta .who{font-weight:650;color:var(--t2)}
+.msg.poo .meta .who{color:#6EE7B7}
+.msg.claude .meta .who{color:#C4B5FD}
+.msg.user .meta .who{color:#7DD3FC}
+.meta .t{font-variant-numeric:tabular-nums}
+.badge{
+  display:inline-flex;align-items:center;gap:3px;height:17px;padding:0 6px;border-radius:999px;
+  font-size:9.5px;font-weight:650;letter-spacing:0;border:1px solid transparent;
+}
+.badge.pending{color:#FCD34D;background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.30)}
+.badge.done{color:#6EE7B7;background:rgba(16,185,129,.10);border-color:rgba(16,185,129,.24)}
+.badge.mention-poo{color:#6EE7B7;background:rgba(16,185,129,.13);border-color:rgba(16,185,129,.30)}
+.badge.mention-claude{color:#C4B5FD;background:rgba(139,92,246,.14);border-color:rgba(167,139,250,.32)}
+.bubble{
+  position:relative;padding:10px 13px;border-radius:15px;
+  font-size:13.5px;line-height:1.58;word-break:break-word;white-space:pre-wrap;
+  backdrop-filter:blur(8px);
+}
+.msg.poo .bubble{
+  color:#EAFBF4;background:linear-gradient(158deg, rgba(16,185,129,.17), rgba(16,24,39,.86) 62%);
+  border:1px solid rgba(16,185,129,.30);border-top-left-radius:5px;
+  box-shadow:0 10px 26px -20px rgba(16,185,129,.9), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.msg.claude .bubble{
+  color:#F1EDFF;background:linear-gradient(158deg, rgba(139,92,246,.19), rgba(16,24,39,.86) 62%);
+  border:1px solid rgba(167,139,250,.32);border-top-left-radius:5px;
+  box-shadow:0 10px 26px -20px rgba(139,92,246,.9), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.msg.user .bubble{
+  color:#E9FEFF;background:linear-gradient(158deg, rgba(34,211,238,.18), rgba(16,24,39,.86) 62%);
+  border:1px solid rgba(34,211,238,.30);border-top-right-radius:5px;
+  box-shadow:0 10px 26px -20px rgba(34,211,238,.9), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.msg.sending .bubble{opacity:.62}
+.msg.sending .bubble::after{content:' ⟳';color:var(--t3);font-size:11px}
+.mention-hl{color:#7DD3FC;font-weight:650;background:rgba(34,211,238,.10);border-radius:5px;padding:0 3px}
+.msg.poo .mention-hl{color:#6EE7B7;background:rgba(16,185,129,.12)}
+.empty{
+  margin:auto;text-align:center;color:var(--t3);font-size:12.5px;line-height:1.7;padding:30px 18px;
+}
+.empty .big{font-size:30px;display:block;margin-bottom:10px;opacity:.8}
+
+/* ============ composer ============ */
+.composer{
+  flex:none;position:relative;
+  padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(0deg, rgba(7,11,19,.97), rgba(7,11,19,.80));
+  border-top:1px solid rgba(148,163,184,.10);
+  backdrop-filter:blur(14px) saturate(140%);
+}
+.quick{display:flex;gap:6px;margin-bottom:7px;overflow-x:auto;scrollbar-width:none}
+.quick::-webkit-scrollbar{display:none}
+.tagbtn{
+  flex:none;height:26px;padding:0 10px;border-radius:8px;font-size:11px;font-weight:600;
+  color:#6EE7B7;background:rgba(16,185,129,.10);border:1px solid rgba(16,185,129,.28);
+  transition:all .14s;
+}
+.tagbtn.c{color:#C4B5FD;background:rgba(139,92,246,.12);border-color:rgba(167,139,250,.30)}
+.tagbtn.b{color:#A5F3FC;background:rgba(34,211,238,.10);border-color:rgba(34,211,238,.28)}
+.tagbtn:hover{background:rgba(255,255,255,.06)}
+.tagbtn:active{transform:translateY(1px)}
+.inputrow{display:flex;gap:8px;align-items:flex-end}
+#input{
+  flex:1;min-height:42px;max-height:132px;resize:none;overflow-y:auto;
+  padding:11px 13px;border-radius:14px;line-height:1.45;
+  background:rgba(255,255,255,.045);border:1px solid var(--line);
+  color:var(--t1);transition:border-color .15s,background .15s;
+}
+#input::placeholder{color:#64748B}
+#input:focus{outline:none;border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.05)}
+.send{
+  width:44px;height:42px;flex:none;border-radius:14px;display:grid;place-items:center;
+  font-size:17px;font-weight:700;color:#021317;
+  background:linear-gradient(150deg,#22D3EE,#10B981);
+  border:1px solid rgba(34,211,238,.4);
+  box-shadow:0 8px 22px -10px rgba(34,211,238,.9);
+  transition:filter .15s,transform .1s,opacity .15s;
+}
+.send:hover{filter:brightness(1.08)}
+.send:active{transform:translateY(1px)}
+.send:disabled{opacity:.4;filter:grayscale(.4);cursor:not-allowed;box-shadow:none}
+.hint{font-size:10px;color:#5B6B80;margin:6px 2px 0;display:flex;justify-content:space-between;gap:8px}
+.hint .k{color:#7A8CA3}
+
+/* ============ modal ============ */
+.overlay{
+  position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;
+  padding:16px;background:rgba(3,6,12,.72);backdrop-filter:blur(10px);
+  opacity:0;pointer-events:none;transition:opacity .18s;
+}
+.overlay.on{opacity:1;pointer-events:auto}
+.sheet{
+  width:100%;max-width:460px;max-height:calc(100dvh - 32px);overflow-y:auto;
+  background:linear-gradient(168deg, rgba(20,29,45,.98), rgba(10,15,26,.99));
+  border:1px solid rgba(148,163,184,.18);border-radius:20px;
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06);
+  padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));
+  transform:translateY(12px) scale(.985);transition:transform .2s;
+}
+.overlay.on .sheet{transform:none}
+.sheet h2{margin:0 0 4px;font-size:16px;font-weight:680;letter-spacing:-0.02em}
+.sheet .sub{margin:0 0 14px;font-size:11.5px;color:var(--t3);line-height:1.55}
+.sheet .close{position:absolute}
+.sheet-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
+.sheet-head .ttl{flex:1;min-width:0}
+.sheet-head .x{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:var(--t3);background:rgba(255,255,255,.04);border:1px solid var(--line-soft);flex:none}
+.sheet-head .x:hover{color:var(--t1)}
+.steps{margin:0 0 14px;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:9px}
+.steps li{
+  position:relative;padding:9px 11px 9px 34px;border-radius:11px;font-size:11.5px;line-height:1.55;color:var(--t2);
+  background:rgba(255,255,255,.028);border:1px solid var(--line-soft);
+}
+.steps li::before{
+  counter-increment:s;content:counter(s);
+  position:absolute;left:10px;top:9px;width:17px;height:17px;border-radius:6px;
+  display:grid;place-items:center;font-size:10px;font-weight:700;color:#7DD3FC;
+  background:rgba(34,211,238,.13);border:1px solid rgba(34,211,238,.28);
+}
+.steps b{color:var(--t1);font-weight:650}
+.steps code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;
+  background:rgba(148,163,184,.13);padding:1px 5px;border-radius:5px;color:#E2E8F0;word-break:break-all;
+}
+.steps a{color:#7DD3FC;text-decoration:none;border-bottom:1px solid rgba(125,211,252,.35);word-break:break-all}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.field label{font-size:11px;font-weight:600;color:var(--t2)}
+.inputwrap{display:flex;gap:6px}
+.inputwrap input{
+  flex:1;min-width:0;height:40px;padding:0 12px;border-radius:11px;
+  background:rgba(255,255,255,.045);border:1px solid var(--line);color:var(--t1);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;
+}
+.inputwrap input:focus{outline:none;border-color:rgba(34,211,238,.5)}
+.inputwrap .eye{width:40px;height:40px;flex:none;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.04);border:1px solid var(--line-soft);color:var(--t3);font-size:13px}
+.note{font-size:10.5px;line-height:1.55;color:var(--t3);margin:0 0 12px}
+.note.warn{color:#FCD34D}
+.btn{
+  height:42px;width:100%;border-radius:12px;font-weight:650;font-size:12.5px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  background:linear-gradient(150deg,#22D3EE,#10B981);color:#021317;border:1px solid rgba(34,211,238,.4);
+  box-shadow:0 10px 24px -12px rgba(34,211,238,.85);transition:filter .15s,opacity .15s;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.55;cursor:progress}
+.btn.ghost{background:rgba(255,255,255,.04);color:var(--t2);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,.08);color:var(--t1)}
+.btnrow{display:flex;gap:8px;margin-top:10px}
+.btnrow .btn{flex:1}
+.statusline{font-size:11px;padding:8px 10px;border-radius:9px;margin-bottom:10px;display:none;line-height:1.5}
+.statusline.show{display:block}
+.statusline.err{color:#FECDD3;background:rgba(244,63,94,.10);border:1px solid rgba(244,63,94,.28)}
+.statusline.ok{color:#A7F3D0;background:rgba(16,185,129,.10);border:1px solid rgba(16,185,129,.26)}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.028);border:1px solid var(--line-soft);margin-bottom:8px}
+.kv span:first-child{color:var(--t3)}
+.kv span:last-child{color:var(--t1);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;word-break:break-all;text-align:right}
+.switchrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px;border-radius:10px;background:rgba(255,255,255,.028);border:1px solid var(--line-soft);margin-bottom:8px;font-size:11.5px;color:var(--t2)}
+.sw{width:38px;height:22px;border-radius:999px;background:rgba(148,163,184,.25);position:relative;transition:background .18s;flex:none}
+.sw::after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#E2E8F0;transition:transform .18s}
+.sw.on{background:rgba(16,185,129,.65)}
+.sw.on::after{transform:translateX(16px);background:#ECFDF5}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);
+  z-index:80;max-width:calc(100% - 32px);
+  padding:9px 14px;border-radius:11px;font-size:11.5px;line-height:1.4;color:#E6FEFF;
+  background:rgba(12,20,33,.96);border:1px solid rgba(34,211,238,.30);
+  box-shadow:0 16px 40px -18px rgba(0,0,0,.9);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.err{border-color:rgba(244,63,94,.4);color:#FFE4E6}
+
+/* wide screens */
+@media (min-width:820px){
+  .app{border-left:1px solid rgba(148,163,184,.08);border-right:1px solid rgba(148,163,184,.08)}
+  .hd-row{padding:13px 22px 9px}
+  .chips{padding:0 22px 12px}
+  .msgs{padding:20px 26px 26px;gap:14px}
+  .composer{padding:10px 22px 16px}
+  .msg .col{max-width:min(74%,600px)}
+  .bubble{font-size:14px}
+  .hint{font-size:10.5px}
+}
+@media (max-width:560px){
+  .iconbtn .lbl{display:none}
+  .iconbtn{min-width:34px;padding:0 8px}
+  .msg .col{max-width:86%}
+  .sheet{padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<div class="mesh" aria-hidden="true"></div>
+
+<div class="app">
+  <header class="hd">
+    <div class="hd-row">
+      <div class="mark" aria-hidden="true">💬</div>
+      <div class="hd-title">
+        <b>비서실 톡방</b>
+        <span id="subtitle">푸 · 총괄과 한 곳에서</span>
+      </div>
+      <div class="hd-actions">
+        <button class="iconbtn live on" id="liveBtn" title="자동 새로고침 켜짐 (15초)" aria-pressed="true">
+          <span class="dot"></span><span class="lbl">자동</span>
+        </button>
+        <button class="iconbtn" id="refreshBtn" title="새로고침" aria-label="새로고침">↻<span class="lbl">새로고침</span></button>
+        <button class="iconbtn" id="settingsBtn" title="토큰 설정" aria-label="토큰 설정">⚙<span class="lbl">설정</span></button>
+      </div>
+    </div>
+    <div class="chips" id="chips" role="tablist" aria-label="참여자 필터">
+      <button class="chip on" data-filter="all" role="tab" aria-selected="true">전체</button>
+      <button class="chip poo" data-filter="poo" role="tab" aria-selected="false">@푸</button>
+      <button class="chip claude" data-filter="claude" role="tab" aria-selected="false">@총괄</button>
+    </div>
+    <div class="banner" id="banner" hidden></div>
+  </header>
+
+  <main class="msgs" id="msgs" aria-live="polite"></main>
+
+  <div class="composer">
+    <div class="quick">
+      <button class="tagbtn" data-tag="푸">@푸</button>
+      <button class="tagbtn c" data-tag="총괄">@총괄</button>
+      <button class="tagbtn b" data-tag="둘다">@둘다</button>
+    </div>
+    <div class="inputrow">
+      <textarea id="input" rows="1" placeholder="지시나 질문을 적고 @푸 · @총괄 을 붙여 주세요" autocomplete="off"></textarea>
+      <button class="send" id="sendBtn" title="보내기" aria-label="보내기">↑</button>
+    </div>
+    <div class="hint">
+      <span><span class="k">Enter</span> 보내기 · <span class="k">Shift+Enter</span> 줄바꿈</span>
+      <span id="connState">연결 확인 중…</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== token setup modal ===== -->
+<div class="overlay" id="tokenOverlay" role="dialog" aria-modal="true" aria-labelledby="tokenTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div class="ttl">
+        <h2 id="tokenTitle">토큰 연결</h2>
+        <p class="sub">비공개 대화 저장소에만 접근하는 열쇠예요. 이 브라우저에만 저장됩니다.</p>
+      </div>
+      <button class="x" id="tokenClose" aria-label="닫기" title="닫기">✕</button>
+    </div>
+
+    <ol class="steps">
+      <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> 를 엽니다. (GitHub 로그인 상태)</li>
+      <li><b>Repository access</b> → <code>Only select repositories</code> → <b>ai-bribge</b> 하나만 선택.</li>
+      <li><b>Permissions</b> → <b>Repository permissions</b> → <code>Contents</code> 를 <b>Read and write</b> 로 바꾸고 <b>Generate token</b>.</li>
+      <li>나온 <code>github_pat_…</code> 값을 복사해 아래에 붙여넣고 <b>연결</b>.</li>
+    </ol>
+
+    <div class="field">
+      <label for="tokenInput">GitHub 토큰</label>
+      <div class="inputwrap">
+        <input id="tokenInput" type="password" placeholder="github_pat_..." spellcheck="false" autocapitalize="off" autocomplete="off">
+        <button class="eye" id="eyeBtn" type="button" aria-label="토큰 보기" title="보기">👁</button>
+      </div>
+    </div>
+    <div class="statusline" id="tokenStatus"></div>
+    <p class="note warn">토큰은 이 기기의 브라우저 저장소에만 들어갑니다. 공용 PC에서는 연결하지 마세요. 화면에도 대화 내용만 보이고 토큰은 보이지 않아요.</p>
+    <button class="btn" id="saveToken">연결하고 시작</button>
+    <div class="btnrow">
+      <button class="btn ghost" id="demoBtn">토큰 없이 미리보기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== settings modal ===== -->
+<div class="overlay" id="settingsOverlay" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div class="ttl">
+        <h2 id="setTitle">설정</h2>
+        <p class="sub">연결 상태와 자동 새로고침을 관리합니다.</p>
+      </div>
+      <button class="x" id="settingsClose" aria-label="닫기" title="닫기">✕</button>
+    </div>
+    <div class="kv"><span>저장소</span><span>ai-bribge / chat.json</span></div>
+    <div class="kv"><span>토큰</span><span id="kvToken">연결 안 됨</span></div>
+    <div class="kv"><span>마지막 동기화</span><span id="kvSync">—</span></div>
+    <div class="switchrow">
+      <span>15초 자동 새로고침</span>
+      <button class="sw" id="swAuto" aria-pressed="true" aria-label="자동 새로고침"></button>
+    </div>
+    <button class="btn ghost" id="retokenBtn">토큰 다시 입력</button>
+    <div class="btnrow">
+      <button class="btn" id="syncNow">지금 동기화</button>
+      <button class="btn ghost" id="logoutBtn">로그아웃</button>
+    </div>
+    <p class="note" style="margin-top:12px">대화는 비공개 저장소에만 쌓이고, 이 페이지(공개)에는 내용이 저장되지 않습니다.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- config ---------- */
+  var OWNER = 'qkrqkr37-commits';
+  var REPO  = 'ai-bribge';
+  var PATH  = 'chat.json';
+  var BRANCH = 'main';
+  var API = 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/' + PATH;
+  var REPO_API = 'https://api.github.com/repos/' + OWNER + '/' + REPO;
+  var LS_TOKEN = 'pickle_office_gh_token';
+  var LS_AUTO  = 'pickle_office_autorefresh';
+  var AUTO_MS = 15000;
+  var MAX_LEN = 4000;
+
+  var LABEL = { user:'대표님', poo:'푸', claude:'총괄', };
+  var AVATAR = { user:'대', poo:'푸', claude:'총' };
+
+  var DEMO = new URLSearchParams(location.search).get('demo') === '1';
+
+  /* ---------- state ---------- */
+  var state = {
+    token: '',
+    sha: null,
+    messages: [],
+    filter: 'all',
+    auto: true,
+    sending: [],
+    lastSync: null,
+    busy: false,
+    demo: DEMO
+  };
+
+  /* ---------- dom ---------- */
+  var $ = function(id){ return document.getElementById(id); };
+  var msgsEl = $('msgs');
+  var inputEl = $('input');
+  var sendBtn = $('sendBtn');
+  var liveBtn = $('liveBtn');
+  var bannerEl = $('banner');
+  var connEl = $('connState');
+  var toastEl = $('toast');
+  var tokenOverlay = $('tokenOverlay');
+  var settingsOverlay = $('settingsOverlay');
+  var tokenInput = $('tokenInput');
+  var tokenStatus = $('tokenStatus');
+
+  /* ---------- utils ---------- */
+  function isTouch(){ return window.matchMedia && window.matchMedia('(pointer: coarse)').matches; }
+  function pad(n){ return (n<10?'0':'') + n; }
+  function nowISO(){
+    var d = new Date();
+    var off = -d.getTimezoneOffset();
+    var sign = off >= 0 ? '+' : '-';
+    var a = Math.abs(off);
+    return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+
+      pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())+
+      sign+pad(Math.floor(a/60))+':'+pad(a%60);
+  }
+  function stampId(){
+    var d = new Date();
+    var base = 'msg_'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'_'+
+      pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())+'_user';
+    var n = 2, id = base;
+    while (state.messages.some(function(m){ return m.id === id; }) ||
+           state.sending.some(function(m){ return m.id === id; })) { id = base + '_' + (n++); }
+    return id;
+  }
+  function hhmm(iso){
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function dayKey(iso){
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+  }
+  function dayLabel(key){
+    if (!key) return '';
+    var now = new Date();
+    var today = now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+    var y = new Date(now.getTime() - 86400000);
+    var yest = y.getFullYear()+'-'+pad(y.getMonth()+1)+'-'+pad(y.getDate());
+    if (key === today) return '오늘';
+    if (key === yest) return '어제';
+    var p = key.split('-');
+    return p[0] + '년 ' + Number(p[1]) + '월 ' + Number(p[2]) + '일';
+  }
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function linkify(text){
+    var safe = esc(text);
+    safe = safe.replace(/@(푸|총괄)/g, '<span class="mention-hl">@$1</span>');
+    safe = safe.replace(/(https?:\/\/[^\s<]+)/g, function(u){
+      return '<a href="'+u+'" target="_blank" rel="noopener noreferrer" style="color:#7DD3FC">'+u+'</a>';
+    });
+    return safe;
+  }
+  function toast(msg, err){
+    toastEl.textContent = msg;
+    toastEl.className = 'toast on' + (err ? ' err' : '');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ toastEl.className = 'toast' + (err?' err':''); }, err ? 4200 : 2400);
+  }
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+  /* base64 <-> utf8 */
+  function b64encode(str){
+    var bytes = new TextEncoder().encode(str);
+    var bin = '', chunk = 0x8000;
+    for (var i = 0; i < bytes.length; i += chunk) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin);
+  }
+  function b64decode(b64){
+    var bin = atob(String(b64 || '').replace(/\s+/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+
+  /* ---------- github api ---------- */
+  function hipo(status, msg){ var e = new Error(msg || ('HTTP ' + status)); e.status = status; return e; }
+  function headers(){
+    return {
+      'Authorization': 'Bearer ' + state.token,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+  }
+  function emptyDoc(){
+    return { version:1, updated_at: nowISO(), messages: [] };
+  }
+  function normalize(doc){
+    if (!doc || typeof doc !== 'object') return emptyDoc();
+    if (!Array.isArray(doc.messages)) doc.messages = [];
+    doc.messages = doc.messages.filter(function(m){
+      return m && typeof m === 'object' && typeof m.id === 'string' && typeof m.text === 'string';
+    });
+    doc.messages.forEach(function(m){
+      if (!m.sender) m.sender = 'user';
+      if (!m.sender_label) m.sender_label = LABEL[m.sender] || m.sender;
+      if (!Array.isArray(m.mentions)) {
+        m.mentions = [];
+        if (/@푸/.test(m.text)) m.mentions.push('poo');
+        if (/@총괄/.test(m.text)) m.mentions.push('claude');
+      }
+      if (m.status !== 'pending' && m.status !== 'done') m.status = 'done';
+      if (!m.created_at) m.created_at = nowISO();
+    });
+    return doc;
+  }
+  async function ghRead(){
+    var res = await fetch(API + '?ref=' + BRANCH, { headers: headers(), cache: 'no-store' });
+    if (res.status === 404) {
+      return { sha:null, doc:emptyDoc(), missing:true };
+    }
+    if (res.status === 401) throw hipo(401, '토큰이 올바르지 않습니다');
+    if (res.status === 403) {
+      var rl = res.headers.get('x-ratelimit-remaining');
+      throw hipo(403, rl === '0' ? 'GitHub 요청 한도를 잠시 넘었습니다' : '이 저장소에 접근 권한이 없습니다');
+    }
+    if (!res.ok) throw hipo(res.status, 'GitHub 응답 ' + res.status);
+    var j = await res.json();
+    var text = b64decode(j.content || '');
+    var doc;
+    try { doc = JSON.parse(text); }
+    catch (e) { throw hipo(0, 'chat.json 형식이 깨져 읽을 수 없습니다'); }
+    return { sha: j.sha, doc: normalize(doc) };
+  }
+  async function ghPut(doc, sha, commitMsg){
+    var body = {
+      message: commitMsg,
+      content: b64encode(JSON.stringify(doc, null, 2) + '\n'),
+      branch: BRANCH
+    };
+    if (sha) body.sha = sha;
+    var res = await fetch(API, {
+      method: 'PUT',
+      headers: headers(),
+      body: JSON.stringify(body),
+      cache: 'no-store'
+    });
+    if (res.status === 409 || res.status === 422) return { conflict:true, status:res.status };
+    if (!res.ok) {
+      var detail = '';
+      try { var ej = await res.json(); detail = ej && ej.message ? ej.message : ''; } catch(e){}
+      throw hipo(res.status, '저장 실패 (' + res.status + (detail ? ' · ' + detail : '') + ')');
+    }
+    var j = await res.json();
+    return { sha: j.content && j.content.sha };
+  }
+
+  /* ---------- rendering ---------- */
+  function visibleMessages(){
+    var list = state.messages.slice();
+    if (state.filter === 'all') return list;
+    return list.filter(function(m){
+      if (m.sender === state.filter) return true;
+      return Array.isArray(m.mentions) && m.mentions.indexOf(state.filter) !== -1;
+    });
+  }
+  function bubbleHTML(m, extraClass){
+    var side = (m.sender === 'user') ? 'user' : (m.sender === 'poo' ? 'poo' : 'claude');
+    var name = LABEL[side] || m.sender_label || m.sender;
+    var badges = '';
+    if (Array.isArray(m.mentions)) {
+      if (m.mentions.indexOf('poo') !== -1) badges += '<span class="badge mention-poo">@푸</span>';
+      if (m.mentions.indexOf('claude') !== -1) badges += '<span class="badge mention-claude">@총괄</span>';
+    }
+    badges += '<span class="badge ' + (m.status === 'pending' ? 'pending' : 'done') + '">' +
+      (m.status === 'pending' ? '대기' : '완료') + '</span>';
+    return '<div class="msg ' + side + (extraClass ? ' ' + extraClass : '') + '">' +
+      '<div class="avatar" aria-hidden="true">' + (AVATAR[side] || '·') + '</div>' +
+      '<div class="col">' +
+        '<div class="meta">' +
+          '<span class="who">' + esc(name) + '</span>' +
+          '<span class="t">' + esc(hhmm(m.created_at)) + '</span>' +
+          badges +
+        '</div>' +
+        '<div class="bubble">' + linkify(m.text) + '</div>' +
+      '</div>' +
+    '</div>';
+  }
+  function render(){
+    var list = visibleMessages();
+    var frag = [];
+    var lastDay = '';
+    list.forEach(function(m){
+      var dk = dayKey(m.created_at);
+      if (dk && dk !== lastDay) {
+        frag.push('<div class="daydiv">' + esc(dayLabel(dk)) + '</div>');
+        lastDay = dk;
+      }
+      frag.push(bubbleHTML(m));
+    });
+    state.sending.forEach(function(m){
+      if (state.filter !== 'all' &&
+          !(m.sender === state.filter || (m.mentions && m.mentions.indexOf(state.filter) !== -1))) return;
+      var dk = dayKey(m.created_at);
+      if (dk && dk !== lastDay) {
+        frag.push('<div class="daydiv">' + esc(dayLabel(dk)) + '</div>');
+        lastDay = dk;
+      }
+      frag.push(bubbleHTML(m, 'sending'));
+    });
+    if (!frag.length) {
+      var label = state.filter === 'all' ? '아직 대화가 없어요.' :
+        (state.filter === 'poo' ? '@푸 가 들어간 대화가 없어요.' : '@총괄 이 들어간 대화가 없어요.');
+      frag.push('<div class="empty"><span class="big">💬</span>' + label +
+        '<br>아래에 지시를 남기면 여기에 쌓입니다.</div>');
+    }
+    var nearBottom = msgsEl.scrollHeight - msgsEl.scrollTop - msgsEl.clientHeight < 140;
+    msgsEl.innerHTML = frag.join('');
+    if (nearBottom) msgsEl.scrollTop = msgsEl.scrollHeight;
+  }
+  function updateSubtitle(){
+    var n = state.messages.length;
+    $('subtitle').textContent = state.demo
+      ? '미리보기 · 실제 대화는 토큰 연결 후'
+      : (n ? (n + '개 메시지 · 비공개 저장소와 동기화') : '푸 · 총괄과 한 곳에서');
+  }
+
+  /* ---------- connect / load ---------- */
+  function setConn(txt, tone){
+    connEl.textContent = txt;
+    connEl.style.color = tone === 'ok' ? '#6EE7B7' : (tone === 'err' ? '#FCA5A5' : '#5B6B80');
+  }
+  async function load(silent){
+    if (state.demo) return;
+    if (!state.token) { setConn('토큰 필요'); return; }
+    if (!silent) setConn('불러오는 중…');
+    try {
+      var r = await ghRead();
+      state.sha = r.sha;
+      state.messages = r.doc.messages;
+      state.lastSync = new Date();
+      if (r.missing) {
+        showBanner('비공개 저장소에 chat.json 이 아직 없어요. 첫 메시지를 보내면 자동으로 만들어집니다.');
+      } else {
+        hideBanner();
+      }
+      render(); updateSubtitle();
+      setConn('연결됨 · ' + hhmm(nowISO()), 'ok');
+      $('kvToken').textContent = maskToken(state.token);
+      $('kvSync').textContent = hhmm(nowISO());
+    } catch (e) {
+      setConn('연결 오류', 'err');
+      if (e.status === 401) { showBanner('토큰이 만료되었거나 올바르지 않습니다. ⚙ 에서 다시 입력해 주세요.'); }
+      else if (e.status === 403) { showBanner(e.message + ' — 잠시 뒤 다시 시도해 주세요.'); }
+      else if (!silent) { toast(e.message || '불러오지 못했습니다', true); }
+    }
+  }
+  function showBanner(html, actionLabel, actionFn){
+    bannerEl.innerHTML = '<div style="flex:1">' + esc(html) + '</div>';
+    if (actionLabel) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = actionLabel;
+      b.addEventListener('click', actionFn);
+      bannerEl.appendChild(b);
+    }
+    bannerEl.hidden = false;
+  }
+  function hideBanner(){ bannerEl.hidden = true; bannerEl.innerHTML = ''; }
+  function maskToken(t){
+    if (!t) return '연결 안 됨';
+    var head = t.slice(0, 11);
+    return head + '…' + t.slice(-4);
+  }
+
+  /* ---------- send ---------- */
+  async function send(){
+    var text = inputEl.value.trim();
+    if (!text) { inputEl.focus(); return; }
+    if (text.length > MAX_LEN) { toast('메시지가 너무 깁니다 (최대 ' + MAX_LEN + '자)', true); return; }
+    if (state.demo) { toast('미리보기 모드예요. 실제 전송은 토큰을 연결한 뒤에 됩니다.', true); return; }
+    if (!state.token) { openToken(); return; }
+    if (state.busy) return;
+
+    var mentions = [];
+    if (/@푸/.test(text)) mentions.push('poo');
+    if (/@총괄/.test(text)) mentions.push('claude');
+
+    var msg = {
+      id: stampId(),
+      sender: 'user',
+      sender_label: '대표님',
+      mentions: mentions,
+      text: text,
+      status: mentions.length ? 'pending' : 'done',
+      created_at: nowISO()
+    };
+
+    state.busy = true;
+    sendBtn.disabled = true;
+    state.sending.push(msg);
+    inputEl.value = '';
+    autoGrow();
+    render();
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+
+    try {
+      var done = false, lastErr = null;
+      for (var attempt = 0; attempt <= 2 && !done; attempt++) {
+        try {
+          var r = await ghRead();
+          var doc = r.doc || emptyDoc();
+          if (!doc.messages.some(function(x){ return x.id === msg.id; })) doc.messages.push(msg);
+          doc.updated_at = nowISO();
+          var saved = await ghPut(doc, r.sha, 'office-chat: ' + (mentions.length ? '@' + mentions.map(function(x){return x==='poo'?'푸':'총괄';}).join(' @') : '메모') + ' 지시');
+          if (saved && saved.conflict) {
+            lastErr = hipo(409, '다른 곳에서 먼저 수정됐습니다');
+            await sleep(350 + attempt * 400);
+            continue;
+          }
+          state.sha = saved.sha;
+          state.messages = doc.messages;
+          done = true;
+        } catch (e) {
+          lastErr = e;
+          if (e.status === 409 || e.status === 422) { await sleep(350 + attempt * 400); continue; }
+          throw e;
+        }
+      }
+      if (!done) throw (lastErr || hipo(409, '동시 수정 충돌'));
+      state.sending = state.sending.filter(function(x){ return x.id !== msg.id; });
+      state.lastSync = new Date();
+      render(); updateSubtitle();
+      setConn('연결됨 · ' + hhmm(nowISO()), 'ok');
+      toast(mentions.length ? '보냈어요. 답장이 오면 자동으로 나타납니다.' : '보냈어요.');
+      if (mentions.length && !state.auto) {
+        showBanner('자동 새로고침이 꺼져 있어요. ↻ 를 눌러 답장을 확인하세요.', '자동 켜기', function(){ setAuto(true); hideBanner(); });
+      }
+    } catch (e) {
+      state.sending = state.sending.filter(function(x){ return x.id !== msg.id; });
+      inputEl.value = text;
+      autoGrow();
+      render();
+      if (e.status === 409) toast('다른 기기에서 동시에 수정 중이에요. 잠시 뒤 다시 보내 주세요.', true);
+      else if (e.status === 401) { toast('토큰이 만료됐어요. ⚙ 에서 다시 입력해 주세요.', true); openSettings(); }
+      else toast(e.message || '전송 실패', true);
+    } finally {
+      state.busy = false;
+      sendBtn.disabled = false;
+      inputEl.focus();
+    }
+  }
+
+  /* ---------- auto refresh ---------- */
+  var timer = null;
+  function setAuto(on){
+    state.auto = !!on;
+    try { localStorage.setItem(LS_AUTO, state.auto ? '1' : '0'); } catch(e){}
+    liveBtn.classList.toggle('on', state.auto);
+    liveBtn.classList.toggle('off', !state.auto);
+    liveBtn.setAttribute('aria-pressed', state.auto ? 'true' : 'false');
+    liveBtn.title = state.auto ? '자동 새로고침 켜짐 (15초)' : '자동 새로고침 꺼짐';
+    $('swAuto').classList.toggle('on', state.auto);
+    $('swAuto').setAttribute('aria-pressed', state.auto ? 'true' : 'false');
+    clearInterval(timer);
+    if (state.auto && !state.demo) {
+      timer = setInterval(function(){
+        if (document.hidden || state.busy) return;
+        load(true);
+      }, AUTO_MS);
+    }
+  }
+
+  /* ---------- textarea ---------- */
+  function autoGrow(){
+    inputEl.style.height = 'auto';
+    inputEl.style.height = Math.min(inputEl.scrollHeight, 132) + 'px';
+  }
+  function insertTag(which){
+    var ins = which === '둘다' ? '@푸 @총괄 ' : '@' + which + ' ';
+    var s = inputEl.selectionStart || 0, e = inputEl.selectionEnd || 0;
+    var v = inputEl.value;
+    var needSpace = s > 0 && !/\s$/.test(v.slice(0, s));
+    var add = (needSpace ? ' ' : '') + ins;
+    inputEl.value = v.slice(0, s) + add + v.slice(e);
+    var pos = s + add.length;
+    inputEl.focus();
+    inputEl.setSelectionRange(pos, pos);
+    autoGrow();
+  }
+
+  /* ---------- modals ---------- */
+  function openToken(){
+    tokenStatus.className = 'statusline';
+    tokenStatus.textContent = '';
+    tokenOverlay.classList.add('on');
+    setTimeout(function(){ tokenInput.focus(); }, 60);
+  }
+  function closeToken(){ tokenOverlay.classList.remove('on'); }
+  function openSettings(){
+    $('kvToken').textContent = maskToken(state.token);
+    $('kvSync').textContent = state.lastSync ? hhmm(state.lastSync.toISOString()) : '—';
+    $('swAuto').classList.toggle('on', state.auto);
+    $('swAuto').setAttribute('aria-pressed', state.auto ? 'true' : 'false');
+    settingsOverlay.classList.add('on');
+  }
+  function closeSettings(){ settingsOverlay.classList.remove('on'); }
+
+  async function verifyAndSave(raw){
+    var t = String(raw || '').trim();
+    if (!t) { setTokenStatus('토큰을 입력해 주세요.', 'err'); return; }
+    if (/\s/.test(t) || t.length < 20) {
+      setTokenStatus('토큰 형식이 아니에요. github_pat_ 으로 시작하는 값을 그대로 붙여넣어 주세요.', 'err');
+      return;
+    }
+    var btn = $('saveToken');
+    btn.disabled = true; btn.textContent = '확인 중…';
+    try {
+      var res = await fetch(API + '?ref=' + BRANCH, {
+        headers: { 'Authorization':'Bearer ' + t, 'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28' },
+        cache: 'no-store'
+      });
+      if (res.status === 401) { setTokenStatus('토큰이 올바르지 않아요. 복사한 값이 잘렸는지 확인해 주세요.', 'err'); return; }
+      if (res.status === 404) {
+        var repoRes = await fetch(REPO_API, { headers: { 'Authorization':'Bearer ' + t, 'Accept':'application/vnd.github+json' }, cache:'no-store' });
+        if (repoRes.status === 404) {
+          setTokenStatus('저장소에 접근할 수 없어요. Repository access 에서 ai-bribge 를 선택했는지 확인해 주세요.', 'err');
+          return;
+        }
+        // repo는 보이는데 파일만 없음 → 그대로 진행
+      } else if (res.status === 403) {
+        setTokenStatus('권한이 부족해요. Contents 권한을 Read and write 로 바꿔 주세요.', 'err');
+        return;
+      } else if (!res.ok) {
+        setTokenStatus('연결 확인 실패 (' + res.status + '). 잠시 뒤 다시 시도해 주세요.', 'err');
+        return;
+      }
+      try { localStorage.setItem(LS_TOKEN, t); } catch(e){}
+      state.token = t;
+      state.demo = false;
+      var u = new URL(location.href); u.searchParams.delete('demo');
+      history.replaceState(null, '', u.toString());
+      setTokenStatus('연결됐어요. 대화를 불러옵니다.', 'ok');
+      btn.textContent = '연결하고 시작';
+      closeToken();
+      hideBanner();
+      setConn('불러오는 중…');
+      await load(false);
+      toast('연결됐어요!');
+    } catch (e) {
+      setTokenStatus('네트워크 오류로 확인하지 못했어요. 연결 상태를 확인해 주세요.', 'err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '연결하고 시작';
+    }
+  }
+  function setTokenStatus(msg, tone){
+    tokenStatus.className = 'statusline show ' + (tone === 'ok' ? 'ok' : 'err');
+    tokenStatus.textContent = msg;
+  }
+
+  /* ---------- demo ---------- */
+  function loadDemo(){
+    state.demo = true;
+    state.token = '';
+    var t0 = new Date(Date.now() - 1000*60*52);
+    var t1 = new Date(Date.now() - 1000*60*48);
+    var t2 = new Date(Date.now() - 1000*60*40);
+    var t3 = new Date(Date.now() - 1000*60*21);
+    state.messages = [
+      { id:'demo1', sender:'user', sender_label:'대표님', mentions:['poo','claude'],
+        text:'@푸 @총괄 오늘 올릴 릴스 제목 후보 세 개만 뽑아 주세요. 길이는 짧게.',
+        status:'done', created_at: t0.toISOString() },
+      { id:'demo2', sender:'poo', sender_label:'푸', mentions:[],
+        text:'세 개 뽑았어요.\n1) 첫 달에 실제로 들어온 돈\n2) 야간 근무 끝나고 30분 루틴\n3) 초보가 처음 산 ETF 후기\n\n1번이 제일 반응 좋을 것 같아요.',
+        status:'done', created_at: t1.toISOString(), reply_to:'demo1' },
+      { id:'demo3', sender:'claude', sender_label:'총괄', mentions:[],
+        text:'저는 2번에 한 표입니다. 자막 넣을 때 첫 3초에 숫자 하나만 크게 띄우는 구성이면 완주율이 좋습니다. 대본 초안은 파일로 올려 둘게요.',
+        status:'done', created_at: t2.toISOString(), reply_to:'demo1' },
+      { id:'demo4', sender:'user', sender_label:'대표님', mentions:['claude'],
+        text:'@총괄 그럼 2번으로 대본 써서 파일로 올려 주세요.',
+        status:'pending', created_at: t3.toISOString() }
+    ];
+    render(); updateSubtitle();
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+    setConn('미리보기 모드');
+    showBanner('미리보기 화면입니다. 실제 대화 저장·전송은 GitHub 토큰을 연결해야 됩니다.', '토큰 연결', function(){ openToken(); });
+    inputEl.placeholder = '미리보기 모드 — 실제 전송은 토큰 연결 후';
+    sendBtn.disabled = false;
+  }
+
+  /* ---------- events ---------- */
+  liveBtn.addEventListener('click', function(){
+    setAuto(!state.auto);
+    toast(state.auto ? '자동 새로고침 켰어요 (15초)' : '자동 새로고침 껐어요');
+  });
+  $('refreshBtn').addEventListener('click', async function(ev){
+    var b = ev.currentTarget;
+    if (state.demo) { toast('미리보기 모드예요'); return; }
+    if (!state.token) { openToken(); return; }
+    b.style.opacity = '.6';
+    await load(false);
+    b.style.opacity = '';
+    toast('동기화했어요');
+  });
+  $('settingsBtn').addEventListener('click', openSettings);
+  $('tokenClose').addEventListener('click', closeToken);
+  $('settingsClose').addEventListener('click', closeSettings);
+  tokenOverlay.addEventListener('click', function(e){ if (e.target === tokenOverlay) closeToken(); });
+  settingsOverlay.addEventListener('click', function(e){ if (e.target === settingsOverlay) closeSettings(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') { closeToken(); closeSettings(); }
+  });
+  $('eyeBtn').addEventListener('click', function(){
+    tokenInput.type = tokenInput.type === 'password' ? 'text' : 'password';
+    tokenInput.focus();
+  });
+  $('saveToken').addEventListener('click', function(){ verifyAndSave(tokenInput.value); });
+  tokenInput.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); verifyAndSave(tokenInput.value); } });
+  $('demoBtn').addEventListener('click', function(){
+    closeToken();
+    var u = new URL(location.href); u.searchParams.set('demo','1');
+    history.replaceState(null, '', u.toString());
+    loadDemo();
+  });
+  $('swAuto').addEventListener('click', function(){ setAuto(!state.auto); });
+  $('syncNow').addEventListener('click', async function(){
+    if (state.demo) { toast('미리보기 모드예요'); return; }
+    await load(false); toast('동기화했어요');
+  });
+  $('retokenBtn').addEventListener('click', function(){ closeSettings(); tokenInput.value = ''; openToken(); });
+  $('logoutBtn').addEventListener('click', function(){
+    try { localStorage.removeItem(LS_TOKEN); } catch(e){}
+    state.token = ''; state.messages = []; state.sha = null; state.demo = false;
+    closeSettings();
+    msgsEl.innerHTML = '';
+    setConn('토큰 필요');
+    openToken();
+    toast('연결을 해제했어요');
+  });
+  $('chips').addEventListener('click', function(e){
+    var b = e.target.closest('.chip');
+    if (!b) return;
+    state.filter = b.dataset.filter;
+    Array.prototype.forEach.call(this.querySelectorAll('.chip'), function(c){
+      var on = c === b;
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    render();
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+  });
+  document.querySelectorAll('.tagbtn').forEach(function(b){
+    b.addEventListener('click', function(){ insertTag(b.dataset.tag); });
+  });
+  sendBtn.addEventListener('click', send);
+  inputEl.addEventListener('input', autoGrow);
+  inputEl.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !isTouch()) {
+      e.preventDefault();
+      send();
+    }
+  });
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden && state.auto && state.token && !state.demo) load(true);
+  });
+
+  /* ---------- boot ---------- */
+  (function boot(){
+    try {
+      var savedAuto = localStorage.getItem(LS_AUTO);
+      state.auto = savedAuto === null ? true : savedAuto === '1';
+      state.token = localStorage.getItem(LS_TOKEN) || '';
+    } catch(e){ state.auto = true; }
+    setAuto(state.auto);
+
+    if (isTouch()) {
+      var hintEl = document.querySelector('.hint .k');
+      if (hintEl && hintEl.parentNode) hintEl.parentNode.innerHTML = '<span class="k">전송 버튼</span> 으로 보내기 · 줄바꿈은 Enter';
+    }
+
+    if (state.demo) { loadDemo(); return; }
+    if (!state.token) {
+      setConn('토큰 필요');
+      render();
+      openToken();
+      return;
+    }
+    load(false);
+  })();
+})();
+</script>
+</body>
+</html>
