@@ -1800,6 +1800,29 @@ body.view-english #cardProjects{display:none}
 body.view-english #cardEnglish{display:flex;flex-direction:column}
 body.view-english .app{grid-template-rows:minmax(0,1fr);padding-bottom:16px}
 
+/* ==========================================================================
+   비서실 톡방 페이지 (탭: 💬 톡방) — v1
+   · 같은 오리진의 office-chat.html 을 iframe 으로 그대로 띄운다.
+     → 사용자가 이미 입력한 localStorage(pickle_office_gh_token 등)를 그대로 공유,
+       토큰 재입력이 필요 없다.
+   · 기존 데이터 키·백업·복원·save() 로직은 건드리지 않는다.
+   ========================================================================== */
+#cardChat{display:none;padding:0;min-height:0;overflow:hidden;--accent:#22D3EE}
+body.view-chat .board,
+body.view-chat #cardLedger,
+body.view-chat #cardProjects,
+body.view-chat #cardEnglish{display:none}
+body.view-chat #cardChat{display:flex;flex-direction:column}
+body.view-chat .app{grid-template-rows:minmax(0,1fr);padding-bottom:14px}
+.chat-frame{
+  display:block;flex:1 1 auto;width:100%;height:100%;min-height:0;
+  border:0;border-radius:16px;background:transparent;color-scheme:dark;
+}
+@media (max-width:1099px){
+  body.view-chat .app{padding:10px 10px 8px}
+  .chat-frame{flex:none;height:calc(100dvh - 150px);min-height:540px;border-radius:14px}
+}
+
 .vc-scroll{
   flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
   padding:16px 22px 24px;display:flex;flex-direction:column;gap:14px;
@@ -1983,6 +2006,7 @@ body.view-english .app{grid-template-rows:minmax(0,1fr);padding-bottom:16px}
     <button data-view="ledger">가계부</button>
     <button data-view="projects">프로젝트</button>
     <button data-view="english">영어</button>
+    <button data-view="chat">💬 톡방</button>
   </nav>
   <div class="cmd-right">
     <button class="demo-chip" id="demoChip"><i></i><span id="demoChipTxt">예시 데이터 포함 · 클릭해 수정</span></button>
@@ -2527,6 +2551,11 @@ body.view-english .app{grid-template-rows:minmax(0,1fr);padding-bottom:16px}
 
     </div>
   </section>
+
+  <section class="card chat-page" id="cardChat" aria-label="비서실 톡방">
+    <iframe class="chat-frame" id="chatFrame" src="office-chat.html?embed=1"
+            title="비서실 톡방" loading="lazy" referrerpolicy="same-origin"></iframe>
+  </section>
 </main>
 
 <nav class="mnav" id="mnav" aria-label="모바일 보기 전환">
@@ -2553,6 +2582,10 @@ body.view-english .app{grid-template-rows:minmax(0,1fr);padding-bottom:16px}
   <button data-view="english">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.2C10.6 4.7 8.5 4 6 4H4v14h2c2.5 0 4.6.7 6 2.2 1.4-1.5 3.5-2.2 6-2.2h2V4h-2c-2.5 0-4.6.7-6 2.2Z"/><path d="M12 6.2V20"/></svg>
     영어
+  </button>
+  <button data-view="chat">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.6a8.4 8.4 0 0 1-8.4 8.4H8.1L3 22.5v-4.7a8.4 8.4 0 0 1-1.4-6.2A8.4 8.4 0 0 1 10 3h2.6A8.4 8.4 0 0 1 21 11.6Z"/></svg>
+    톡방
   </button>
 </nav>
 

@@ -3,7 +3,7 @@
  * browser HTTP cache), so an updated index.html shows up on the next open. The cache is only
  * a fallback for when the network is unavailable.
  */
-const CACHE = 'myboard-v12';
+const CACHE = 'myboard-v13';
 const CORE = [
   './',
   './index.html',
@@ -12,7 +12,8 @@ const CORE = [
   './icons/icon-512.png',
   './morning-briefing.json',
   './morning-briefing-archive.json',
-  './english-vocab.json'
+  './english-vocab.json',
+  './office-chat.html'
 ];
 
 self.addEventListener('install', (event) => {
