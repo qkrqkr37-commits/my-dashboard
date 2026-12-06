@@ -3356,9 +3356,10 @@ function weekDays(){
   const out=[];
   for(let i=0;i<7;i++){
     const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);
-    const k=keyOf(d), st=dayStats(k);
+    const k=keyOf(d), st=dayStats(k), rec=S.days[k];
+    const logged=!!(rec && ((rec.routines&&Object.values(rec.routines).some(Boolean))||(rec.tasks&&rec.tasks.length)));
     out.push({d,k,wd:d.getDay(),st,pct:st.total?Math.round(st.done/st.total*100):0,
-      has:st.total>0,future:k>TODAY,today:k===TODAY});
+      has:st.total>0,logged,future:k>TODAY,today:k===TODAY});
   }
   return out;
 }
@@ -3371,7 +3372,7 @@ function renderWeekRing(){
   const t=days.find(x=>x.today)||{st:{done:0,total:0},pct:0};
   const pctEl=document.getElementById('wrTodayPct'); if(pctEl) pctEl.textContent=t.pct+'%';
   const cntEl=document.getElementById('wrTodayCnt'); if(cntEl) cntEl.textContent=`${t.st.done}/${t.st.total}`;
-  const past=days.filter(x=>!x.future&&x.has);
+  const past=days.filter(x=>!x.future&&x.logged);
   const avg=past.length?Math.round(past.reduce((s,x)=>s+x.pct,0)/past.length):0;
   const avgEl=document.getElementById('wrAvgPct'); if(avgEl) avgEl.textContent=avg+'%';
   grid.innerHTML=days.map(x=>{
@@ -3380,13 +3381,13 @@ function renderWeekRing(){
     if(x.wd===0) cls.push('sun');
     if(x.wd===6) cls.push('sat');
     if(x.future) cls.push('future');
-    if(!x.has) cls.push('empty');
-    const drawn=x.has&&!x.future;          /* 지난 날은 기록이 있을 때만 링을 채운다 */
+    const drawn=x.today||(!x.future&&x.logged);   /* 지난 날은 체크 기록이 있을 때만 링을 채운다 */
+    if(!drawn) cls.push('empty');
     const full=drawn&&x.pct>=100;
     const dash=drawn?WR_C*(1-x.pct/100):WR_C;
     const stroke=full?'url(#wrGold)':'url(#wrGrad)';
     const glow=full?'rgba(245,158,11,.55)':'rgba(34,211,238,.5)';
-    const state=x.future?`예정 ${x.st.done}/${x.st.total}`:(x.has?`${x.st.done}/${x.st.total} 완료 · ${x.pct}%`:'기록 없음');
+    const state=x.future?`예정 ${x.st.done}/${x.st.total}`:(drawn?`${x.st.done}/${x.st.total} 완료 · ${x.pct}%`:'기록 없음');
     const label=`${x.d.getMonth()+1}월 ${x.d.getDate()}일 ${weekdayKR[x.wd]}요일 · ${state}`;
     return `<button type="button" class="${cls.join(' ')}" data-wr="${x.k}" title="${label}" aria-label="${label}">
       <span class="wr-ring">
