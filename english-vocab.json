@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "updated_at": "2026-12-03T13:30:00+09:00",
+  "version": 2,
+  "updated_at": "2026-12-09T13:31:33+09:00",
   "sessions": [
     {
       "id": "2026-12-02",
@@ -83,6 +83,22 @@
         { "id": "cheap", "word": "cheap", "pron": "칩-", "meaning": "싼 (cheaper / the cheapest)", "example": "This one is the cheapest.", "group": "비교급 수업 (Lesson 12)" },
         { "id": "more", "word": "more", "pron": "모어", "meaning": "더 (긴 단어 앞에 붙임)", "example": "This bag is more expensive.", "group": "비교급 수업 (Lesson 12)" },
         { "id": "coat-shoes", "word": "coat / shoes", "pron": "코우트 / 슈-즈", "meaning": "코트 / 신발", "example": "My coat is more expensive than my shoes.", "group": "비교급 수업 (Lesson 12)" }
+      ]
+    },
+    {
+      "id": "2026-12-09",
+      "title": "2026.12.09 오늘의영어 1일차 (1~10)",
+      "items": [
+        { "id": "because", "word": "because", "pron": "비코즈", "meaning": "왜냐하면, ~ 때문에", "example": "I usually skip breakfast because I'm busy. (바빠서 보통 아침을 걸러요.)", "group": "이어주는 말·묻는 말" },
+        { "id": "reservation", "word": "reservation", "pron": "레저베이션", "meaning": "예약", "example": "미리 자리를 잡아 두는 일 (명사)", "group": "이름(명사)" },
+        { "id": "recommend", "word": "recommend", "pron": "레커멘드", "meaning": "추천하다", "example": "", "group": "움직임(동사)" },
+        { "id": "quiet", "word": "quiet", "pron": "콰이엇", "meaning": "조용한", "example": "I'm looking for a quiet cafe. (조용한 카페를 찾고 있어요.)", "group": "꾸미는 말" },
+        { "id": "worth-it", "word": "worth it", "pron": "워씻", "meaning": "그럴 만한 가치가 있는, 그만한 가치가 있는", "example": "It seems pretty cheap. Is it worth it? (꽤 싼 것 같은데, 살 만해요?)", "group": "표현" },
+        { "id": "so", "word": "so", "pron": "소우", "meaning": "그래서", "example": "I have a laptop in my bag, so should I take it out? (가방에 노트북이 있는데, 그럼 꺼내야 하나요?)", "group": "이어주는 말·묻는 말" },
+        { "id": "receipt", "word": "receipt", "pron": "리시트", "meaning": "영수증", "example": "", "group": "이름(명사)" },
+        { "id": "declare", "word": "declare", "pron": "디클레어", "meaning": "(세관에) 신고하다", "example": "", "group": "움직임(동사)" },
+        { "id": "spicy", "word": "spicy", "pron": "스파이시", "meaning": "매운", "example": "Is it too spicy for you? (너무 맵지 않아요?)", "group": "꾸미는 말" },
+        { "id": "take-your-time", "word": "take your time", "pron": "테이크 요 타임", "meaning": "천천히 하세요", "example": "Take your time. The movie hasn't started yet. (천천히 해요. 영화는 아직 시작 안 했어요.)", "group": "표현" }
       ]
     }
   ]
