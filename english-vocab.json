@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T13:31:33+09:00",
+  "updated_at": "2026-12-10T10:01:03+09:00",
   "sessions": [
     {
       "id": "2026-12-02",
@@ -99,6 +99,22 @@
         { "id": "declare", "word": "declare", "pron": "디클레어", "meaning": "(세관에) 신고하다", "example": "", "group": "움직임(동사)" },
         { "id": "spicy", "word": "spicy", "pron": "스파이시", "meaning": "매운", "example": "Is it too spicy for you? (너무 맵지 않아요?)", "group": "꾸미는 말" },
         { "id": "take-your-time", "word": "take your time", "pron": "테이크 요 타임", "meaning": "천천히 하세요", "example": "Take your time. The movie hasn't started yet. (천천히 해요. 영화는 아직 시작 안 했어요.)", "group": "표현" }
+      ]
+    },
+    {
+      "id": "2026-12-10",
+      "title": "2026.12.10 오늘의영어 2일차 (11~20)",
+      "items": [
+        { "id": "but", "word": "but", "pron": "벗", "meaning": "하지만, 그런데", "example": "I want to rest, but I have to work. (쉬고 싶지만 일해야 해요.)", "group": "이어주는 말·묻는 말" },
+        { "id": "meal", "word": "meal", "pron": "밀", "meaning": "식사", "example": "", "group": "이름(명사)" },
+        { "id": "exchange", "word": "exchange", "pron": "익스체인지", "meaning": "교환하다, 환전하다", "example": "", "group": "움직임(동사)" },
+        { "id": "heavy", "word": "heavy", "pron": "헤비", "meaning": "무거운", "example": "Yes, my bag is heavy. (네, 제 가방은 무거워요.)", "group": "꾸미는 말" },
+        { "id": "i-m-on-my-way", "word": "I'm on my way", "pron": "아이몬 마이 웨이", "meaning": "가는 중이에요", "example": "I'm on my way to the station. (역으로 가는 중이에요.)", "group": "표현" },
+        { "id": "or", "word": "or", "pron": "오", "meaning": "아니면, 또는, ~나", "example": "Cash or card? (현금이세요, 카드세요?)", "group": "이어주는 말·묻는 말" },
+        { "id": "elevator", "word": "elevator", "pron": "엘리베이터", "meaning": "엘리베이터, 승강기", "example": "", "group": "이름(명사)" },
+        { "id": "wrap", "word": "wrap", "pron": "랩", "meaning": "포장하다", "example": "", "group": "움직임(동사)" },
+        { "id": "alone", "word": "alone", "pron": "얼론", "meaning": "혼자", "example": "Are you traveling alone? (혼자 여행하세요?)", "group": "꾸미는 말" },
+        { "id": "keep-the-change", "word": "keep the change", "pron": "키프 더 체인지", "meaning": "잔돈은 가지세요", "example": "Here you are. Keep the change. (여기요. 잔돈은 가지세요.)", "group": "표현" }
       ]
     }
   ]
