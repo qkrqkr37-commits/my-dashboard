@@ -1,7 +1,23 @@
 {
   "version": 1,
-  "updated_at": "2026-12-10T10:01:03+09:00",
+  "updated_at": "2026-12-11T10:02:22+09:00",
   "sessions": [
+    {
+      "id": "2026-12-11",
+      "title": "2026.12.11 오늘의영어 3일차 (21~30)",
+      "items": [
+        { "id": "if", "word": "if", "pron": "이프", "meaning": "만약 ~라면, 만약 ~하면", "example": "Do you mind if I sit here? (여기 앉아도 괜찮을까요?)", "group": "이어주는 말·묻는 말" },
+        { "id": "floor", "word": "floor", "pron": "플로어", "meaning": "(건물의) 층", "example": "", "group": "이름(명사)" },
+        { "id": "choose", "word": "choose", "pron": "츄즈", "meaning": "고르다", "example": "", "group": "움직임(동사)" },
+        { "id": "perfect", "word": "perfect", "pron": "퍼펙트", "meaning": "완벽한", "example": "Perfect! Enjoy your trip! (좋아요! 즐거운 여행 되세요!)", "group": "꾸미는 말" },
+        { "id": "anything-else", "word": "anything else", "pron": "에니씨엘스", "meaning": "그 밖에 더, 그 밖에 다른 것", "example": "Would you like anything else? (더 필요한 거 있으세요?)", "group": "표현" },
+        { "id": "when", "word": "when", "pron": "웬", "meaning": "언제, ~할 때", "example": "When does it open? (언제 열어요?)", "group": "이어주는 말·묻는 말" },
+        { "id": "counter", "word": "counter", "pron": "카운터", "meaning": "카운터, 계산대", "example": "", "group": "이름(명사)" },
+        { "id": "fasten", "word": "fasten", "pron": "패슨", "meaning": "(벨트를) 매다", "example": "", "group": "움직임(동사)" },
+        { "id": "wrong", "word": "wrong", "pron": "롱", "meaning": "잘못된", "example": "I think I am on the wrong train. (제가 열차를 잘못 탄 것 같아요.)", "group": "꾸미는 말" },
+        { "id": "make-it", "word": "make it", "pron": "메이킷", "meaning": "시간 맞춰 가다, 해내다, 참석하다", "example": "Can you make it on Friday? (금요일에 올 수 있어요?)", "group": "표현" }
+      ]
+    },
     {
       "id": "2026-12-02",
       "title": "2026.12.02 영어 회화 수업",
