@@ -5378,7 +5378,9 @@ setInterval(()=>{ tick(); },60000);
   }
   function mmdd(id){
     var p=String(id||'').split('-');
-    return p.length===3?(p[1]+'/'+p[2]):String(id||'');
+    if(p.length===3) return p[1]+'/'+p[2];
+    if(p.length>3) return p[1]+'/'+p[2]+' 수업';  /* 2026-12-11-class 같은 수업 세션 */
+    return String(id||'');
   }
 
   function renderDates(){
@@ -5420,7 +5422,7 @@ setInterval(()=>{ tick(); },60000);
       var label=last+' 수업';
       if(ss.length>1) label+=' 외 '+(ss.length-1)+'회';
       var a=activeSessId();
-      if(a!=='all') label=mmdd(a)+' 수업';
+      if(a!=='all'){ var am=mmdd(a); label=/수업$/.test(am)?am:am+' 수업'; }
       chipEl.textContent=label+' · '+total+'단어';
     }
   }
