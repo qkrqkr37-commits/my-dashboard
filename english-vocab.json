@@ -1,7 +1,23 @@
 {
   "version": 1,
-  "updated_at": "2026-12-11T10:02:22+09:00",
+  "updated_at": "2026-12-12T10:01:35+09:00",
   "sessions": [
+    {
+      "id": "2026-12-12",
+      "title": "2026.12.12 오늘의영어 4일차 (31~40)",
+      "items": [
+        { "id": "where", "word": "where", "pron": "웨어", "meaning": "어디에, 어디서", "example": "Where can I pay? (어디서 계산해요?)", "group": "이어주는 말·묻는 말" },
+        { "id": "fitting-room", "word": "fitting room", "pron": "피팅 룸", "meaning": "탈의실", "example": "", "group": "이름(명사)" },
+        { "id": "throw", "word": "throw", "pron": "쓰로우", "meaning": "던지다, 버리다", "example": "", "group": "움직임(동사)" },
+        { "id": "nearby", "word": "nearby", "pron": "니어바이", "meaning": "근처에", "example": "There is a cafe nearby. (근처에 카페가 있어요.)", "group": "꾸미는 말" },
+        { "id": "haven-t-decided", "word": "haven't decided", "pron": "해번트 디사이디드", "meaning": "아직 못 정했다, 정하지 못했다", "example": "I haven't decided yet. (아직 못 정했어요.)", "group": "표현" },
+        { "id": "while", "word": "while", "pron": "와일", "meaning": "~하는 동안", "example": "Please wait here while I check. (제가 확인하는 동안 여기서 기다려 주세요.)", "group": "이어주는 말·묻는 말" },
+        { "id": "gift", "word": "gift", "pron": "기프트", "meaning": "선물", "example": "", "group": "이름(명사)" },
+        { "id": "contact", "word": "contact", "pron": "컨택트", "meaning": "연락하다", "example": "", "group": "움직임(동사)" },
+        { "id": "downtown", "word": "downtown", "pron": "다운타운", "meaning": "시내로", "example": "Which train goes downtown? (어느 열차가 시내로 가요?)", "group": "꾸미는 말" },
+        { "id": "don-t-mind", "word": "don't mind", "pron": "도운트 마인드", "meaning": "상관없다, 괜찮다", "example": "I don't mind either way. (어느 쪽이든 괜찮아요.)", "group": "표현" }
+      ]
+    },
     {
       "id": "2026-12-11",
       "title": "2026.12.11 오늘의영어 3일차 (21~30)",
