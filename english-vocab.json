@@ -1,7 +1,23 @@
 {
   "version": 1,
-  "updated_at": "2026-12-12T11:58:52+09:00",
+  "updated_at": "2026-12-13T10:02:01+09:00",
   "sessions": [
+    {
+      "id": "2026-12-13",
+      "title": "2026.12.13 오늘의영어 5일차 (41~50)",
+      "items": [
+        { "id": "before", "word": "before", "pron": "비포", "meaning": "~하기 전에, ~ 전에", "example": "Please call me before you leave. (떠나기 전에 전화해 주세요.)", "group": "이어주는 말·묻는 말" },
+        { "id": "report", "word": "report", "pron": "리포-트", "meaning": "보고서", "example": "", "group": "이름(명사)" },
+        { "id": "borrow", "word": "borrow", "pron": "바로우", "meaning": "빌리다", "example": "", "group": "움직임(동사)" },
+        { "id": "almost", "word": "almost", "pron": "올모스트", "meaning": "거의", "example": "We are almost there. (거의 다 왔어요.)", "group": "꾸미는 말" },
+        { "id": "try-on", "word": "try on", "pron": "트라이 온", "meaning": "입어 보다", "example": "Can I try on this jacket? (이 재킷 입어 봐도 돼요?)", "group": "표현" },
+        { "id": "after", "word": "after", "pron": "애프터", "meaning": "~한 뒤에, ~하고 나서", "example": "I want to go home after the movie. (영화 끝나고 집에 가고 싶어요.)", "group": "이어주는 말·묻는 말" },
+        { "id": "trunk", "word": "trunk", "pron": "트렁크", "meaning": "(차의) 트렁크", "example": "", "group": "이름(명사)" },
+        { "id": "charge", "word": "charge", "pron": "차지", "meaning": "충전하다", "example": "", "group": "움직임(동사)" },
+        { "id": "already", "word": "already", "pron": "올레디", "meaning": "이미, 벌써", "example": "I already drank water. (물은 이미 마셨어요.)", "group": "꾸미는 말" },
+        { "id": "looking-for", "word": "looking for", "pron": "루킹 포", "meaning": "~을 찾는 중인", "example": "I'm looking for my phone. (휴대폰을 찾고 있어요.)", "group": "표현" }
+      ]
+    },
     {
       "id": "2026-12-12",
       "title": "2026.12.12 오늘의영어 4일차 (31~40)",
