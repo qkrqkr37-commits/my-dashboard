@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-14T10:02:14+09:00",
+  "updated_at": "2026-12-14T16:05:00+09:00",
   "sessions": [
     {
       "id": "2026-12-14",
@@ -16,6 +16,29 @@
         { "id": "leave", "word": "leave", "pron": "리브", "meaning": "떠나다, 두다, 맡기다, 나가다", "example": "물건을 어디에 두고 가다 (동사)", "group": "움직임(동사)" },
         { "id": "probably", "word": "probably", "pron": "프로버블리", "meaning": "아마", "example": "I probably can't make it this weekend. (이번 주말엔 아마 못 갈 것 같아요.)", "group": "꾸미는 말" },
         { "id": "a-little-bit", "word": "a little bit", "pron": "어 리털 빗", "meaning": "아주 조금", "example": "I am a little bit lost. (길을 조금 헤매고 있어요.)", "group": "표현" }
+      ]
+    },
+    {
+      "id": "2026-12-14-class",
+      "title": "2026.12.14 영어 회화 수업 단어 (13개)",
+      "items": [
+        { "id": "exhausted", "word": "exhausted", "pron": "이그조스티드 (조 강세)", "meaning": "완전히 지친", "example": "I'm exhausted today. (오늘 너무 지쳤어요.)", "group": "감정 · 상태" },
+        { "id": "enjoy", "word": "enjoy", "pron": "인조이 (조 강세)", "meaning": "즐기다", "example": "I enjoy working out at home. (집에서 운동하는 걸 즐겨요.)", "group": "감정 · 상태" },
+        { "id": "tennis", "word": "tennis", "pron": "테니스 (테 강세)", "meaning": "테니스", "example": "I'm happy when I play tennis. (테니스 칠 때 행복해요.)", "group": "운동 · 취미" },
+        { "id": "practice", "word": "practice", "pron": "프랙티스 (랙 강세)", "meaning": "연습하다, 연습", "example": "I practice tennis once a week. (일주일에 한 번 테니스를 연습해요.)", "group": "운동 · 취미" },
+        { "id": "adjustable-dumbbell", "word": "adjustable dumbbell", "pron": "어저스터블 덤벨 (저, 덤 강세)", "meaning": "무게 조절 덤벨", "example": "I use adjustable dumbbells at home. (집에서 무게 조절 덤벨을 써요.)", "group": "운동 · 취미" },
+        { "id": "thought", "word": "thought", "pron": "쏘트", "meaning": "생각했다, 생각", "example": "I thought it was cheaper. (더 싼 줄 알았어요.)", "group": "과거형 · 헷갈리는 단어" },
+        { "id": "taught", "word": "taught", "pron": "토트", "meaning": "가르쳤다 (teach의 과거)", "example": "My teacher taught me English. (선생님이 영어를 가르쳐 주셨어요.)", "group": "과거형 · 헷갈리는 단어" },
+        { "id": "self-taught", "word": "self-taught", "pron": "셀프 토트", "meaning": "독학한", "example": "I'm self-taught. (저는 독학했어요.)", "group": "과거형 · 헷갈리는 단어" },
+        { "id": "station", "word": "station", "pron": "스테이션 (스테 강세)", "meaning": "역", "example": "Get off at Spennel. (스페널에서 내리세요.)", "group": "13과 길 안내" },
+        { "id": "line", "word": "line", "pron": "라인", "meaning": "노선", "example": "Take the Bank Line. (뱅크선을 타세요.)", "group": "13과 길 안내" },
+        { "id": "transfer", "word": "transfer", "pron": "트랜스퍼", "meaning": "환승, 갈아타다", "example": "Change at Sleaford. (슬리퍼드에서 갈아타세요.)", "group": "13과 길 안내" },
+        { "id": "directions", "word": "directions", "pron": "디렉션스 (렉 강세)", "meaning": "길 안내", "example": "Giving directions by train (기차로 길 안내하기)", "group": "13과 길 안내" },
+        { "id": "circle", "word": "circle", "pron": "서클 (서 강세)", "meaning": "동그라미 치다, 원", "example": "Circle the names. (이름에 동그라미 치세요.)", "group": "13과 길 안내" }
+      ],
+      "tips": [
+        { "t": "thought / taught", "d": "thought는 혀를 이 사이에 내밀고 \"쏘트\", taught는 t 소리로 \"토트\"" },
+        { "t": "transfer 강세", "d": "명사(환승)는 앞 강세 TRANSfer, 동사(갈아타다)는 뒤 강세 transFER" }
       ]
     },
     {
