@@ -1,7 +1,23 @@
 {
   "version": 1,
-  "updated_at": "2026-12-13T10:02:01+09:00",
+  "updated_at": "2026-12-14T10:02:14+09:00",
   "sessions": [
+    {
+      "id": "2026-12-14",
+      "title": "2026.12.14 오늘의영어 6일차 (51~60)",
+      "items": [
+        { "id": "until", "word": "until", "pron": "언틸", "meaning": "~할 때까지", "example": "Can it wait until tomorrow? (내일까지 미뤄도 될까요?)", "group": "이어주는 말·묻는 말" },
+        { "id": "departure", "word": "departure", "pron": "디파처", "meaning": "출발", "example": "떠나는 일 (명사)", "group": "이름(명사)" },
+        { "id": "arrive", "word": "arrive", "pron": "어라이브", "meaning": "도착하다", "example": "", "group": "움직임(동사)" },
+        { "id": "still", "word": "still", "pron": "스틸", "meaning": "아직도, 여전히", "example": "I'm still on my way. (아직 가는 중이에요.)", "group": "꾸미는 말" },
+        { "id": "right-now", "word": "right now", "pron": "라이트 나우", "meaning": "지금 당장, 지금 바로", "example": "Excuse me, is this taxi free right now? (실례지만 지금 이 택시 탈 수 있어요?)", "group": "표현" },
+        { "id": "as-soon-as", "word": "as soon as", "pron": "애즈 수내즈", "meaning": "~하자마자", "example": "Could you send my bag to my hotel as soon as you find it? (찾는 대로 바로 가방을 호텔로 보내 주시겠어요?)", "group": "이어주는 말·묻는 말" },
+        { "id": "security-check", "word": "security check", "pron": "시큐어리티 첵", "meaning": "보안 검색", "example": "security(보안)와 check(검사)가 함께 쓰여요.", "group": "이름(명사)" },
+        { "id": "leave", "word": "leave", "pron": "리브", "meaning": "떠나다, 두다, 맡기다, 나가다", "example": "물건을 어디에 두고 가다 (동사)", "group": "움직임(동사)" },
+        { "id": "probably", "word": "probably", "pron": "프로버블리", "meaning": "아마", "example": "I probably can't make it this weekend. (이번 주말엔 아마 못 갈 것 같아요.)", "group": "꾸미는 말" },
+        { "id": "a-little-bit", "word": "a little bit", "pron": "어 리털 빗", "meaning": "아주 조금", "example": "I am a little bit lost. (길을 조금 헤매고 있어요.)", "group": "표현" }
+      ]
+    },
     {
       "id": "2026-12-13",
       "title": "2026.12.13 오늘의영어 5일차 (41~50)",
