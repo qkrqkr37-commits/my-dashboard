@@ -1,7 +1,33 @@
 {
   "version": 1,
-  "updated_at": "2026-12-14T16:05:00+09:00",
+  "updated_at": "2026-12-15T10:03:07+09:00",
   "sessions": [
+    {
+      "id": "2026-12-15",
+      "title": "2026.12.15 오늘의영어 7일차 (61~80)",
+      "items": [
+        { "id": "without", "word": "without", "pron": "위다우트", "meaning": "~ 없이", "example": "Please start without me. (저 빼고 먼저 시작하세요.)", "group": "이어주는 말·묻는 말" },
+        { "id": "boarding-pass", "word": "boarding pass", "pron": "보딩 패스", "meaning": "탑승권", "example": "boarding(탑승)과 pass(통행증)가 함께 '탑승권'이 돼요.", "group": "이름(명사)" },
+        { "id": "worry", "word": "worry", "pron": "워리", "meaning": "걱정하다", "example": "", "group": "움직임(동사)" },
+        { "id": "actually", "word": "actually", "pron": "액추얼리", "meaning": "사실은", "example": "Actually, I completely forgot. (사실은 완전히 잊어버렸어요.)", "group": "꾸미는 말" },
+        { "id": "for-a-moment", "word": "for a moment", "pron": "퍼러 모우먼트", "meaning": "잠깐 동안, 잠시", "example": "Could you help me for a moment? (잠깐만 도와주시겠어요?)", "group": "표현" },
+        { "id": "during", "word": "during", "pron": "듀어링", "meaning": "~ 중에, ~ 내내, ~ 동안", "example": "Where will you stay during your trip? (여행 중에 어디에 머무르세요?)", "group": "이어주는 말·묻는 말" },
+        { "id": "seat-belt", "word": "seat belt", "pron": "시트 벨트", "meaning": "안전벨트", "example": "seat(좌석)와 belt(띠)가 함께 쓰여요.", "group": "이름(명사)" },
+        { "id": "believe", "word": "believe", "pron": "빌리브", "meaning": "믿다", "example": "", "group": "움직임(동사)" },
+        { "id": "completely", "word": "completely", "pron": "컴플리틀리", "meaning": "완전히", "example": "I completely forgot. (완전히 잊었어요.)", "group": "꾸미는 말" },
+        { "id": "over-there", "word": "over there", "pron": "오우버 데어", "meaning": "저쪽에, 저기에", "example": "The counter is over there. (카운터는 저쪽에 있어요.)", "group": "표현" },
+        { "id": "unless", "word": "unless", "pron": "언리스", "meaning": "~하지 않는 한", "example": "Unless it rains, we'll eat outside. (비만 안 오면 밖에서 먹을 거예요.)", "group": "이어주는 말·묻는 말" },
+        { "id": "arrival-card", "word": "arrival card", "pron": "어라이벌 카드", "meaning": "입국 신고서", "example": "arrival(도착)과 card(카드)가 함께 쓰여요.", "group": "이름(명사)" },
+        { "id": "realize", "word": "realize", "pron": "리얼라이즈", "meaning": "깨닫다", "example": "", "group": "움직임(동사)" },
+        { "id": "exactly", "word": "exactly", "pron": "엑잭틀리", "meaning": "정확히, 딱", "example": "I'm not exactly sure, but I believe so. (정확히는 모르지만 그런 것 같아요.)", "group": "꾸미는 말" },
+        { "id": "go-straight-ahead", "word": "go straight ahead", "pron": "고우 스트레이터헤드", "meaning": "앞으로 곧장 가다", "example": "Go straight ahead and turn left. (앞으로 곧장 가다가 왼쪽으로 도세요.)", "group": "표현" },
+        { "id": "instead", "word": "instead", "pron": "인스테드", "meaning": "대신에", "example": "Can we meet at seven instead? (대신 7시에 만날 수 있을까요?)", "group": "이어주는 말·묻는 말" },
+        { "id": "purpose", "word": "purpose", "pron": "퍼퍼스", "meaning": "목적", "example": "하려는 일, 이유 (명사)", "group": "이름(명사)" },
+        { "id": "spend", "word": "spend", "pron": "스펜드", "meaning": "(돈·시간을) 쓰다", "example": "", "group": "움직임(동사)" },
+        { "id": "anyway", "word": "anyway", "pron": "에니웨이", "meaning": "어쨌든, 아무튼", "example": "Anyway, I often spend money on stuff I don't need. (아무튼 저는 필요 없는 것에 돈을 자주 써요.)", "group": "꾸미는 말" },
+        { "id": "next-to", "word": "next to", "pron": "넥스트 투", "meaning": "~ 바로 옆에, ~ 옆에", "example": "Is the elevator next to the desk? (엘리베이터가 데스크 옆에 있어요?)", "group": "표현" }
+      ]
+    },
     {
       "id": "2026-12-14",
       "title": "2026.12.14 오늘의영어 6일차 (51~60)",
