@@ -5452,12 +5452,13 @@ setInterval(()=>{ tick(); },60000);
       return !!ok;
     }catch(e){ return false; }
   }
-  function copyResult(ok,n){
+  function copyResult(ok,n,label){
     if(!copyBtn) return;
     if(ok){
       copyBtn.classList.add('ok');
       setTimeout(function(){ copyBtn.classList.remove('ok'); },1600);
-      toast('안 외운 단어 '+n+'개 복사했어요! 톡방에 붙여넣어 주세요',2800);
+      var scope=(label && label!=='전체 날짜')?' ('+label+' 기준)':'';
+      toast('안 외운 단어 '+n+'개 복사했어요'+scope+'! 톡방에 붙여넣어 주세요',2800);
     }else{
       toast('복사하지 못했어요 — 화면을 한 번 새로고침한 뒤 다시 눌러 주세요',3000);
     }
@@ -5482,11 +5483,11 @@ setInterval(()=>{ tick(); },60000);
     var text='[안 외운 단어 '+words.length+'개 - '+label+']\n'+words.join(', ');
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(
-        function(){ copyResult(true,words.length); },
-        function(){ copyResult(legacyCopy(text),words.length); }
+        function(){ copyResult(true,words.length,label); },
+        function(){ copyResult(legacyCopy(text),words.length,label); }
       );
     }else{
-      copyResult(legacyCopy(text),words.length);
+      copyResult(legacyCopy(text),words.length,label);
     }
   }
 
