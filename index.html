@@ -1900,6 +1900,11 @@ body.view-chat .app{grid-template-rows:minmax(0,1fr);padding-bottom:14px}
 .vc-filters button.on{border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.12);color:#C9F5FF}
 .vc-filters button.on .n{color:#9FE8F7}
 #vcHideBtn.on{border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.13);color:#DDD6FE}
+/* 안 외운 단어 복사 — 필터가 아니라 동작이므로 초록으로 구분 */
+#vcCopyTodoBtn{border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.13);color:#CFF7E6;font-weight:600}
+#vcCopyTodoBtn:hover{background:rgba(16,185,129,.22);color:#EAFFF6;border-color:rgba(16,185,129,.6)}
+#vcCopyTodoBtn:active{transform:scale(.97)}
+#vcCopyTodoBtn.ok{border-color:rgba(16,185,129,.85);background:rgba(16,185,129,.28);color:#F2FFFB}
 
 /* 수업 날짜 칩 (12/03 · 12/02 · 전체) */
 .vc-dates{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
@@ -2610,6 +2615,7 @@ body.view-chat .app{grid-template-rows:minmax(0,1fr);padding-bottom:14px}
             <button type="button" data-vcfilter="all" class="on" aria-pressed="true">전체 <span class="n" id="vcCntAll">0</span></button>
             <button type="button" data-vcfilter="todo" aria-pressed="false">안 외운 것만 <span class="n" id="vcCntTodo">0</span></button>
             <button type="button" id="vcHideBtn" aria-pressed="false">뜻 가리기</button>
+            <button type="button" id="vcCopyTodoBtn" aria-label="지금 화면 기준 안 외운 단어 목록을 클립보드로 복사">안 외운 단어 복사</button>
           </div>
         </div>
       </header>
@@ -5309,6 +5315,7 @@ setInterval(()=>{ tick(); },60000);
   var cntAllEl=document.getElementById('vcCntAll');
   var cntTodoEl=document.getElementById('vcCntTodo');
   var hideBtn=document.getElementById('vcHideBtn');
+  var copyBtn=document.getElementById('vcCopyTodoBtn');
   var datesEl=document.getElementById('vcDates');
 
   var data=null, loading=false, filter='all';
@@ -5424,6 +5431,62 @@ setInterval(()=>{ tick(); },60000);
       var a=activeSessId();
       if(a!=='all'){ var am=mmdd(a); label=/수업$/.test(am)?am:am+' 수업'; }
       chipEl.textContent=label+' · '+total+'단어';
+    }
+  }
+
+  /* --- 안 외운 단어 복사 (클립보드) ---
+     지금 화면에 보이는 범위(선택된 날짜 탭)에서 아직 체크 안 된 단어만 모아
+     채팅에 바로 붙여넣을 수 있는 한 덩어리 텍스트로 만든다. */
+  function legacyCopy(text){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text;
+      ta.setAttribute('readonly','');
+      ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try{ ta.setSelectionRange(0,text.length); }catch(e){}
+      var ok=document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    }catch(e){ return false; }
+  }
+  function copyResult(ok,n){
+    if(!copyBtn) return;
+    if(ok){
+      copyBtn.classList.add('ok');
+      setTimeout(function(){ copyBtn.classList.remove('ok'); },1600);
+      toast('안 외운 단어 '+n+'개 복사했어요! 톡방에 붙여넣어 주세요',2800);
+    }else{
+      toast('복사하지 못했어요 — 화면을 한 번 새로고침한 뒤 다시 눌러 주세요',3000);
+    }
+  }
+  function copyTodo(){
+    if(!data){
+      toast('단어장을 아직 불러오지 못했어요 — 잠시 뒤 다시 눌러 주세요',2600);
+      return;
+    }
+    var todo=visibleItems().filter(function(x){ return !st[x.key]; });
+    var words=[];
+    todo.forEach(function(x){
+      var w=String(x.it.word==null?'':x.it.word).trim();
+      if(w) words.push(w);
+    });
+    if(!words.length){
+      toast('모두 외웠어요!',2200);
+      return;
+    }
+    var a=activeSessId();
+    var label=(a==='all')?'전체 날짜':mmdd(a);
+    var text='[안 외운 단어 '+words.length+'개 - '+label+']\n'+words.join(', ');
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(
+        function(){ copyResult(true,words.length); },
+        function(){ copyResult(legacyCopy(text),words.length); }
+      );
+    }else{
+      copyResult(legacyCopy(text),words.length);
     }
   }
 
@@ -5557,6 +5620,7 @@ setInterval(()=>{ tick(); },60000);
     var t=e.target;
     if(!t.closest) return;
     if(t.closest('#vcHideBtn')){ setHide(!root.classList.contains('vc-hide')); return; }
+    if(t.closest('#vcCopyTodoBtn')){ copyTodo(); return; }
     var sb=t.closest('[data-vcsess]');
     if(sb){ sessFilter=sb.getAttribute('data-vcsess')||'latest'; peek={}; render(); return; }
     if(t.closest('#vcRetry')){ load(); return; }
