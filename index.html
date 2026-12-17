@@ -279,8 +279,8 @@ body.view-routine #cardWeekRing{display:flex}
 /* ============ hero : 달력 · 시간 · 날씨 ============ */
 #cardHeroWeather{--accent:#38BDF8;flex:none;padding:12px 16px 11px}
 body:not(.view-all) #cardHeroWeather{display:none}
-body.view-all #cardToday{display:none}
-body:not(.view-all) #cardBriefing{display:none}
+body.view-all #cardToday,body.view-briefing #cardToday{display:none}
+body:not(.view-all):not(.view-briefing) #cardBriefing{display:none}
 .hero-grid{
   display:grid;gap:14px;align-items:center;
   grid-template-columns:minmax(0,.9fr) minmax(0,1.46fr) minmax(0,1.08fr);
@@ -1850,29 +1850,6 @@ body.view-english #cardProjects{display:none}
 body.view-english #cardEnglish{display:flex;flex-direction:column}
 body.view-english .app{grid-template-rows:minmax(0,1fr);padding-bottom:16px}
 
-/* ==========================================================================
-   비서실 톡방 페이지 (탭: 💬 톡방) — v1
-   · 같은 오리진의 office-chat.html 을 iframe 으로 그대로 띄운다.
-     → 사용자가 이미 입력한 localStorage(pickle_office_gh_token 등)를 그대로 공유,
-       토큰 재입력이 필요 없다.
-   · 기존 데이터 키·백업·복원·save() 로직은 건드리지 않는다.
-   ========================================================================== */
-#cardChat{display:none;padding:0;min-height:0;overflow:hidden;--accent:#22D3EE}
-body.view-chat .board,
-body.view-chat #cardLedger,
-body.view-chat #cardProjects,
-body.view-chat #cardEnglish{display:none}
-body.view-chat #cardChat{display:flex;flex-direction:column}
-body.view-chat .app{grid-template-rows:minmax(0,1fr);padding-bottom:14px}
-.chat-frame{
-  display:block;flex:1 1 auto;width:100%;height:100%;min-height:0;
-  border:0;border-radius:16px;background:transparent;color-scheme:dark;
-}
-@media (max-width:1099px){
-  body.view-chat .app{padding:10px 10px 8px}
-  .chat-frame{flex:none;height:calc(100dvh - 150px);min-height:540px;border-radius:14px}
-}
-
 .vc-scroll{
   flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
   padding:16px 22px 24px;display:flex;flex-direction:column;gap:14px;
@@ -2030,6 +2007,52 @@ body.view-chat .app{grid-template-rows:minmax(0,1fr);padding-bottom:14px}
   .mnav button{font-size:10px;letter-spacing:-.02em;gap:2px}
   .mnav svg{width:16px;height:16px}
 }
+
+/* ==========================================================================
+   홈 다이어트 · 브리핑 탭 · 더보기 (2026-12-17)
+   · 홈(view-all) 모바일: 히어로(접힌 메모) → Morning Briefing → 영어 단어장 요약만
+   · 포트폴리오·가계부는 메인 탭에서 빼고 '더보기' 메뉴로 이동 (뷰·코드는 그대로 유지)
+   ========================================================================== */
+#cardEnglishMini{display:none;--accent:#22D3EE}
+.em-chip{font-size:11px;font-weight:600;color:#9FB4C8;border:1px solid var(--line);border-radius:99px;padding:2px 9px;white-space:nowrap;margin-left:auto}
+.em-top{display:flex;align-items:center;gap:8px}
+.em-sess{font-size:15px;font-weight:600;letter-spacing:-.02em;color:#F2F8FE;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.em-pct{margin-left:auto;flex:none;font-size:12.5px;font-weight:600;color:#9FE9DA}
+.em-bar{height:5px;border-radius:99px;background:rgba(148,163,184,.14);overflow:hidden;margin:9px 0 7px}
+.em-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#22D3EE,#10B981);transition:width .4s}
+.em-stat{font-size:12px;color:#A9BACD}
+.em-words{display:flex;flex-direction:column;gap:7px;margin-top:11px}
+.em-w{display:flex;align-items:baseline;gap:8px;min-width:0;font-size:13px;line-height:1.35}
+.em-w b{flex:none;font-weight:600;color:#EAF7FF}
+.em-w span{color:#A9BACD;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.em-w.more{font-size:12px;color:#8CA2B8}
+.em-go{display:flex;align-items:center;justify-content:center;gap:6px;height:40px;margin-top:12px;border-radius:11px;font-size:13px;font-weight:600;color:#D7FCFF;border:1px solid rgba(34,211,238,.38);background:linear-gradient(180deg, rgba(34,211,238,.20), rgba(34,211,238,.07))}
+.em-go:active{transform:scale(.99)}
+
+.memo-tog{display:none;width:20px;height:20px;flex:none;border-radius:6px;margin-left:2px;place-items:center;
+  color:var(--mk-ink);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.memo-tog svg{width:11px;height:11px;transition:transform .18s}
+.memo-tog:hover{background:rgba(255,255,255,.14);border-color:var(--mk-bd)}
+
+@media (max-width:1099px){
+  /* 홈: 달력·포트폴리오·가계부 예시는 홈에서 숨김 (더보기·각 탭에서 그대로 사용 가능) */
+  body.view-all .col-b,body.view-all .col-c,body.view-all #cardLedger{display:none}
+  body.view-all #cardEnglishMini{display:flex}
+  body.view-all .hero-chip.opt{display:none}
+  /* 포스트잇 메모: 홈에서는 접어 두고 펼치기 가능 */
+  body.view-all .memo-tog{display:grid}
+  body.view-all.memo-closed .memo-wrap .memo-body,
+  body.view-all.memo-closed .memo-wrap .memo-ft{display:none}
+  body.view-all.memo-closed .memo-wrap .memo{height:auto;min-height:0;padding:9px 11px 10px}
+  body.view-all.memo-closed .memo-wrap .memo-tog svg{transform:rotate(180deg)}
+  /* 브리핑 탭: 브리핑 카드만 */
+  body.view-briefing .col-b,body.view-briefing .col-c,body.view-briefing #cardLedger{display:none}
+}
+@media (min-width:1100px){
+  body.view-briefing .board{grid-template-columns:minmax(0,880px);justify-content:center}
+  body.view-briefing .col-b,body.view-briefing .col-c,body.view-briefing #cardLedger{display:none}
+  body.view-briefing .app{grid-template-rows:minmax(0,1fr);padding-bottom:18px}
+}
 </style>
 </head>
 <body class="view-all">
@@ -2055,13 +2078,12 @@ body.view-chat .app{grid-template-rows:minmax(0,1fr);padding-bottom:14px}
     </div>
   </div>
   <nav class="views" id="views" aria-label="보드 보기">
-    <button data-view="all" class="on">전체 보드</button>
+    <button data-view="all" class="on">홈</button>
     <button data-view="routine">할일·루틴</button>
-    <button data-view="portfolio">포트폴리오</button>
-    <button data-view="ledger">가계부</button>
-    <button data-view="projects">프로젝트</button>
+    <button data-view="briefing">브리핑</button>
     <button data-view="english">영어</button>
-    <button data-view="chat">💬 톡방</button>
+    <button data-view="projects">프로젝트</button>
+    <button type="button" id="viewsMore" aria-haspopup="true" aria-expanded="false">더보기 <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" style="vertical-align:-1px"><path d="M6 9l6 6 6-6"/></svg></button>
   </nav>
   <div class="cmd-right">
     <button class="demo-chip" id="demoChip"><i></i><span id="demoChipTxt">예시 데이터 포함 · 클릭해 수정</span></button>
@@ -2131,6 +2153,9 @@ body.view-chat .app{grid-template-rows:minmax(0,1fr);padding-bottom:14px}
               </button>
             </div>
             <span class="memo-save" id="memoSave">자동 저장</span>
+            <button type="button" class="memo-tog" id="memoTog" aria-expanded="true" aria-label="메모 접기·펼치기" title="메모 접기·펼치기">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
+            </button>
           </div>
           <div class="memo-body" id="memoBody">
             <div class="memo-list" id="memoList"></div>
@@ -2290,6 +2315,21 @@ body.view-chat .app{grid-template-rows:minmax(0,1fr);padding-bottom:14px}
       </section>
     </div>
   </div>
+
+  <section class="card eng-mini" id="cardEnglishMini" aria-label="오늘의 영어 단어장 요약">
+    <div class="card-hd">
+      <div class="card-title"><span class="dot"></span>English Vocab</div>
+      <span class="em-chip" id="emChip">불러오는 중…</span>
+    </div>
+    <div class="em-top">
+      <div class="em-sess" id="emSess">오늘의 영어 단어</div>
+      <div class="em-pct"><b id="emPct">0%</b></div>
+    </div>
+    <div class="em-bar" aria-hidden="true"><i id="emBar"></i></div>
+    <div class="em-stat" id="emStat">외움 0 · 안 외운 0</div>
+    <div class="em-words" id="emWords"></div>
+    <button class="em-go" id="emGo" type="button">영어 단어장 열기 <span aria-hidden="true">→</span></button>
+  </section>
 
   <section class="card ledger" id="cardLedger">
     <div class="card-hd">
@@ -2701,40 +2741,32 @@ body.view-chat .app{grid-template-rows:minmax(0,1fr);padding-bottom:14px}
     </div>
   </section>
 
-  <section class="card chat-page" id="cardChat" aria-label="비서실 톡방">
-    <iframe class="chat-frame" id="chatFrame" src="office-chat.html?embed=1"
-            title="비서실 톡방" loading="lazy" referrerpolicy="same-origin"></iframe>
-  </section>
 </main>
 
 <nav class="mnav" id="mnav" aria-label="모바일 보기 전환">
   <button data-view="all" class="on">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
-    전체
+    홈
   </button>
   <button data-view="routine">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1.2 1.2L7.4 5M4 12l1.2 1.2L7.4 11M4 18l1.2 1.2L7.4 17"/></svg>
     할일·루틴
   </button>
-  <button data-view="portfolio">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9h-9V3Z"/><path d="M14 3.6A9 9 0 0 1 20.4 10H14V3.6Z"/></svg>
-    포트폴리오
-  </button>
-  <button data-view="ledger">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 19V5M4 19h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16v-2"/></svg>
-    가계부
-  </button>
-  <button data-view="projects">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3.8 7.5v9L12 21l8.2-4.5v-9L12 3Z"/><path d="M3.8 7.5 12 12l8.2-4.5M12 12v9"/></svg>
-    프로젝트
+  <button data-view="briefing">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6V3Z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg>
+    브리핑
   </button>
   <button data-view="english">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.2C10.6 4.7 8.5 4 6 4H4v14h2c2.5 0 4.6.7 6 2.2 1.4-1.5 3.5-2.2 6-2.2h2V4h-2c-2.5 0-4.6.7-6 2.2Z"/><path d="M12 6.2V20"/></svg>
     영어
   </button>
-  <button data-view="chat">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.6a8.4 8.4 0 0 1-8.4 8.4H8.1L3 22.5v-4.7a8.4 8.4 0 0 1-1.4-6.2A8.4 8.4 0 0 1 10 3h2.6A8.4 8.4 0 0 1 21 11.6Z"/></svg>
-    톡방
+  <button data-view="projects">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3.8 7.5v9L12 21l8.2-4.5v-9L12 3Z"/><path d="M3.8 7.5 12 12l8.2-4.5M12 12v9"/></svg>
+    프로젝트
+  </button>
+  <button type="button" id="mnavMore" aria-haspopup="true" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+    더보기
   </button>
 </nav>
 
@@ -3954,8 +3986,8 @@ function renderHeroChips(){
   box.innerHTML=
     `<button type="button" class="hero-chip" data-go="routine"><i style="background:#22D3EE;box-shadow:0 0 7px #22D3EE"></i>루틴 <b>${st.rDone}/${st.rTotal}</b>${chev}</button>`+
     `<button type="button" class="hero-chip" data-go="routine"><i style="background:#A78BFA;box-shadow:0 0 7px #A78BFA"></i>할 일 <b>${st.tDone}/${st.tTotal}</b>${chev}</button>`+
-    `<button type="button" class="hero-chip" data-go="portfolio"><i style="background:#10B981;box-shadow:0 0 7px #10B981"></i>포트폴리오 <b style="color:${ret>=0?'#A7F3D0':'#FFC9D2'}">${ret>=0?'+':''}${ret.toFixed(1)}%</b>${chev}</button>`+
-    `<button type="button" class="hero-chip" data-go="ledger"><i style="background:#F43F5E;box-shadow:0 0 7px #F43F5E"></i>가계부 <b>예산 ${used}%</b>${chev}</button>`;
+    `<button type="button" class="hero-chip opt" data-go="portfolio"><i style="background:#10B981;box-shadow:0 0 7px #10B981"></i>포트폴리오 <b style="color:${ret>=0?'#A7F3D0':'#FFC9D2'}">${ret>=0?'+':''}${ret.toFixed(1)}%</b>${chev}</button>`+
+    `<button type="button" class="hero-chip opt" data-go="ledger"><i style="background:#F43F5E;box-shadow:0 0 7px #F43F5E"></i>가계부 <b>예산 ${used}%</b>${chev}</button>`;
 }
 document.getElementById('heroRegions').addEventListener('click',e=>{
   const b=e.target.closest('[data-region]'); if(!b) return;
@@ -4174,6 +4206,22 @@ document.getElementById('memoSwatches').addEventListener('click',e=>{
 });
 document.getElementById('memoAdd').addEventListener('click',memoAddNote);
 document.getElementById('memoDel').addEventListener('click',memoDelNote);
+
+/* ---- 포스트잇 메모 접기/펼치기 (홈·모바일에서 길이 줄이기) ---- */
+const MEMO_FOLD_KEY='jihwan_memo_fold_v1';
+function memoApplyFold(closed){
+  document.body.classList.toggle('memo-closed',!!closed);
+  const b=document.getElementById('memoTog'); if(b) b.setAttribute('aria-expanded',closed?'false':'true');
+}
+(function(){
+  let v=null; try{ v=localStorage.getItem(MEMO_FOLD_KEY); }catch(e){}
+  memoApplyFold(v===null?true:v==='1');   /* 처음엔 접힌 상태로 시작 */
+})();
+document.getElementById('memoTog').addEventListener('click',()=>{
+  const closed=!document.body.classList.contains('memo-closed');
+  memoApplyFold(closed);
+  try{ localStorage.setItem(MEMO_FOLD_KEY,closed?'1':'0'); }catch(e){}
+});
 document.getElementById('memoNew').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); memoAddFromInput(); }
   if(e.key==='Backspace' && !e.currentTarget.value){
@@ -5124,11 +5172,16 @@ document.getElementById('lgSide').addEventListener('click',e=>{
 /* =========================================================
    VIEW SWITCH + MENUS
    ========================================================= */
+const VALID_VIEWS=['all','routine','briefing','portfolio','ledger','projects','english'];
 function setView(v){
+  if(VALID_VIEWS.indexOf(v)<0) v='all';   /* 없앤 탭(예: 옛 'chat')이 저장돼 있으면 홈으로 */
   S.view=v; save();
-  document.body.className='view-'+v;
+  const keepFold=document.body.classList.contains('memo-closed')?' memo-closed':'';
+  document.body.className='view-'+v+keepFold;
   document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
   document.querySelectorAll('#mnav button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
+  const moreOn=(v==='portfolio'||v==='ledger');
+  ['viewsMore','mnavMore'].forEach(id=>{ const b=document.getElementById(id); if(b) b.classList.toggle('on',moreOn); });
   if(v==='portfolio'){ pfActive=-1; renderPortfolio(); }
   if(v==='ledger'){ renderLedger(); }
   if(v==='english'){ document.dispatchEvent(new CustomEvent('vc:open')); }
@@ -5156,7 +5209,7 @@ function openPopover(id,anchor){
 }
 document.addEventListener('click',e=>{
   if(e.target.closest('.menu-pop')) return;
-  if(e.currentTarget.documentElement.contains(e.target)&&!e.target.closest('#menuBtn')&&!e.target.closest('#quickBtn')&&!e.target.closest('#demoChip')){
+  if(e.currentTarget.documentElement.contains(e.target)&&!e.target.closest('#menuBtn')&&!e.target.closest('#quickBtn')&&!e.target.closest('#demoChip')&&!e.target.closest('#viewsMore')&&!e.target.closest('#mnavMore')){
     document.querySelectorAll('.menu-pop.open').forEach(x=>x.classList.remove('open'));
   }
 });
@@ -5190,6 +5243,23 @@ const demoPop=el(`<div class="menu-pop" id="demoPop">
   <div class="mnote">이 보드의 금액·종목·내역은 보여드리기 위한 예시입니다.<br><br>카드의 <b>수정</b>·<b>+ 기록</b>·날짜를 눌러 실제 값으로 바꾸면 브라우저에 저장되고, 그때부터는 실제 데이터로 동작합니다.</div>
 </div>`);
 document.body.appendChild(demoPop);
+
+/* 더보기 메뉴 — 메인 탭에서 뺀 포트폴리오·가계부는 여기로 (뷰·코드는 그대로 유지) */
+const moreMenu=el(`<div class="menu-pop" id="moreMenu">
+  <div class="mtitle">더보기</div>
+  <button type="button" data-mv="portfolio">${'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9h-9V3Z"/><path d="M14 3.6A9 9 0 0 1 20.4 10H14V3.6Z"/></svg>'}포트폴리오</button>
+  <button type="button" data-mv="ledger">${'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V5M4 19h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16v-2"/></svg>'}가계부</button>
+</div>`);
+document.body.appendChild(moreMenu);
+['viewsMore','mnavMore'].forEach(id=>{
+  const b=document.getElementById(id); if(!b) return;
+  b.addEventListener('click',()=>openPopover('moreMenu',b));
+});
+moreMenu.addEventListener('click',e=>{
+  const b=e.target.closest('[data-mv]'); if(!b) return;
+  moreMenu.classList.remove('open');
+  setView(b.dataset.mv);
+});
 
 document.getElementById('quickBtn').addEventListener('click',e=>openPopover('quickMenu',e.currentTarget));
 document.getElementById('menuBtn').addEventListener('click',e=>{ refreshDataMenuState(); openPopover('dataMenu',e.currentTarget); });
@@ -5396,6 +5466,7 @@ setInterval(()=>{ tick(); },60000);
   var hideBtn=document.getElementById('vcHideBtn');
   var copyBtn=document.getElementById('vcCopyTodoBtn');
   var datesEl=document.getElementById('vcDates');
+  var miniRoot=document.getElementById('cardEnglishMini');
 
   var data=null, loading=false, filter='all';
   var sessFilter='latest';   /* 'all' | 'latest' | 'YYYY-MM-DD' */
@@ -5511,6 +5582,43 @@ setInterval(()=>{ tick(); },60000);
       if(a!=='all'){ var am=mmdd(a); label=/수업$/.test(am)?am:am+' 수업'; }
       chipEl.textContent=label+' · '+total+'단어';
     }
+    updateMini();
+  }
+
+  /* --- 홈 화면용 요약 카드 (최신 날짜 + 외움 진행률 + 안 외운 단어 몇 개) --- */
+  function cleanTitle(t){ return String(t||'').replace(/^\d{4}\.\d{1,2}\.\d{1,2}\s*/,''); }
+  function updateMini(){
+    if(!miniRoot) return;
+    var sessEl2=document.getElementById('emSess'), chip2=document.getElementById('emChip'),
+        pct2=document.getElementById('emPct'), bar2=document.getElementById('emBar'),
+        stat2=document.getElementById('emStat'), words2=document.getElementById('emWords');
+    if(!data){
+      if(sessEl2) sessEl2.textContent='단어장 불러오는 중…';
+      return;
+    }
+    var ss=sortedSessions();
+    if(!ss.length){ if(sessEl2) sessEl2.textContent='단어가 아직 없어요'; return; }
+    var s=ss[ss.length-1], list=s.items||[];
+    var d=list.filter(function(it){ return !!st[s.id+'/'+it.id]; }).length;
+    var all=allItems(), ad=all.filter(function(x){ return !!st[x.key]; }).length;
+    var pct=list.length?Math.round(d/list.length*100):0;
+    if(sessEl2) sessEl2.textContent=cleanTitle(s.title);
+    if(chip2) chip2.textContent=mmdd(s.id)+' · '+list.length+'단어';
+    if(pct2) pct2.textContent=pct+'%';
+    if(bar2) bar2.style.width=pct+'%';
+    if(stat2) stat2.textContent='이 날짜 외움 '+d+'/'+list.length+' · 전체 외움 '+ad+'/'+all.length;
+    if(words2){
+      var todo=list.filter(function(it){ return !st[s.id+'/'+it.id]; });
+      if(!todo.length){
+        words2.innerHTML='<div class="em-w more">이 날짜 단어는 다 외웠어요</div>';
+      }else{
+        var h=todo.slice(0,3).map(function(it){
+          return '<div class="em-w"><b>'+esc(it.word)+'</b><span>'+esc(it.meaning)+'</span></div>';
+        }).join('');
+        if(todo.length>3) h+='<div class="em-w more">+ '+(todo.length-3)+'개 더</div>';
+        words2.innerHTML=h;
+      }
+    }
   }
 
   /* --- 안 외운 단어 복사 (클립보드) ---
@@ -5537,7 +5645,7 @@ setInterval(()=>{ tick(); },60000);
       copyBtn.classList.add('ok');
       setTimeout(function(){ copyBtn.classList.remove('ok'); },1600);
       var scope=(label && label!=='전체 날짜')?' ('+label+' 기준)':'';
-      toast('안 외운 단어 '+n+'개 복사했어요'+scope+'! 톡방에 붙여넣어 주세요',2800);
+      toast('안 외운 단어 '+n+'개 복사했어요'+scope+'! 원하는 곳에 붙여넣어 주세요',2800);
     }else{
       toast('복사하지 못했어요 — 화면을 한 번 새로고침한 뒤 다시 눌러 주세요',3000);
     }
@@ -5648,6 +5756,7 @@ setInterval(()=>{ tick(); },60000);
         listEl.innerHTML='';
         emptyEl.hidden=true;
         noteEl.hidden=false;
+        var ms=document.getElementById('emSess'); if(ms) ms.textContent='단어장을 불러오지 못했어요';
       });
   }
 
@@ -5726,9 +5835,12 @@ setInterval(()=>{ tick(); },60000);
     else if(data) updateSummary();
   });
 
-  /* 저장된 보기가 이미 '영어'이면(새로고침·앱 재실행) vc:open 이벤트는 이 스크립트보다
-     먼저 발생하므로, 여기서 한 번 직접 불러온다. */
-  if(document.body.classList.contains('view-english') && !data && !loading) load();
+  var miniGo=document.getElementById('emGo');
+  if(miniGo) miniGo.addEventListener('click',function(){ setView('english'); });
+
+  /* 저장된 보기가 이미 '영어'이거나, 홈(view-all)의 영어 요약 카드를 채워야 할 때
+     한 번 직접 불러온다. (vc:open 이벤트는 이 스크립트보다 먼저 발생할 수 있다) */
+  if((document.body.classList.contains('view-english')||document.body.classList.contains('view-all')) && !data && !loading) load();
 })();
 </script>
 <script>
