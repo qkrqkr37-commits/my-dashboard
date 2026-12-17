@@ -3779,6 +3779,7 @@ function openBriefModal(){
     </div>
     <div class="m-body">
       ${j.headline?`<div class="brf-m-hl">${escapeHTML(j.headline)}</div>`:''}
+      ${j.image?`<div class="brf-visual on" style="margin:0 0 12px"><img src="${escapeHTML(j.image)}" alt="요약 그림" loading="lazy"></div>`:''}
       <div class="brf-m-core"><span class="k">한 문장 핵심</span>${escapeHTML(j.core||'')}</div>
       ${terms?`<div class="brf-m-sect" style="--sc:#38BDF8"><h4><i></i>${cur.weekly?'이번 주 먼저 볼 용어':'오늘 먼저 볼 용어'}<span style="margin-left:auto;font-size:9px;color:#5F758B">${(j.terms||[]).length}개</span></h4>
         <div class="brf-m-terms">${terms}</div>

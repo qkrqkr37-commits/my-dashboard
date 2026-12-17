@@ -3,7 +3,7 @@
  * browser HTTP cache), so an updated index.html shows up on the next open. The cache is only
  * a fallback for when the network is unavailable.
  */
-const CACHE = 'myboard-v21';
+const CACHE = 'myboard-v22';
 const CORE = [
   './',
   './index.html',
@@ -48,10 +48,11 @@ self.addEventListener('fetch', (event) => {
   event.respondWith((async () => {
     const isDocument = req.mode === 'navigate' || url.pathname.endsWith('/') ||
       url.pathname.endsWith('.html');
+    const isFresh = isDocument || url.pathname.endsWith('.json');
 
     // network first — bypass the HTTP cache so the newest version always wins
     try {
-      const fresh = await fetch(new Request(req, isDocument ? { cache: 'no-store' } : { cache: 'no-cache' }));
+      const fresh = await fetch(new Request(req, isFresh ? { cache: 'no-store' } : { cache: 'no-cache' }));
       if (fresh && fresh.ok) {
         const cache = await caches.open(CACHE);
         if (isDocument) {
