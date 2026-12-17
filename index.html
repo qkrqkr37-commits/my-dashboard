@@ -515,6 +515,9 @@ body:not(.view-all) #cardBriefing{display:none}
 #cardBriefing.brf-weekly{--accent:#F59E0B}
 #cardBriefing.brf-weekly .brf-hl::before{background:#F59E0B}
 #cardBriefing.brf-weekly .brf-core{background:linear-gradient(100deg, rgba(245,158,11,.15), rgba(34,211,238,.05));border-color:rgba(245,158,11,.26)}
+.brf-visual{display:none;margin:10px 0 6px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:rgba(15,23,42,.55)}
+.brf-visual.on{display:block}
+.brf-visual img{width:100%;height:auto;display:block}
 #cardBriefing.brf-weekly .brf-core .k{color:#F7C877}
 .brf-wknote{display:none;margin:0 1px 7px;font-size:9px;line-height:1.5;color:#9FB4C8;letter-spacing:.01em}
 .brf-wknote.on{display:block}
@@ -2224,6 +2227,7 @@ body.view-chat .app{grid-template-rows:minmax(0,1fr);padding-bottom:14px}
           <div class="brf-wknote" id="brfWkNote"></div>
           <div class="brf-hl" id="brfHeadline"></div>
           <div class="brf-core" id="brfCore"><span class="k">한 문장 핵심</span>브리핑을 불러오는 중입니다.</div>
+          <div class="brf-visual" id="brfVisual"></div>
           <div class="brf-terms-hd" id="brfTermsHd"><span class="l">오늘 먼저 볼 용어</span><span class="h" id="brfTermHint">용어를 누르면 뜻이 보입니다</span></div>
           <div class="brf-terms" id="brfTerms"></div>
           <div class="brf-term-d" id="brfTermDetail"></div>
@@ -3663,6 +3667,16 @@ function renderBrief(){
   if(hl){ hl.textContent=j.headline||''; }
   const core=document.getElementById('brfCore');
   if(core) core.innerHTML=j.core?('<span class="k">한 문장 핵심</span>'+escapeHTML(j.core)):'';
+  const vis=document.getElementById('brfVisual');
+  if(vis){
+    if(j.image){
+      vis.innerHTML=`<img src="${escapeHTML(j.image)}" alt="주간 요약 그림" loading="lazy">`;
+      vis.classList.add('on');
+    }else{
+      vis.innerHTML='';
+      vis.classList.remove('on');
+    }
+  }
   const terms=Array.isArray(j.terms)?j.terms:[];
   const thd=document.getElementById('brfTermsHd');
   if(thd){
