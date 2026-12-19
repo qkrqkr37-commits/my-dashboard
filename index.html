@@ -518,6 +518,10 @@ body:not(.view-all):not(.view-briefing) #cardBriefing{display:none}
 .brf-visual{display:none;margin:10px 0 6px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:rgba(15,23,42,.55)}
 .brf-visual.on{display:block}
 .brf-visual img{width:100%;height:auto;display:block}
+/* 세로 웹툰(images 배열): 여러 장을 위아래 여백 없이 한 줄로 이어 표시 */
+.brf-visual.brf-webtoon{line-height:0;background:#fff}
+.brf-visual.brf-webtoon img{display:block;margin:0;padding:0;border:0}
+.brf-visual.brf-webtoon img+img{margin-top:0}
 #cardBriefing.brf-weekly .brf-core .k{color:#F7C877}
 .brf-wknote{display:none;margin:0 1px 7px;font-size:9px;line-height:1.5;color:#9FB4C8;letter-spacing:.01em}
 .brf-wknote.on{display:block}
@@ -3788,6 +3792,20 @@ function brfCoreParts(text){
   if(i>=sents.length) return {lead:full,sents,folded:false};
   return {lead,sents,folded:true};
 }
+/* 브리핑 그림 목록 — images 배열이 있으면 우선(세로 웹툰), 없으면 기존 단일 image */
+function brfImageList(j){
+  if(!j) return [];
+  if(Array.isArray(j.images)){
+    const a=j.images.filter(x=>typeof x==='string'&&x.trim());
+    if(a.length) return a;
+  }
+  return j.image?[j.image]:[];
+}
+function brfVisualHTML(j,alt){
+  const imgs=brfImageList(j);
+  const base=alt||'브리핑 요약 만화';
+  return imgs.map((src,i)=>`<img src="${escapeHTML(src)}" alt="${escapeHTML(base)}${imgs.length>1?` ${i+1}/${imgs.length}`:''}" loading="${i===0?'eager':'lazy'}" decoding="async">`).join('');
+}
 function renderBrief(){
   const cur=brfCurrent(), j=cur.data||{}, w=cur.week;
   const card=document.getElementById('cardBriefing');
@@ -3828,12 +3846,14 @@ function renderBrief(){
   }
   const vis=document.getElementById('brfVisual');
   if(vis){
-    if(j.image){
-      vis.innerHTML=`<img src="${escapeHTML(j.image)}" alt="브리핑 요약 만화" loading="lazy">`;
+    const imgs=brfImageList(j);
+    if(imgs.length){
+      vis.innerHTML=brfVisualHTML(j,'브리핑 요약 만화');
+      vis.classList.toggle('brf-webtoon', imgs.length>1);
       vis.classList.add('on');
     }else{
       vis.innerHTML='';
-      vis.classList.remove('on');
+      vis.classList.remove('on','brf-webtoon');
     }
   }
   const secs=Array.isArray(j.sections)?j.sections:[];
@@ -3930,6 +3950,7 @@ function openBriefModal(){
     const items=(s.items||[]).map(brfItem).map(o=>`<div class="brf-m-item">${o.h?`<b>${escapeHTML(o.h)}</b>`:''}<p>${escapeHTML(o.p)}</p></div>`).join('');
     return `<div class="brf-m-sect" style="--sc:${c}"><h4><i></i>${escapeHTML(s.label||'')}<span>${(s.items||[]).length}개</span></h4>${items}</div>`;
   }).join('');
+  const visImgs=brfImageList(j), visHTML=brfVisualHTML(j,'요약 그림');
   const src=j.show||'한경 《한국경제신문 30분 만에 읽기》';
   const title = cur.weekly&&w ? `📊 ${w.label} 주간 총정리` : `🌅 ${j.label||'임현우 모닝루틴'}`;
   let sub;
@@ -3953,7 +3974,7 @@ function openBriefModal(){
     </div>
     <div class="m-body">
       ${j.headline?`<div class="brf-m-hl">${escapeHTML(j.headline)}</div>`:''}
-      ${j.image?`<div class="brf-visual on" style="margin:0 0 12px"><img src="${escapeHTML(j.image)}" alt="요약 그림" loading="lazy"></div>`:''}
+      ${visHTML?`<div class="brf-visual${visImgs.length>1?' brf-webtoon':''} on" style="margin:0 0 12px">${visHTML}</div>`:''}
       <div class="brf-m-core"><span class="k">한 문장 핵심</span>${escapeHTML(j.core||'')}</div>
       ${terms?`<div class="brf-m-sect" style="--sc:#38BDF8"><h4><i></i>${cur.weekly?'이번 주 먼저 볼 용어':'오늘 먼저 볼 용어'}<span style="margin-left:auto;font-size:9px;color:#5F758B">${(j.terms||[]).length}개</span></h4>
         <div class="brf-m-terms">${terms}</div>
