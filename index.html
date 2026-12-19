@@ -2053,6 +2053,85 @@ body.view-english .app{grid-template-rows:minmax(0,1fr);padding-bottom:16px}
   body.view-briefing .col-b,body.view-briefing .col-c,body.view-briefing #cardLedger{display:none}
   body.view-briefing .app{grid-template-rows:minmax(0,1fr);padding-bottom:18px}
 }
+
+/* ==========================================================================
+   브리핑 한눈에 보기 UI (2026-12-19)
+   · 위에서부터: 핵심 한 줄 → 8컷 만화 → 한눈에 핵심(앞문장+펼치기)
+     → 딱 이것만 기억 → 핵심 숫자(3개+더보기) → [자세히 보기] 세부 흐름·용어 풀이
+   ========================================================================== */
+#cardBriefing .brf-hl{font-size:16px;line-height:1.42;font-weight:700;margin:1px 1px 8px;padding-left:10px}
+#cardBriefing .brf-hl::before{top:3px;bottom:3px;width:3px}
+#cardBriefing .brf-visual{margin:2px 0 10px;border-radius:14px}
+#cardBriefing .brf-core{border-radius:14px;padding:10px 13px 11px 15px;font-size:13px;line-height:1.68}
+#cardBriefing .brf-core::before{top:11px;bottom:11px;width:3px}
+#cardBriefing .brf-core .k{font-size:8.5px;margin-bottom:4px}
+.brf-core-lead{color:#F4F0FF}
+.brf-core-full{display:none;margin-top:2px}
+.brf-core.open .brf-core-lead{display:none}
+.brf-core.open .brf-core-full{display:block}
+.brf-core-full .sent{display:block;position:relative;padding-left:10px;margin-top:6px;color:#F4F0FF}
+.brf-core-full .sent::before{content:'';position:absolute;left:0;top:.72em;width:3px;height:3px;border-radius:50%;background:#A78BFA}
+.brf-core-more{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;height:30px;margin-top:8px;border-radius:9px;font-size:10.5px;font-weight:600;color:#D9CCFF;border:1px solid rgba(167,139,250,.32);background:rgba(167,139,250,.10);transition:.14s}
+.brf-core-more:hover{background:rgba(167,139,250,.18);color:#F0E9FF}
+#cardBriefing.brf-weekly .brf-core-more{color:#FBE6C2;border-color:rgba(245,158,11,.32);background:rgba(245,158,11,.10)}
+.brf-sec-hd{display:flex;align-items:center;gap:7px;margin:14px 2px 7px}
+.brf-sec-hd i{width:5px;height:5px;border-radius:2px;flex:none}
+.brf-sec-hd b{font-size:11.5px;font-weight:700;letter-spacing:.01em;color:#D6E5F1}
+.brf-sec-hd .n{margin-left:auto;font-size:9.5px;color:#8FA6BA;font-weight:500}
+.brf-keys{display:flex;flex-direction:column;gap:7px}
+.brf-key{display:flex;gap:9px;padding:10px 11px;border-radius:12px;border:1px solid rgba(245,158,11,.24);background:linear-gradient(100deg, rgba(245,158,11,.105), rgba(255,255,255,.02))}
+.brf-key .kn{flex:none;width:20px;height:20px;border-radius:7px;display:grid;place-items:center;font-size:10.5px;font-weight:700;color:#2B1B05;background:linear-gradient(135deg,#F8D48B,#F59E0B);box-shadow:0 0 10px rgba(245,158,11,.22)}
+.brf-key .kt{min-width:0;flex:1}
+.brf-key b{display:block;font-size:12.5px;font-weight:700;line-height:1.45;color:#FFF4E0;letter-spacing:-.01em}
+.brf-key p{margin:3px 0 0;font-size:11.5px;line-height:1.68;color:#C9D6E3}
+.brf-numcard{border-radius:12px;border:1px solid rgba(34,211,238,.18);background:rgba(34,211,238,.045);padding:2px 11px 9px;margin-top:10px}
+.brf-numcard .brf-sec-hd{margin:9px 1px 4px}
+.brf-nums{display:flex;flex-direction:column}
+.brf-num{padding:6px 0;border-bottom:1px solid var(--line-soft)}
+.brf-num:last-child{border-bottom:0}
+.brf-num.extra{display:none}
+.brf-numcard.open .brf-num.extra{display:block}
+.brf-num b{display:block;font-size:11.5px;font-weight:600;line-height:1.45;color:#E6F3FC}
+.brf-num p{margin:2px 0 0;font-size:10.5px;line-height:1.6;color:#A9BFD1}
+.brf-num-more{width:100%;height:30px;margin-top:5px;border-radius:8px;font-size:10.5px;font-weight:600;color:#9FEAF8;border:1px solid rgba(34,211,238,.24);background:rgba(34,211,238,.07);transition:.14s}
+.brf-num-more:hover{background:rgba(34,211,238,.14);color:#E3FBFF}
+.brf-detail-btn{display:flex;align-items:center;gap:8px;width:100%;margin-top:13px;padding:10px 11px;border-radius:11px;text-align:left;color:#C6D8E8;border:1px solid rgba(148,163,184,.2);background:rgba(255,255,255,.028);transition:.14s}
+.brf-detail-btn:hover{border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.08)}
+.brf-detail-btn .l{flex:none;font-size:11.5px;font-weight:700;color:#DCE9F5}
+.brf-detail-btn .s{flex:1;min-width:0;font-size:9.5px;color:#8FA6BA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brf-detail-btn svg{flex:none;opacity:.6;transition:transform .2s}
+.brf-detail-btn.open svg{transform:rotate(180deg);opacity:.95}
+.brf-detail{display:none;margin-top:4px}
+.brf-detail.open{display:block}
+.brf-detail .brf-grid{margin-top:8px}
+.brf-terms-block{margin-top:14px;padding-top:2px;border-top:1px solid var(--line-soft)}
+
+@media (max-width:1099px){
+  #cardBriefing .brf-hl{font-size:17px;line-height:1.45;margin:2px 1px 10px;padding-left:11px}
+  #cardBriefing .brf-core{padding:12px 14px 13px 16px;font-size:14.5px;line-height:1.74;border-radius:15px}
+  #cardBriefing .brf-core .k{font-size:11px;margin-bottom:4px}
+  .brf-core-full .sent{margin-top:9px}
+  .brf-core-more{height:38px;font-size:13px;margin-top:10px}
+  .brf-sec-hd{margin:16px 2px 8px}
+  .brf-sec-hd b{font-size:13px}
+  .brf-sec-hd .n{font-size:11.5px}
+  .brf-keys{gap:8px}
+  .brf-key{padding:12px 12px;gap:10px;border-radius:13px}
+  .brf-key .kn{width:23px;height:23px;font-size:12px;border-radius:8px}
+  .brf-key b{font-size:14.5px;line-height:1.48}
+  .brf-key p{font-size:13.5px;line-height:1.68;margin-top:4px}
+  .brf-numcard{padding:2px 12px 10px;margin-top:10px}
+  .brf-num{padding:8px 0}
+  .brf-num b{font-size:13.5px}
+  .brf-num p{font-size:12.5px;line-height:1.62;margin-top:3px}
+  .brf-num-more{height:38px;font-size:13px;margin-top:5px}
+  .brf-detail-btn{padding:11px 12px;min-height:46px;margin-top:14px}
+  .brf-detail-btn .l{font-size:13px}
+  .brf-detail-btn .s{font-size:11px}
+  .brf-detail .brf-bb{max-height:none;overflow:visible}
+  .brf-terms-block{margin-top:12px}
+  .brf-terms-block .brf-terms-hd{margin:11px 0 7px}
+}
 </style>
 </head>
 <body class="view-all">
@@ -2252,11 +2331,22 @@ body.view-english .app{grid-template-rows:minmax(0,1fr);padding-bottom:16px}
           <div class="brf-wknote" id="brfWkNote"></div>
           <div class="brf-hl" id="brfHeadline"></div>
           <div class="brf-visual" id="brfVisual"></div>
-          <div class="brf-core" id="brfCore"><span class="k">한 문장 핵심</span>브리핑을 불러오는 중입니다.</div>
-          <div class="brf-terms-hd" id="brfTermsHd"><span class="l">오늘 먼저 볼 용어</span><span class="h" id="brfTermHint">용어를 누르면 뜻이 보입니다</span></div>
-          <div class="brf-terms" id="brfTerms"></div>
-          <div class="brf-term-d" id="brfTermDetail"></div>
-          <div class="brf-grid" id="brfGrid"></div>
+          <div class="brf-core" id="brfCore"><span class="k">한눈에 핵심</span>브리핑을 불러오는 중입니다.</div>
+          <div class="brf-remember" id="brfRemember"></div>
+          <div class="brf-numbers" id="brfNumbers"></div>
+          <button class="brf-detail-btn" id="brfDetailBtn" type="button" aria-expanded="false" aria-controls="brfDetail">
+            <span class="l">자세히 보기</span>
+            <span class="s" id="brfDetailHint">세부 흐름 · 돈의 이동 · 용어 풀이</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="brf-detail" id="brfDetail">
+            <div class="brf-grid" id="brfGrid"></div>
+            <div class="brf-terms-block" id="brfTermsBlock">
+              <div class="brf-terms-hd" id="brfTermsHd"><span class="l">용어 풀이</span><span class="h" id="brfTermHint">용어를 누르면 뜻이 보입니다</span></div>
+              <div class="brf-terms" id="brfTerms"></div>
+              <div class="brf-term-d" id="brfTermDetail"></div>
+            </div>
+          </div>
         </div>
       </section>
     </div>
@@ -3675,6 +3765,29 @@ function renderBrfDays(){
   }
   box.innerHTML=parts.join('');
 }
+/* 브리핑 한눈에 보기 — 긴 core는 앞문장만 먼저 보여주고 나머지는 접어 둔다 */
+function brfShortLabel(s){ return String(s||'').split(/\s+—\s+/)[0].trim(); }
+function brfCoreParts(text){
+  const full=String(text||'').replace(/\s+/g,' ').trim();
+  if(!full) return {lead:'',sents:[],folded:false};
+  const sents=full.split(/(?<=[.!?])\s+/).filter(Boolean);
+  if(full.length<=190) return {lead:full,sents,folded:false};
+  let lead='', i=0;
+  while(i<sents.length){
+    const next=lead?lead+' '+sents[i]:sents[i];
+    if(lead && next.length>190) break;
+    lead=next; i++;
+    if(lead.length>=105) break;
+  }
+  if(!lead || lead.length>230){
+    let cut=full.slice(0,190);
+    const b=Math.max(cut.lastIndexOf(' — '),cut.lastIndexOf(', '),cut.lastIndexOf('· '),cut.lastIndexOf(' '));
+    if(b>90) cut=cut.slice(0,b);
+    return {lead:cut.replace(/[\s,·—]+$/,'')+' …',sents:[full],folded:true};
+  }
+  if(i>=sents.length) return {lead:full,sents,folded:false};
+  return {lead,sents,folded:true};
+}
 function renderBrief(){
   const cur=brfCurrent(), j=cur.data||{}, w=cur.week;
   const card=document.getElementById('cardBriefing');
@@ -3697,17 +3810,84 @@ function renderBrief(){
   }
   const hl=document.getElementById('brfHeadline');
   if(hl){ hl.textContent=j.headline||''; }
+  /* 1) 한눈에 핵심 — 앞문장 먼저, 나머지는 '전체 핵심 읽기'로 펼침 */
   const core=document.getElementById('brfCore');
-  if(core) core.innerHTML=j.core?('<span class="k">한 문장 핵심</span>'+escapeHTML(j.core)):'';
+  if(core){
+    const cp=brfCoreParts(j.core||'');
+    if(!cp.lead){ core.style.display='none'; core.innerHTML=''; }
+    else{
+      core.style.display='';
+      core.classList.remove('open');
+      core.innerHTML='<span class="k">한눈에 핵심</span>'
+        +`<div class="brf-core-lead">${escapeHTML(cp.lead)}</div>`
+        +(cp.folded
+          ? `<div class="brf-core-full">${cp.sents.map(s=>`<span class="sent">${escapeHTML(s)}</span>`).join('')}</div>`
+            +`<button class="brf-core-more" type="button" data-brf="core" aria-expanded="false" data-more="${cp.sents.length>1?`전체 핵심 읽기 · 문장 ${cp.sents.length}개`:'이어서 읽기'}">${cp.sents.length>1?`전체 핵심 읽기 · 문장 ${cp.sents.length}개`:'이어서 읽기'}</button>`
+          : '');
+    }
+  }
   const vis=document.getElementById('brfVisual');
   if(vis){
     if(j.image){
-      vis.innerHTML=`<img src="${escapeHTML(j.image)}" alt="주간 요약 그림" loading="lazy">`;
+      vis.innerHTML=`<img src="${escapeHTML(j.image)}" alt="브리핑 요약 만화" loading="lazy">`;
       vis.classList.add('on');
     }else{
       vis.innerHTML='';
       vis.classList.remove('on');
     }
+  }
+  const secs=Array.isArray(j.sections)?j.sections:[];
+  /* 2) 딱 이것만 기억 — 바로 보이게 */
+  const remEl=document.getElementById('brfRemember');
+  if(remEl){
+    const ritems=[];
+    secs.forEach(s=>{ if(s&&s.k==='remember') (s.items||[]).forEach(it=>ritems.push(brfItem(it))); });
+    if(!ritems.length){ remEl.style.display='none'; remEl.innerHTML=''; }
+    else{
+      remEl.style.display='';
+      remEl.innerHTML=`<div class="brf-sec-hd"><i style="background:#F59E0B;box-shadow:0 0 8px #F59E0B"></i><b>딱 이것만 기억</b><span class="n">${ritems.length}가지</span></div><div class="brf-keys">`
+        +ritems.map((o,i)=>{
+          const title=String(o.h||'').replace(/^\s*\d+[.)]\s*/,'');
+          return `<div class="brf-key"><span class="kn">${i+1}</span><div class="kt"><b>${escapeHTML(title)}</b>${o.p?`<p>${escapeHTML(o.p)}</p>`:''}</div></div>`;
+        }).join('')
+        +`</div>`;
+    }
+  }
+  /* 3) 핵심 숫자 — 앞 3개만 먼저, 나머지는 '더 보기' */
+  const numEl=document.getElementById('brfNumbers');
+  if(numEl){
+    const nsecs=secs.filter(s=>s&&s.k==='numbers'&&(s.items||[]).length);
+    if(!nsecs.length){ numEl.style.display='none'; numEl.innerHTML=''; }
+    else{
+      numEl.style.display='';
+      numEl.innerHTML=nsecs.map(s=>{
+        const items=(s.items||[]).map(brfItem);
+        const label=brfShortLabel(s.label)||'확인할 숫자';
+        return `<div class="brf-numcard"><div class="brf-sec-hd"><i style="background:#22D3EE;box-shadow:0 0 8px #22D3EE"></i><b>${escapeHTML(label)}</b><span class="n">${items.length}개</span></div><div class="brf-nums">`
+          +items.map((o,k)=>`<div class="brf-num${k>=3?' extra':''}">${o.h?`<b>${escapeHTML(o.h)}</b>`:''}<p>${escapeHTML(o.p)}</p></div>`).join('')
+          +`</div>`
+          +(items.length>3?`<button class="brf-num-more" type="button" data-brf="nums" aria-expanded="false" data-more="${items.length-3}개 더 보기">${items.length-3}개 더 보기</button>`:'')+
+          `</div>`;
+      }).join('');
+    }
+  }
+  /* 4) 자세한 섹션(세부 흐름·돈의 이동·시장 연결·반대 시나리오) + 용어 풀이 — 기본 접힘 */
+  const detailSecs=secs.filter(s=>s&&s.k!=='remember'&&s.k!=='numbers');
+  const grid=document.getElementById('brfGrid');
+  if(grid){
+    grid.innerHTML=detailSecs.map((s,i)=>{
+      const c=BRF_COLORS[i%BRF_COLORS.length];
+      const items=(s.items||[]).map(brfItem);
+      const body=items.map(o=>`<div class="bi">${o.h?`<b>${escapeHTML(o.h)}</b>`:''}<p>${escapeHTML(o.p)}</p></div>`).join('');
+      return `<div class="brf-block" data-sec="${i}">
+        <button class="brf-bh" type="button" data-toggle="${i}" aria-expanded="false">
+          <i style="background:${c};box-shadow:0 0 8px ${c}"></i><b>${escapeHTML(s.label||'')}</b>
+          <span class="c">${items.length}</span>
+          <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="brf-bb">${body||'<div class="brf-empty">내용 없음</div>'}</div>
+      </div>`;
+    }).join('');
   }
   const terms=Array.isArray(j.terms)?j.terms:[];
   const thd=document.getElementById('brfTermsHd');
@@ -3722,22 +3902,16 @@ function renderBrief(){
   const td=document.getElementById('brfTermDetail');
   if(td){ td.classList.remove('on'); td.innerHTML=''; }
   brfOpenTerm=-1;
-  const grid=document.getElementById('brfGrid');
-  if(grid){
-    const secs=Array.isArray(j.sections)?j.sections:[];
-    grid.innerHTML=secs.map((s,i)=>{
-      const c=BRF_COLORS[i%BRF_COLORS.length];
-      const items=(s.items||[]).map(brfItem);
-      const body=items.map(o=>`<div class="bi">${o.h?`<b>${escapeHTML(o.h)}</b>`:''}<p>${escapeHTML(o.p)}</p></div>`).join('');
-      return `<div class="brf-block" data-sec="${i}">
-        <button class="brf-bh" type="button" data-toggle="${i}" aria-expanded="false">
-          <i style="background:${c};box-shadow:0 0 8px ${c}"></i><b>${escapeHTML(s.label||'')}</b>
-          <span class="c">${items.length}</span>
-          <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="brf-bb">${body||'<div class="brf-empty">내용 없음</div>'}</div>
-      </div>`;
-    }).join('');
+  const tblock=document.getElementById('brfTermsBlock');
+  if(tblock) tblock.style.display=terms.length?'':'none';
+  const dbtn=document.getElementById('brfDetailBtn'), dbox=document.getElementById('brfDetail'), dhint=document.getElementById('brfDetailHint');
+  if(dbtn&&dbox){
+    dbox.classList.remove('open'); dbtn.classList.remove('open'); dbtn.setAttribute('aria-expanded','false');
+    const dl=dbtn.querySelector('.l'); if(dl) dl.textContent='자세히 보기';
+    const parts=detailSecs.map(s=>brfShortLabel(s.label)).filter(Boolean);
+    if(terms.length) parts.push('용어 풀이 '+terms.length);
+    dbtn.style.display=parts.length?'':'none';
+    if(dhint) dhint.textContent=parts.join(' · ');
   }
 }
 function toggleBrfBlock(i, force){
@@ -3811,6 +3985,31 @@ document.getElementById('brfGrid').addEventListener('click',e=>{
   const willOpen=!block.classList.contains('open');
   toggleBrfBlock(i,willOpen);
   if(willOpen) setTimeout(()=>{ try{ block.scrollIntoView({block:'nearest',behavior:'smooth'}); }catch(e){} },60);
+});
+document.getElementById('brfCore').addEventListener('click',e=>{
+  const b=e.target.closest('[data-brf="core"]'); if(!b) return;
+  const card=document.getElementById('brfCore'); if(!card) return;
+  const open=!card.classList.contains('open');
+  card.classList.toggle('open',open);
+  b.setAttribute('aria-expanded',String(open));
+  b.textContent=open?'핵심 접기':(b.dataset.more||'전체 핵심 읽기');
+});
+document.getElementById('brfNumbers').addEventListener('click',e=>{
+  const b=e.target.closest('[data-brf="nums"]'); if(!b) return;
+  const card=b.closest('.brf-numcard'); if(!card) return;
+  const open=!card.classList.contains('open');
+  card.classList.toggle('open',open);
+  b.setAttribute('aria-expanded',String(open));
+  b.textContent=open?'접기':(b.dataset.more||b.textContent);
+});
+document.getElementById('brfDetailBtn').addEventListener('click',()=>{
+  const box=document.getElementById('brfDetail'), btn=document.getElementById('brfDetailBtn');
+  if(!box||!btn) return;
+  const open=!box.classList.contains('open');
+  box.classList.toggle('open',open);
+  btn.classList.toggle('open',open);
+  btn.setAttribute('aria-expanded',String(open));
+  const l=btn.querySelector('.l'); if(l) l.textContent=open?'상세 접기':'자세히 보기';
 });
 document.getElementById('brfAll').addEventListener('click',openBriefModal);
 function brfScrollTop(){
