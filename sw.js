@@ -3,7 +3,7 @@
  * browser HTTP cache), so an updated index.html shows up on the next open. The cache is only
  * a fallback for when the network is unavailable.
  */
-const CACHE = 'myboard-v27';
+const CACHE = 'myboard-v28';
 const CORE = [
   './',
   './index.html',
@@ -13,6 +13,7 @@ const CORE = [
   './morning-briefing.json',
   './morning-briefing-archive.json',
   './english-vocab.json',
+  './routine-log.json',
   './office-chat.html'
 ];
 
