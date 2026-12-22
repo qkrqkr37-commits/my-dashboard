@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T21:10:00+09:00",
+  "updated_at": "2026-12-22T19:01:00+09:00",
   "note": "비서가 대신 기록한 날짜별 루틴·할 일. 아직 이 기록을 적용하지 않은 브라우저에 한 번 반영합니다.",
   "days": {
     "2026-12-21": {
@@ -18,6 +18,16 @@
           "note": ""
         }
       ]
+    },
+    "2026-12-22": {
+      "routines": {
+        "eng": true,
+        "econ": false,
+        "workout": false,
+        "diet": false,
+        "insta": false
+      },
+      "tasks": []
     }
   }
 }
