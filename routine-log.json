@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T21:23:38+09:00",
+  "updated_at": "2026-12-23T19:00:47+09:00",
   "note": "비서가 대신 기록한 날짜별 루틴·할 일. 아직 이 기록을 적용하지 않은 브라우저에 한 번 반영합니다.",
   "days": {
     "2026-12-21": {
@@ -28,6 +28,24 @@
         "insta": false
       },
       "tasks": []
+    },
+    "2026-12-23": {
+      "routines": {
+        "eng": true,
+        "econ": false,
+        "workout": false,
+        "diet": false,
+        "insta": false
+      },
+      "tasks": [
+        {
+          "id": "rl-2026-12-23-med",
+          "text": "약 · 유산균 챙기기",
+          "tag": "personal",
+          "done": false,
+          "note": ""
+        }
+      ]
     }
   }
 }
