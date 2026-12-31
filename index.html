@@ -3214,9 +3214,9 @@ body.view-today .app,body.view-weekly .app,body.view-year2027 .app{
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4l2.5 5.2 5.7.7-4.2 3.9 1.1 5.7L12 16.1 6.9 18.9l1.1-5.7L3.8 9.3l5.7-.7L12 3.4Z"/></svg>
     2027
   </button>
-  <button data-view="projects">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3.8 7.5v9L12 21l8.2-4.5v-9L12 3Z"/><path d="M3.8 7.5 12 12l8.2-4.5M12 12v9"/></svg>
-    프로젝트
+  <button data-view="briefing">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H18a1 1 0 0 1 1 1v13a2 2 0 0 0 2 2H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H19"/><path d="M8 8h7M8 11.5h5"/></svg>
+    브리핑
   </button>
   <button type="button" id="mnavMore" aria-haspopup="true" aria-expanded="false">
     <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
@@ -5819,8 +5819,12 @@ function setView(v){
   document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
   document.querySelectorAll('#mnav button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
   document.querySelectorAll('.dy-tab').forEach(b=>{ const on=b.dataset.dv===v; b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false'); });
-  const moreOn=(['briefing','english','portfolio','ledger'].indexOf(v)>=0);
-  ['viewsMore','mnavMore'].forEach(id=>{ const b=document.getElementById(id); if(b) b.classList.toggle('on',moreOn); });
+  // PC 상단 탭에 직접 없는 보기만 '더보기'를 켠다 (PC 막대: 오늘·주간·2027·프로젝트·브리핑·영어 + 더보기)
+  const pcMoreOn=(['routine','portfolio','ledger','all'].indexOf(v)>=0);
+  const viewsMoreBtn=document.getElementById('viewsMore'); if(viewsMoreBtn) viewsMoreBtn.classList.toggle('on',pcMoreOn);
+  // 모바일 하단 탭(오늘·주간·2027·브리핑 + 더보기): 나머지 보기는 '더보기'에서 연다
+  const mobMoreOn=(['projects','routine','english','ledger','portfolio','all'].indexOf(v)>=0);
+  const mnavMoreBtn=document.getElementById('mnavMore'); if(mnavMoreBtn) mnavMoreBtn.classList.toggle('on',mobMoreOn);
   if(v==='portfolio'){ pfActive=-1; renderPortfolio(); }
   if(v==='ledger'){ renderLedger(); }
   if(v==='english'){ document.dispatchEvent(new CustomEvent('vc:open')); }
@@ -5888,6 +5892,7 @@ document.body.appendChild(demoPop);
 const moreMenu=el(`<div class="menu-pop" id="moreMenu">
   <div class="mtitle">더보기</div>
   <button type="button" data-mv="briefing">브리핑 · 경제 아카이브</button>
+  <button type="button" data-mv="projects">프로젝트</button>
   <button type="button" data-mv="english">영어 단어장</button>
   <button type="button" data-mv="routine">할일·루틴 (달력 · 체크리스트)</button>
   <button type="button" data-mv="ledger">가계부</button>
