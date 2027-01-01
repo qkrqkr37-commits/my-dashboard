@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-31T22:03:34+09:00",
+  "updated_at": "2027-01-01T13:08:01+09:00",
   "note": "비서가 대신 기록한 날짜별 루틴·할 일. 아직 이 기록을 적용하지 않은 브라우저에 한 번 반영합니다.",
   "days": {
     "2026-12-21": {
@@ -163,6 +163,49 @@
           "text": "약 · 유산균 챙기기",
           "tag": "personal",
           "done": true,
+          "note": ""
+        }
+      ]
+    },
+    "2027-01-01": {
+      "routines": {
+        "eng": true,
+        "econ": false,
+        "workout": false,
+        "diet": false,
+        "insta": false
+      },
+      "tasks": [
+        {
+          "id": "rl-2027-01-01-rest",
+          "text": "운동 휴식 · 회복 데이",
+          "tag": "personal",
+          "done": true,
+          "note": "근무"
+        }
+      ]
+    },
+    "2027-01-02": {
+      "routines": {
+        "eng": false,
+        "econ": false,
+        "workout": false,
+        "diet": false,
+        "insta": false
+      },
+      "tasks": [
+        {
+          "id": "rl-2027-01-02-rest",
+          "text": "운동 휴식 · 회복 데이",
+          "tag": "personal",
+          "done": true,
+          "note": "근무"
+        },
+        {
+          "id": "rl-2027-01-02-med",
+          "text": "약 · 유산균 챙기기",
+          "tag": "personal",
+          "done": false,
           "note": ""
         }
       ]
